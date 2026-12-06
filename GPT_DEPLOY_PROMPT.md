@@ -1,7 +1,7 @@
-# 给 GPT / Codex 的一键核验与部署提示词
+# ChatGPT／WorkBuddy／Agent 启动入口
 
-请读取我上传的 `content-decision-workbench-v4.2` 仓库文件，严格执行以下 4 步部署核验（严禁退回旧版 v3.8.3 的 76 脚本结构）：
-1. 运行 `node scripts/build-bundle.mjs` 确认 `workbench/data-bundle.js` 编译无报错。
-2. 运行 `python3 skill/scripts/eval_regression.py` 确认 14 篇双样本回归测试 100% 通过（8/8 PASS + 6/6 BLOCK）。
-3. 挂载 `skill/SKILL.md` 作为新的唯一口播生产与质检总控技能，严格执行“写稿脑（System 1，不读合规表）与独立质检脑（System 2，三视角挑刺+正反序3选1+动态6题是非题）”分离。
-4. 向我汇报：仓库自检结果、GitHub Pages 工作台可用状态，以及各赛道 `02_accounts.json` 待我补充的字段清单。
+打开工作台的「路由与写稿」，选择平台、漏斗和体裁，填写受众、选题、事实证据、授权及账号承接状态。校验就绪后复制「完整任务启动 Prompt」，在目标会话中附上事实卡列出的文件或材料。
+
+已有 Skill 时可以同时提供任务 JSON。具备 Node 与 Python 时，用 `python3 skill/scripts/intake.py --packet 任务.json` 重验，并使用输出的最新 Prompt。仅有 Markdown 时按其中的锁定配置和材料执行。
+
+写稿结束后，把候选和可核验证据交给独立质检会话。没有访问素材、运行脚本或另开会话能力时，明确标出仍待执行的环节。

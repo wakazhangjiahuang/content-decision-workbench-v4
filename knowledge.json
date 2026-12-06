@@ -45,6 +45,18 @@
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/%E5%8F%A3%E6%92%AD%E7%B3%BB%E7%BB%9FV4.2_%E4%B8%80%E4%BD%93%E5%8C%96%E8%87%AA%E8%BF%9B%E5%8C%96%E5%AE%8C%E6%95%B4%E9%93%BE%E8%B7%AF%E6%9E%B6%E6%9E%84%E5%9B%BE.png"
     },
     {
+      "id": "scope-audit-v42-source-1",
+      "title": "核验报告 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/scope-audit-v42.md"
+    },
+    {
+      "id": "scope-audit-v42-source-2",
+      "title": "自动核验脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/scripts/validate-kb.mjs"
+    },
+    {
       "id": "routing-blocks-source-1",
       "title": "12 块积木 JSON",
       "publish": true,
@@ -52,9 +64,15 @@
     },
     {
       "id": "routing-blocks-source-2",
-      "title": "进攻写稿 Prompt",
+      "title": "完整任务启动模板",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/prompts/01_offensive_writer_prompt.md"
+    },
+    {
+      "id": "routing-blocks-source-3",
+      "title": "输入与证据合同",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/intake-contract.json"
     },
     {
       "id": "marketing-formulas-source-1",
@@ -88,25 +106,25 @@
     },
     {
       "id": "platform-sop-source-1",
-      "title": "来源总表 XLSX",
+      "title": "三平台 XLSX",
       "publish": true,
-      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/%E5%9B%9B%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8SOP%E6%A0%87%E5%87%86%E6%89%A7%E8%A1%8C%E6%A3%80%E6%9F%A5%E8%A1%A8_20261203.xlsx"
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/%E4%B8%89%E5%B9%B3%E5%8F%B0%E5%86%85%E5%AE%B9SOP%E4%B8%8EQ1_20261203.xlsx"
     },
     {
       "id": "platform-sop-source-2",
-      "title": "243 项 Q1 原始 JSON",
+      "title": "186 项 Q1 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/q1_checklist.json"
     },
     {
       "id": "platform-sop-source-3",
-      "title": "334 项分层 JSON",
+      "title": "253 项分层 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/full-checklist.json"
     },
     {
       "id": "platform-rules-2026-source-1",
-      "title": "三平台规则原始 JSON",
+      "title": "三平台规则与原文链接 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/three_platform_rules_2026.json"
     },
@@ -142,30 +160,36 @@
     },
     {
       "id": "GOLD-05-source-3",
-      "title": "V4.2 路由与候选结果",
+      "title": "V4.2 启动任务 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/intake-v42.json"
     },
     {
       "id": "GOLD-05-source-4",
+      "title": "完整启动词实测样例",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/launch.md"
+    },
+    {
+      "id": "GOLD-05-source-5",
       "title": "实际修改稿 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05.json"
     },
     {
-      "id": "GOLD-05-source-5",
+      "id": "GOLD-05-source-6",
       "title": "通过回执",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05-audit.json"
     },
     {
-      "id": "GOLD-05-source-6",
+      "id": "GOLD-05-source-7",
       "title": "缺证拦截回执",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/failed-audit.json"
     },
     {
-      "id": "GOLD-05-source-7",
+      "id": "GOLD-05-source-8",
       "title": "验收说明",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/README.md"
@@ -333,6 +357,24 @@
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-products/03_external_data.json"
     },
     {
+      "id": "construction-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/construction/01_fact_sheet.md"
+    },
+    {
+      "id": "construction-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/construction/02_accounts.json"
+    },
+    {
+      "id": "construction-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/construction/03_external_data.json"
+    },
+    {
       "id": "template-new-track-source-1",
       "title": "事实卡 Markdown",
       "publish": true,
@@ -370,16 +412,31 @@
     },
     {
       "id": "architecture-v42",
-      "title": "三列一体化架构图",
-      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "title": "三列一体化架构图（核验终版）",
+      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。原图中旧统计以本轮现行范围核验为准。",
       "category": "项目原件",
       "tags": [
         "项目原件"
       ],
-      "body": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "body": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。原图中旧统计以本轮现行范围核验为准。",
       "sourceRefs": [
         "architecture-v42-source-1",
         "architecture-v42-source-2"
+      ],
+      "records": []
+    },
+    {
+      "id": "scope-audit-v42",
+      "title": "三平台范围与全链路核验",
+      "summary": "现行 SOP 范围、事实卡补齐、启动词与八步模块复测。",
+      "category": "项目原件",
+      "tags": [
+        "项目原件"
+      ],
+      "body": "现行 SOP 范围、事实卡补齐、启动词与八步模块复测。",
+      "sourceRefs": [
+        "scope-audit-v42-source-1",
+        "scope-audit-v42-source-2"
       ],
       "records": []
     },
@@ -394,7 +451,8 @@
       "body": "3 平台 × 4 漏斗 × 5 体裁，按事实与选题选择。",
       "sourceRefs": [
         "routing-blocks-source-1",
-        "routing-blocks-source-2"
+        "routing-blocks-source-2",
+        "routing-blocks-source-3"
       ],
       "records": []
     },
@@ -431,13 +489,13 @@
     },
     {
       "id": "platform-sop",
-      "title": "四平台 SOP 与 Q1 速查",
-      "summary": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "title": "三平台 SOP 与 Q1 速查",
+      "summary": "现行 XLSX 含 253 条流程检查项，其中 186 条 Q1。网页保留 L1–L3 和来源依据。",
       "category": "库 2 · 判据规则",
       "tags": [
         "库 2 · 判据规则"
       ],
-      "body": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "body": "现行 XLSX 含 253 条流程检查项，其中 186 条 Q1。网页保留 L1–L3 和来源依据。",
       "sourceRefs": [
         "platform-sop-source-1",
         "platform-sop-source-2",
@@ -448,12 +506,12 @@
     {
       "id": "platform-rules-2026",
       "title": "三平台规则资料快照",
-      "summary": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "summary": "保留经核验的公开法律与平台资料入口，运营假设有独立标注。",
       "category": "库 2 · 判据规则",
       "tags": [
         "库 2 · 判据规则"
       ],
-      "body": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "body": "保留经核验的公开法律与平台资料入口，运营假设有独立标注。",
       "sourceRefs": [
         "platform-rules-2026-source-1"
       ],
@@ -491,19 +549,20 @@
         "GOLD-05-source-4",
         "GOLD-05-source-5",
         "GOLD-05-source-6",
-        "GOLD-05-source-7"
+        "GOLD-05-source-7",
+        "GOLD-05-source-8"
       ],
       "records": []
     },
     {
       "id": "evaluation",
       "title": "十字段交付与真实回归报告",
-      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；文本和体裁进入硬门禁，预置标签和人评没有参与判断。",
       "category": "库 5 · 脚本与评测",
       "tags": [
         "库 5 · 脚本与评测"
       ],
-      "body": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "body": "基线回归覆盖 8 篇金稿与 6 篇反例；文本和体裁进入硬门禁，预置标签和人评没有参与判断。",
       "sourceRefs": [
         "evaluation-source-1",
         "evaluation-source-2",
@@ -532,7 +591,7 @@
     },
     {
       "id": "illustration",
-      "title": "插画",
+      "title": "商业插画",
       "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
       "category": "库 3 · 行业资料",
       "tags": [
@@ -599,7 +658,7 @@
     },
     {
       "id": "ai-products",
-      "title": "AI 产品",
+      "title": "AI 产品分享",
       "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
       "category": "库 3 · 行业资料",
       "tags": [
@@ -614,8 +673,24 @@
       "records": []
     },
     {
+      "id": "construction",
+      "title": "传统建筑工程",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "construction-source-1",
+        "construction-source-2",
+        "construction-source-3"
+      ],
+      "records": []
+    },
+    {
       "id": "template-new-track",
-      "title": "新赛道模板",
+      "title": "新建赛道模板",
       "summary": "用于补建新赛道，保留原有模板目录。",
       "category": "库 3 · 行业资料",
       "tags": [
@@ -672,6 +747,22 @@
       ]
     },
     {
+      "id": "scope-audit-v42-source-1-unit",
+      "sourceId": "scope-audit-v42-source-1",
+      "disposition": "included",
+      "targets": [
+        "scope-audit-v42"
+      ]
+    },
+    {
+      "id": "scope-audit-v42-source-2-unit",
+      "sourceId": "scope-audit-v42-source-2",
+      "disposition": "included",
+      "targets": [
+        "scope-audit-v42"
+      ]
+    },
+    {
       "id": "routing-blocks-source-1-unit",
       "sourceId": "routing-blocks-source-1",
       "disposition": "included",
@@ -682,6 +773,14 @@
     {
       "id": "routing-blocks-source-2-unit",
       "sourceId": "routing-blocks-source-2",
+      "disposition": "included",
+      "targets": [
+        "routing-blocks"
+      ]
+    },
+    {
+      "id": "routing-blocks-source-3-unit",
+      "sourceId": "routing-blocks-source-3",
       "disposition": "included",
       "targets": [
         "routing-blocks"
@@ -834,6 +933,14 @@
     {
       "id": "GOLD-05-source-7-unit",
       "sourceId": "GOLD-05-source-7",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-8-unit",
+      "sourceId": "GOLD-05-source-8",
       "disposition": "included",
       "targets": [
         "GOLD-05"
@@ -1056,6 +1163,30 @@
       ]
     },
     {
+      "id": "construction-source-1-unit",
+      "sourceId": "construction-source-1",
+      "disposition": "included",
+      "targets": [
+        "construction"
+      ]
+    },
+    {
+      "id": "construction-source-2-unit",
+      "sourceId": "construction-source-2",
+      "disposition": "included",
+      "targets": [
+        "construction"
+      ]
+    },
+    {
+      "id": "construction-source-3-unit",
+      "sourceId": "construction-source-3",
+      "disposition": "included",
+      "targets": [
+        "construction"
+      ]
+    },
+    {
       "id": "template-new-track-source-1-unit",
       "sourceId": "template-new-track-source-1",
       "disposition": "included",
@@ -1081,6 +1212,6 @@
     }
   ],
   "expected": {
-    "moduleCount": 17
+    "moduleCount": 19
   }
 }

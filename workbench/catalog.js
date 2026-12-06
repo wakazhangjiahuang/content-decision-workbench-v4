@@ -70,7 +70,7 @@ function renderDetail() {
   if (entry.id === "corpus") actions.append(link("进入真实样例","./?tab=tab4"));
   if (entry.id === "GOLD-05") actions.append(link("打开金稿并载入硬查","./?tab=tab4&case=GOLD-05"));
   if (entry.id === "skill-handoff") actions.append(link("进入硬门禁交接","./?tab=tab2"));
-  if (entry.id === "routing-blocks") actions.append(link("进入路由与写稿","./?tab=tab1"));
+  if (entry.id === "routing-blocks") actions.append(link("生成完整启动 Prompt","./?tab=tab1"));
   if (entry.id === "marketing-formulas") actions.append(link("进入路由匹配","./?tab=tab1"));
   detail.append(node("span",entry.id + " · " + entry.category,"badge"),node("h2",entry.title),node("p",entry.summary),actions);
   const list = node("div",null,"rows"), preview = node("div",null,"document-content");
@@ -117,7 +117,7 @@ function renderDetail() {
 }
 async function init() {
   try {
-    const response = await fetch("../registries/index.json");
+    const response = await fetch("../registries/index.json?v=scope3");
     if (!response.ok) throw new Error("HTTP " + response.status);
     catalog = await response.json();
     const categories = [...new Set(catalog.entries.map(entry=>entry.category))];

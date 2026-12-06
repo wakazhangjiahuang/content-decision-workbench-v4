@@ -32,6 +32,7 @@ def build_guide():
         assert original.read("word/media/image1.png") == (ROOT / FILES["originalDiagram"]).read_bytes()
     md, page, toc = [], [], []
     title = CONFIG["name"] + " V4.2 工程落地指导书"
+    scope = "当前工作台只覆盖小红书、抖音和微信视频号。以下为上传 Word 原文。文中的旧范围、条目数和原包实测结论保留为来源记录，现行范围和独立复测见本轮核验档案。"
     diagram = quote(FILES["originalDiagram"].removeprefix("docs/"))
     ordered = 0
     for node in body:
@@ -80,13 +81,14 @@ def build_guide():
                 table.append("<tr>" + "".join(f"<{tag}>{escape(cell).replace(chr(10), '<br>')}</{tag}>" for cell in row) + "</tr>")
             table.append("</table></div>")
             page.extend(table)
+    md.insert(1, "> " + scope)
     write("docs/guide-v42.md", "\n\n".join(md) + "\n")
     docx = quote(FILES["guide"])
     write("workbench/guide.html", f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><link rel="stylesheet" href="styles.css"></head><body>
 <header class="masthead"><a href="content.html?asset=guide-v42">← 资料档案</a><a href="./">进入操作工作台</a></header>
-<main class="guide"><div class="actions"><a href="../{docx}" download>下载原始 DOCX</a><a href="../docs/guide-v42.md" download>下载完整 Markdown</a></div>
+<main class="guide"><p class="result warn">{scope} <a href="content.html?asset=scope-audit-v42">核验档案</a></p><div class="actions"><a href="../{docx}" download>下载原始 DOCX</a><a href="../docs/guide-v42.md" download>下载完整 Markdown</a></div>
 <nav aria-label="指导书目录" class="chapter-nav">{''.join(toc)}</nav><article class="box">{''.join(page)}</article></main>
 </body></html>\n''')
 
@@ -106,7 +108,7 @@ def build_sop():
             target = target.lstrip("/") if target.startswith("/") else posixpath.normpath("xl/" + target)
             worksheet = tree(original, target)
             platform = {
-                "小红书": "小红书", "抖音": "抖音", "短视频": "短视频（视频号/矩阵）", "闲鱼": "闲鱼"
+                "小红书": "小红书", "抖音": "抖音", "短视频": "微信视频号"
             }[name.split("_")[0]]
             for row in worksheet.find(X + "sheetData"):
                 fields = {}

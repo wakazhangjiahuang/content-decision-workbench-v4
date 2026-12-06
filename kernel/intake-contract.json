@@ -1,0 +1,39 @@
+{
+  "schema": "cdw-task-v1",
+  "evidence": {
+    "L1": "公开趋势与调研，只能表述来源观点和可观察趋势",
+    "L2": "样机、数字原型或小样，只能表述演示与测试范围",
+    "L3": "可复核实测、打样或实景，可说明测得现象及条件",
+    "L4": "有记录的评审或小批试单，只能说明对应范围",
+    "L5": "可公开的实际成交、正式订单或复购记录，只能陈述对应事实"
+  },
+  "required": {
+    "topic": "本轮选题／对象",
+    "audience": "目标受众",
+    "viewer_task": "观众此刻要解决的具体问题",
+    "claim": "本轮可以公开表达的事实",
+    "source": "可复核的一手资料位置",
+    "evidence": "实际证据等级",
+    "claim_level": "本轮主张所需的证据等级",
+    "authorization": "素材使用范围"
+  },
+  "authorizations": {
+    "public": "已核实可公开",
+    "redacted": "已确认可公开的脱敏版本"
+  },
+  "track_labels": {
+    "illustration": "商业插画",
+    "ai-video": "AI 视频",
+    "hot-spring": "温泉",
+    "jiyu-ai-dev": "技域 AI 开发",
+    "ai-products": "AI 产品分享",
+    "construction": "传统建筑工程",
+    "_template_new_track": "新建赛道模板"
+  },
+  "platforms": {
+    "P-XHS": {"label": "小红书", "sop_prefix": "XHS"},
+    "P-DY": {"label": "抖音", "sop_prefix": "DY"},
+    "P-WX": {"label": "微信视频号", "sop_prefix": "SV"}
+  },
+  "cta_options": ["评论区", "站内私信", "主页合规组件", "商品卡", "POI／团购", "预约／留资组件"]
+}

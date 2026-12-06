@@ -1,19 +1,22 @@
 ---
 name: content-decision-workbench-v4
-description: "V4.2 口播营销内容决策与质检引擎。基于 3 维 12 块积木（平台×漏斗×体裁）+ 写审双脑解耦 + 代码硬门禁 + 动态 6 题原子是非题 + 人工改稿差分库，适用于插画、AI视频、温泉、技域、AI产品及传统建筑工程等全行业。"
+description: 根据小红书、抖音或微信视频号的事实卡、三维路由、证据和账号承接能力，完成口播三稿写作、确定性门禁、独立质检交接与十字段交付。
 ---
 
-# 口播决策与质检引擎 V4.2（瘦身总控）
+# 口播决策与质检 V4.2
 
-本 Skill 仅保留 4 个确定性脚本（`intake.py` / `hard_gate.py` / `eval_regression.py` / `export_xlsx.py`），通过环境变量 `KB_ROOT`（默认当前仓库根目录）直接读取 `kernel/`、`tracks/`、`corpus/` 与 `platform-sop/`，彻底消除路径硬编码与历史补丁冲突。
+优先读取用户随附的工作台启动 Prompt 或 `cdw-task-v1` 任务 JSON。确认赛道、受众、三维路由、事实出处、证据等级、公开授权和账号能力。缺料时返回具体资料名称及定位。工作台中的热词、旧稿和案例只作理解与结构参考。
 
-## 严格 5 步执行流（禁止跳过或合并写审上下文）
+## 执行
 
-1. **步骤 1–2｜事实建卡与 3 维路由（介入点 1）**：运行 `python3 skill/scripts/intake.py --track <行业> --platform <P-XHS|P-DY|P-WX> --funnel <G-L1..G-L4> --format <F1..F5> --evidence <L1..L5> --fact <事实卡.txt>`。脚本自动执行 6 条《跨维冲突表》防呆校验，检索最像的 2 条人工改稿差分（`corpus/edit_pairs.jsonl`），并输出纯净进攻写稿 Prompt 与动态 6 题质检清单。
-2. **步骤 3｜进攻写稿脑（System 1 · 松绑）**：**严禁加载 `platform-sop/` 334 项合规表**。仅依据 `intake.py` 输出的纯净写稿 Prompt，针对同一选题生成 A/B/C 三版切入角度实质不同的完整口播（缺事实一律写 `[NEED: 缺失具体实证]`，严禁编造）。
-3. **步骤 4｜代码硬门禁（0 AI 秒检）**：运行 `python3 skill/scripts/hard_gate.py --input <候选稿.json> --format <F1..F5> --evidence <L1..L5>`。命中字数超标、主副重复、AI 味黑名单、`[NEED:` 或 Calling 布置作业，立刻退回写稿脑局部修正。
-4. **步骤 5｜独立防守质检脑（System 2 · 介入点 3）**：**必须新开独立子会话（无写稿历史）或换推理模型**，执行 `kernel/prompts/02_independent_judge_prompt.md`：① 三视角挑刺（买方/销冠/风控）→ ② 正反序 3 选 1 → ③ 动态 6 题逐句引证答 `1/0`。答 `0` 仅锁定已过关字段定向修补，**内环严格 <= 2 轮**；2 轮未过强制升级人终审（HITL）。
-5. **步骤 6｜2 分钟人审、合规发布与改稿沉淀**：人核顺口度与事实授权，对照 `platform-sop/q1_checklist.json` 完成发布前 Q1 合规防封；运行 `export_xlsx.py` 导出十字段交付表；如有人工修改，30 秒追加 1 条 `edit_pairs.jsonl`。
+1. **核验输入**。具备 Python 3 和 Node 20+ 时，运行 `python3 skill/scripts/intake.py --packet 任务.json`，只采用基于现行规则重建的 Prompt。命令输出 `READY` 后进入写稿。普通 GPT 或 Agent 会话可直接使用网页生成的完整 Markdown，按所附资料人工核对。只给三维参数的 `intake.py` 返回路由预览。
+2. **写 A/B/C 候选**。按锁定配置同题设计三个实质不同的切入角度，每份保存十字段 JSON，逐条列出素材来源。避免引用旧稿中的成交、性能或价格当本轮事实。
+3. **逐稿硬查**。`python3 skill/scripts/hard_gate.py --input A.json --format F2 --evidence L3 --receipt`。把示例的体裁和等级替换为当前任务值。命中问题时按字段或证据环节退回。
+4. **独立质检**。通过硬查的稿件提交给无写稿历史的新会话。正反序使用两个干净请求，并为动态六题逐一提交引文。只能做单稿复核时标明范围。按题号与引文汇总，锁定已通过字段，方向错误或缺证优先回到路由或事实层，最多两轮后转人终审。
+5. **交付**。经人确认事实、说法、授权和账号入口，核对三平台 SOP 与适用的发布规则，再用 `python3 skill/scripts/export_xlsx.py --input 通过稿.json --output 口播交付.xlsx` 生成十字段执行卡。XLSX 导出需要 `openpyxl`。人工改稿差分单独留档，七天后台数据由发布方回填。
 
-## 改规则守门铁律
-任何对 `kernel/` 规则或 Prompt 的修改，必须先运行 `python3 skill/scripts/eval_regression.py`，确认 8 篇金稿 100% 放行 + 6 篇失败稿 100% 拦截后才可提交。
+任何生产任务中的账号截图、客户原话和证据素材只按用户指定的当前会话使用。需要归档或公开时，按用户的明确授权处理。
+
+## 数据与核验
+
+默认从仓库定位真源。分离部署时使用 `KB_ROOT` 指向仓库根目录。规则变更后按 README 运行构建、`validate-kb.mjs` 和纯文本回归。

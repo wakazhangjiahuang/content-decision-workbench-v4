@@ -1,6 +1,6 @@
 {
   "version": "2026-12-03",
-  "total": 243,
+  "total": 186,
   "items": [
     {
       "platform": "小红书",
@@ -1182,7 +1182,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-01",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "锁定成熟高消费力与熟人信任定位",
@@ -1191,7 +1191,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-02",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "视频号与公众号双向绑定",
@@ -1200,7 +1200,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-03",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "主页简介与企微客服入口封装",
@@ -1209,7 +1209,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-04",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "配套公众号承接文章/案例页就绪",
@@ -1218,16 +1218,16 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-05",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "明确主阵地与辅助分发矩阵",
-      "standard": "以微信视频号为核心主阵地，按人效理性评估快手/B站等辅助渠道",
+      "standard": "明确微信视频号承担的主要目标，按团队产能决定是否同步适配小红书或抖音。",
       "pitfall": "贪多求全同时维护7个平台，导致每个平台都没精力做适配与回复。",
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-07",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "视频号助手权限与信用分巡检",
@@ -1236,7 +1236,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-01-08",
       "module": "01 生态定位与微信闭环基建",
       "checkpoint": "规划“视频号→扩展链接/私信→企微”路径",
@@ -1245,7 +1245,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-01",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "筛选“愿意推荐给朋友”的高体面选题",
@@ -1254,7 +1254,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-02",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "适配30+成熟受众的稳重表达语境",
@@ -1263,7 +1263,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-03",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "源头留存“三无干净母片”与SRT字幕",
@@ -1272,7 +1272,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-04",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "自然预埋微信“搜一搜”高频业务词",
@@ -1281,7 +1281,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-05",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "结尾固定设计3~5秒“结构化总结金句页”",
@@ -1290,7 +1290,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-06",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "前3秒身份点名+痛点直击（防熟人秒划）",
@@ -1299,7 +1299,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-07",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "中段嵌入真实交付/实景案例证据",
@@ -1308,7 +1308,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-02-10",
       "module": "02 社交货币选题与母片规划",
       "checkpoint": "选题阶段同步写好1~2句私域转发导语",
@@ -1317,34 +1317,34 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-01",
       "module": "03 跨平台非搬运工程化适配",
-      "checkpoint": "逐帧清查零外站水印与默认片尾",
-      "standard": "彻底清除抖音/快手/小红书角标、片尾LOGO与剪映默认片尾",
-      "pitfall": "忘切末尾1.5秒抖音黑底LOGO，直接被视频号判搬运限流。",
+      "checkpoint": "检查源素材授权、外站水印与默认片尾",
+      "standard": "使用有权使用的原始素材制作，避免直接搬运带外站水印作品。保留依法或依规应保留的生成合成内容标识。",
+      "pitfall": "拿下载的外站成品直接复用，忽视授权或误删应保留的标识。",
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-02",
       "module": "03 跨平台非搬运工程化适配",
-      "checkpoint": "工程化重封装与前2秒标题条差异化",
-      "standard": "分发前使用干净母片重新封装渲染，替换目标平台专属封面与前2秒标题",
-      "pitfall": "直接把外站去水印下载文件原样上传，触发文件指纹查重。",
+      "checkpoint": "同源素材按目标平台重新组织表达",
+      "standard": "使用有权使用的原素材，按目标平台受众重新组织解说、证据与封面。",
+      "pitfall": "只换角标和片尾，把同一成品当作独立内容重复发布。",
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-03",
       "module": "03 跨平台非搬运工程化适配",
       "checkpoint": "各平台标题、描述与话题100%独立重写",
-      "standard": "按视频号/快手/小红书各自语境独立撰写描述与话题，严禁一键照抄",
+      "standard": "按小红书、抖音和微信视频号各自的观看场景撰写标题、描述和话题。",
       "pitfall": "同步过来的文案里还带着“@抖音小助手”等外站字样。",
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-05",
       "module": "03 跨平台非搬运工程化适配",
       "checkpoint": "克制舒缓BGM适配微信外放场景",
@@ -1353,7 +1353,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-07",
       "module": "03 跨平台非搬运工程化适配",
       "checkpoint": "AI画面/数字人跨端穿帮复检与标识同步",
@@ -1362,7 +1362,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-03-09",
       "module": "03 跨平台非搬运工程化适配",
       "checkpoint": "沉淀6:7封面与结尾总结卡剪辑预设模板",
@@ -1371,7 +1371,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-01",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "封面主字与主体严格锁在中心 6:7 安全框",
@@ -1380,7 +1380,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-02",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "微信小卡片1秒可读辨识度实测",
@@ -1389,7 +1389,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-03",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "高对比大字号字幕+避底部扩展链接遮挡",
@@ -1398,7 +1398,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-04",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "每4~6秒配合板书/案例图/要点卡刷新画面",
@@ -1407,7 +1407,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-05",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "高颜值可截图“3点总结金句卡”定格3~5秒",
@@ -1416,7 +1416,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-06",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "剪除明显口误、冗余停顿与重复废话",
@@ -1425,7 +1425,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-09",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "逐帧核对屏幕大字、字幕与总结页零错别字",
@@ -1434,7 +1434,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-04-10",
       "module": "04 封面安全区与视觉节奏制作",
       "checkpoint": "手机端完整试看音画同步与结尾跳转留白",
@@ -1443,7 +1443,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-05-01",
       "module": "05 合规声明与生态组件发布",
       "checkpoint": "原创声明与微信AI生成合成内容主动标识",
@@ -1452,7 +1452,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-05-02",
       "module": "05 合规声明与生态组件发布",
       "checkpoint": "违禁词、版权与真实性发布前终检",
@@ -1461,7 +1461,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-05-03",
       "module": "05 合规声明与生态组件发布",
       "checkpoint": "每条业务视频必挂至少1个微信生态承接入口",
@@ -1470,7 +1470,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-05-06",
       "module": "05 合规声明与生态组件发布",
       "checkpoint": "小号实测公开播放、6:7卡片显示与扩展链接跳转",
@@ -1479,7 +1479,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-05-08",
       "module": "05 合规声明与生态组件发布",
       "checkpoint": "遇误判搬运或卡审凭干净母片工程即时申诉",
@@ -1488,7 +1488,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-06-01",
       "module": "06 私域精准冷启动与多端分发",
       "checkpoint": "30分钟内定向分享至“标签相符”精准群/好友",
@@ -1497,25 +1497,16 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-06-02",
       "module": "06 私域精准冷启动与多端分发",
-      "checkpoint": "引导核心团队/种子客户完整完播+真实讨论",
-      "standard": "明确告知同事/种子好友：要点就完整看完并留真实业务评论，严禁0.5秒秒赞秒退",
-      "pitfall": "同事帮忙点开0.5秒点个赞就关，算法直接判定内容极度无聊锁死流量。",
+      "checkpoint": "邀请相关读者按需观看并收集真实反馈",
+      "standard": "向确有相关需求的人说明分享价值，允许其自愿观看、反馈或略过。",
+      "pitfall": "要求亲友统一点赞、重复播放或发布模板评论作为启动指标。",
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
-      "id": "SV-06-05",
-      "module": "06 私域精准冷启动与多端分发",
-      "checkpoint": "按排期完成快手/B站等辅助矩阵差异化上线",
-      "standard": "坚持使用已去水印、独立重写文案的专属版本按计划发布",
-      "pitfall": "贪图省事一键原片群发，引发多平台集体降权。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-06-06",
       "module": "06 私域精准冷启动与多端分发",
       "checkpoint": "母片在抖音验证有效后优先加码视频号适配",
@@ -1524,7 +1515,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-06-08",
       "module": "06 私域精准冷启动与多端分发",
       "checkpoint": "严禁花钱买机器水军刷♡或异常互赞群刷量",
@@ -1533,7 +1524,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-01",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "发布即首评置顶补充资料/合作指引",
@@ -1542,16 +1533,16 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-02",
       "module": "07 评论巡检与私域沉淀转化",
-      "checkpoint": "早中晚3次全矩阵平台评论清零回复",
-      "standard": "视频号、快手、B站等所有已分发平台每日3次巡检，有效提问2小时内详答",
+      "checkpoint": "巡检已发布平台的相关评论与站内私信",
+      "standard": "按实际发布的小红书、抖音或微信视频号建立巡检表，由团队约定回复频次。",
       "pitfall": "分发后只盯一个平台，其他平台评论区躺着半个月前的精准询盘。",
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-03",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "专业详答+反问深化信任与讨论",
@@ -1560,7 +1551,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-05",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "开启视频号私信强提醒，工作时段≤30分钟首响",
@@ -1569,7 +1560,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-06",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "先诊断需求再顺畅引导企微/微信1对1深聊",
@@ -1578,7 +1569,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-07",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "企微新添客户10分钟内破冰兑现价值",
@@ -1587,7 +1578,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-08",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "定期自测扩展链接文章底部与关注自动回复入口",
@@ -1596,7 +1587,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-07-09",
       "module": "07 评论巡检与私域沉淀转化",
       "checkpoint": "跨端有效线索统一建档（标明具体平台与视频）",
@@ -1605,7 +1596,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-01",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "记录播放、完播、朋友♡、转发、生态点击与有效线索",
@@ -1614,7 +1605,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-02",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "拆解“私域社交流量占比 vs 公域推荐占比”",
@@ -1623,16 +1614,16 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-03",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "同源母片跨平台效果横向对比",
-      "standard": "每周对比同一母片在抖音、视频号、快手等的互动与有效咨询差异",
+      "standard": "对照同源内容在小红书、抖音和微信视频号的有效咨询与可比互动指标，记录归因限制。",
       "pitfall": "用抖音的娱乐播放标准误砍在视频号高转化的稳重干货。",
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-04",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "无公域查水印与冷启完播；低转发查社交货币与总结页；无沉淀查入口挂载",
@@ -1641,7 +1632,7 @@
       "rule_tier": "REDLINE_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-05",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "每周锁定唯一最大卡点与下周单变量改动",
@@ -1650,7 +1641,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-06",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "高转发/高咨询视频置顶主页+嵌入公众号核心文",
@@ -1659,7 +1650,7 @@
       "rule_tier": "FORMAT_HARD"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-07",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "跑通公域的话题拆2个细分痛点系列合集连拍",
@@ -1668,7 +1659,7 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-08",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "果断淘汰连续4周零有效咨询的边缘分发平台",
@@ -1677,516 +1668,12 @@
       "rule_tier": "OPS_REFERENCE"
     },
     {
-      "platform": "短视频（视频号/矩阵）",
+      "platform": "微信视频号",
       "id": "SV-08-09",
       "module": "08 社交/公域双维复盘与渠道聚焦",
       "checkpoint": "高转化视频沉淀为《销售辅助视频清单》",
       "standard": "让一线销售/客服直接发送对应短视频解答客户高频疑虑",
       "pitfall": "销售每天重复打字解释同一件事，不用现成高质视频背书。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-01",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "实名认证+开启芝麻信用极好展示",
-      "standard": "确保实名完备且在主页显著展示良好芝麻信用分，夯实陌生成交底座",
-      "pitfall": "主页空白未亮芝麻信用，买家点进主页觉得不靠谱直接退出。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-02",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "头像、昵称、简介与主营业务100%一致（零引流词）",
-      "standard": "主页清晰传达专业靠谱服务者形象，严禁夹带微信号/电话/暗语",
-      "pitfall": "简介偷偷写联系方式或谐音词，触发前置风控直接封号。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-05",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "每周安全中心违规记录与聊天限权体检",
-      "standard": "确认无违规扣分、无交易限权、无聊天静默限流提示",
-      "pitfall": "聊天发消息已被静默拦截，运营却浑然不知还在拼命上新。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-06",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "核查近30天退款纠纷率与好评率基线",
-      "standard": "持续监控好评率与纠纷判责数，异常苗头第一时间复盘交付",
-      "pitfall": "忽视连续差评与纠纷，导致全店搜索权重断崖下跌。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-07",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "开启系统消息强提醒并防手机后台杀进程",
-      "standard": "确保工作时段新消息秒弹提醒，不漏接任何一条高意向询盘",
-      "pitfall": "手机开免打扰漏接咨询超过2小时，买家早被同行截胡。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-01-08",
-      "module": "01 账号信用基建与资质合规",
-      "checkpoint": "配置合规高引导力自动回复（零任何站外词）",
-      "standard": "说明主营业务并礼貌引导买家说出需求，严禁含任何站外联系方式",
-      "pitfall": "自动回复里藏微信号或外链，系统秒扫直接封号。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-01",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "闲鱼搜索框实测提取≥20个真实下拉词/长尾词",
-      "standard": "按“核心业务词 + 细分行业/场景长尾词”分类建库，每周刷新",
-      "pitfall": "用内部专业黑话起标题，买家在搜索框压根不会这么搜。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-02",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "拆解同品类TOP10高“想要”竞品链接",
-      "standard": "系统对比其首图构图、标题词序、标价梯度、副图案例与服务承诺",
-      "pitfall": "不看市场行情拍脑袋定价作图，搜索结果页毫无竞争力。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-04",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "明确单品核心买家类型与具体使用场景",
-      "standard": "锁定单一清晰客群（如企业/商家/个人/特定场景），不做模糊泛卖",
-      "pitfall": "写“全能定制什么都做”，专业买家看不出你懂他的细分痛点。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-05",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "规划“引流款+主力款+高客单定制款”三层货盘",
-      "standard": "低门槛标准引流款拉高全店咨询活跃，主力款与利润款贡献核心毛利",
-      "pitfall": "全店只挂高价大包没人敢问，或全挂超低价赔本耗精力。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-06",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "量化每档套餐交付物、工期、修改次数与真实标价",
-      "standard": "标价与基础可拍服务真实对应，杜绝“标1元实际卖几千”的引流套路",
-      "pitfall": "虚假低价引流既招买家举报又引来大量无效白嫖咨询。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-02-07",
-      "module": "02 市场调研、搜索词与选品定价",
-      "checkpoint": "规划差异化长尾SKU/链接矩阵（绝不重复铺货）",
-      "standard": "每个新链接对应真实不同的细分场景、长尾词或套餐组合",
-      "pitfall": "同一商品改个标点连发10遍，直接触发重复铺货全店降权。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-01",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "文案首行前15字精准植入核心搜索词+场景长尾词",
-      "standard": "首行≤30字清晰写明“核心业务+细分场景+核心卖点”，零废话符号",
-      "pitfall": "首行写“闲置出/诚心要的来”，白白浪费最宝贵的搜索权重位。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-02",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "制作1:1 高辨识度差异化首图（1秒看懂卖什么+适合谁）",
-      "standard": "主体突出、大字清晰、带真实结果/案例预览，在双列搜索页一眼跳出",
-      "pitfall": "首图堆满密密麻麻几百字小字，或用全网烂大街网图毫无点击欲。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-03",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "配齐4~6张高信任副图（案例实拍+套餐对比+服务流程）",
-      "standard": "用可视化图片直观展示真实交付效果、套餐差异与服务保障",
-      "pitfall": "只放1张孤零零首图，买家点进来无细节支撑直接划走。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-05",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "详情四要素完整：交付物+适用场景+流程工期+不含边界",
-      "standard": "分段清晰透明，让买家拍前彻底明白“能得到什么、不含什么”",
-      "pitfall": "详情只有两句话“需要私聊/价格可谈”，致高跳出且售后扯皮。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-06",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "末尾植入友好合规的行动指令（引导带需求点我想要）",
-      "standard": "引导“点右下角【我想要】发我您的行业+具体需求，免费发对口案例”",
-      "pitfall": "无任何行动引导，或违规写“加微发案例”触发封号。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-03-08",
-      "module": "03 高搜标题、首图与详情制作",
-      "checkpoint": "核对页面标价、SKU选项与详情文案/客服报价100%一致",
-      "standard": "确保无任何隐藏加价或宣传落差，守住诚信底线",
-      "pitfall": "页面写低价私聊大幅加价，直接遭买家举报虚假价格。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-01",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "2026高压违禁词与站外引流词全量扫描",
-      "standard": "逐字排查标题、详情与图片OCR，零微信号/电话/外链/敏感诱导词",
-      "pitfall": "图片角落留有联系方式水印，上架直接触发风控拦截封号。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-02",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "歧义词与易被误读暗语前置排查",
-      "standard": "彻底清除容易引发色情/违规误判的模糊擦边表述（如“特殊服务”等）",
-      "pitfall": "正常业务因文案表述不当被系统误判前台屏蔽甚至封禁。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-03",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "单店链接实质差异化校验（防重复铺货）",
-      "standard": "上架前对照在售链接，确保首图、首行标题、详情正文均有实质差异",
-      "pitfall": "复制粘贴微调几个字多发链接，触发重复铺货全部0曝光。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-04",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "100%精准选择官方商品类目并填满核心属性",
-      "standard": "严格按实际商品/服务归类，绝不为了蹭流量错放热门类目",
-      "pitfall": "错放类目推送给完全不相关人群，点击极低且被判类目错放。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-05",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "搜索词与商品实际内容100%匹配校验",
-      "standard": "确保标题中所有关键词均与实际交付内容相符，不挂羊头卖狗肉",
-      "pitfall": "堆砌无关热门品牌词蹭流量，被系统判标题滥用或遭买家举报。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-06",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "发货地/同城定位与包邮/免运费设置终检",
-      "standard": "本地服务选准目标城市，线上交付/虚拟服务务必设为包邮/免运费",
-      "pitfall": "线上服务忘改运费显示“运费15元”，直接吓跑准备拍单的买家。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-07",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "库存数量与多规格SKU设置核对（鱼小铺适用）",
-      "standard": "确保主力链接库存充足且各SKU名称、价格准确无误",
-      "pitfall": "库存设为1件拍完立刻自动下架，断掉积累起来的链接权重。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-04-10",
-      "module": "04 类目属性与上架风控熔断",
-      "checkpoint": "手机端完整预览商品页（错字/排版/图片顺序）",
-      "standard": "上架前预览确认无错别字、首图无裁切、副图逻辑顺畅",
-      "pitfall": "发完才发现标错价格或放错图片，被迫反复编辑影响权重。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-01",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "上架后10分钟公开可见与核心词搜索实测",
-      "standard": "确认链接正常打开、图片完整，并用长尾词搜索验证前台已正常展示",
-      "pitfall": "发完就不管，链接其实已被静默屏蔽一周无人知晓。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-02",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "每日巡检全店主力链接展示、库存与标价",
-      "standard": "每天花3分钟确认核心出单链接在售正常、库存充足、价格准确",
-      "pitfall": "主力引流链接售罄下架或被屏蔽两天没发现，咨询瞬间归零。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-03",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "固定每日2个流量高峰时段执行擦亮",
-      "standard": "固定在午间（如12:30-13:00）与晚间（如21:00-22:00）高峰窗口擦亮",
-      "pitfall": "冷门深夜随手擦亮，宝贵的曝光提权窗口全浪费。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-04",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "全店商品分批 1/3 轮动擦亮（防内部自抢流量）",
-      "standard": "每次仅擦亮全店约 1/3 商品，每3天完整覆盖一轮，记录擦亮台账",
-      "pitfall": "每天一键把全店50个商品全擦完，导致自家链接互相抢流分散曝光。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-05",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "擦亮同步配合微小正向更新（禁大改爆款标题）",
-      "standard": "对需激活链接微调副图顺序或补1句FAQ让算法感知活跃，严禁乱改出单爆款标题",
-      "pitfall": "手痒大改正在出单的爆款标题，把原有精准排名直接改崩。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-05-09",
-      "module": "05 上架巡检与分批擦亮保活",
-      "checkpoint": "收到任何屏蔽/下架预警当日停发排查根因",
-      "standard": "立刻排查触发词或图片问题，彻底修正后再上新，绝不侥幸硬发",
-      "pitfall": "同一个违规词换个标点继续发，直接升级为封号处罚。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-01",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "工作时段3分钟内人工接管首响（零漏回消息）",
-      "standard": "买家发起“我想要”或提问后，3分钟内真人专业回应，抢占第一成交权",
-      "pitfall": "买家同时比价5家，30分钟才回早被竞争对手截胡成交。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-02",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "用自然短句依次问清：身份/用途/交付要求/大致预算",
-      "standard": "不直接干巴巴甩一个死价格，先诊断清楚真实需求再匹配方案",
-      "pitfall": "客户问“多少钱”只回个冰冷数字，对话瞬间冷场流失。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-03",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "3轮对话内识别A/B类刚需客户聚焦精力",
-      "standard": "高意向客户重点投入发案例详聊，明显不匹配礼貌收尾不耗时间",
-      "pitfall": "和零预算纯白嫖党扯皮1小时，耽误回复真正要下单的大客户。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-04",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "站内直发1~2张高度对口的真实交付案例/演示",
-      "standard": "按客户行业精准发同类案例（图内零微信号/外链），眼见为实打消顾虑",
-      "pitfall": "全程只靠嘴说“放心我们很专业”，拿不出任何实证案例。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-05",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "提供“基础版 vs 主力版”2选1阶梯方案+价值拆解",
-      "standard": "讲清每档包含的交付物、工期与省心价值，降低客户决策难度",
-      "pitfall": "一次甩10个复杂选项把客户看晕，或一遇比价就盲目割肉降价。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-06",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "标准化化解“太贵/比价/担心效果”三大高频异议",
-      "standard": "用服务范围对比、案例质量与闲鱼平台担保交易从容化解顾虑",
-      "pitfall": "遇砍价情绪化怼客户，或为了成单乱答应做不到的承诺埋售后雷。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-07",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "私聊全程零站外引流词、零微信号/电话/外部链接",
-      "standard": "即使买家主动要求加微信，也礼貌坚持在闲鱼站内沟通与担保交易",
-      "pitfall": "顺着买家一句“加微信发吧”直接发微信号，触发秒封锁死实名。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-08",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "未成交高意向客户当日录入跟进表",
-      "standard": "登记来源链接、客户需求、卡点与下次跟进时间，不让线索沉底",
-      "pitfall": "聊了20分钟客户说考虑下，之后彻底忘记回访浪费前期成本。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-06-10",
-      "module": "06 黄金首响与需求探询接待",
-      "checkpoint": "每日早班开班10分钟内清零夜间积压咨询",
-      "standard": "次日一早优先人工接管所有夜间触发自动回复的买家消息",
-      "pitfall": "夜间消息拖到中午才回，高意向客户早已找别家下单。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-01",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "100%走闲鱼站内拍单/专属链接/改价担保交易",
-      "standard": "严禁发送外部收款码、第三方支付链接或引导脱离平台转账",
-      "pitfall": "引导微信扫码付款被风控直接判定严重站外引流永久封号。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-02",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "拍单前在站内聊天书面确认交付清单、工期与验收标准",
-      "standard": "用1段清晰文字写明范围与边界，并请买家回复“确认/好的”再拍",
-      "pitfall": "拍前口头含糊，交付时买家不断无理加需求甚至申请仅退款。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-03",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "每日早晚清零待发货/待交付订单（零漏发零失联）",
-      "standard": "严格按约定工期推进交付、主动同步节点进度并在站内完成发货确认",
-      "pitfall": "收完款拖延超期或不回消息，直接吃差评与平台违约处罚。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-04",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "交付成果附清晰使用/验收说明，确认买家收货满意",
-      "standard": "专业完整交付，主动询问是否还有细节微调需求，提升客户体验",
-      "pitfall": "冷冰冰甩完文件就不理人，易引发买家不满给中差评。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-05",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "退款申请与交付异议2小时内积极响应友好协商",
-      "standard": "第一时间主动沟通解决，尽量友好闭环避免升级平台纠纷判责",
-      "pitfall": "放任退款倒计时超时自动同意，或情绪对抗升级小法庭吃判责。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-07-07",
-      "module": "07 站内安全成交与履约售后闭环",
-      "checkpoint": "如实登记每单成交额、退款额与净毛利",
-      "standard": "建立清晰订单利润表，准确核算单链接真实经营回报",
-      "pitfall": "只看表面流水不扣退款和交付返工成本，误判赚钱品类。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-01",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "每周固定20分钟录入全店7天曝光/浏览/想要/咨询/成交",
-      "standard": "按近7天曝光与咨询双维排序，一眼识别前20%爆品与垫底死链",
-      "pitfall": "从不拉表统计全店数据，凭感觉觉得“这周生意不好”。",
-      "rule_tier": "FORMAT_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-02",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "病灶1（曝光垫底前10）：只查关键词/违规屏蔽/漏擦亮",
-      "standard": "连曝光都没有时优先排查标题词、合规状态与分批擦亮执行",
-      "pitfall": "0曝光却一直在改详情页配图，完全治错漏斗层级。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-03",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "病灶2（高曝光低浏览）：只查首图吸引力与标价竞争力",
-      "standard": "曝光高但没人点进详情时，精准锁定首图与标价优化",
-      "pitfall": "高曝光低浏览却去乱改标题关键词，把原有精准搜索流改没了。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-04",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "病灶3（高浏览低咨询）：只查详情信任度、副图案例与边界",
-      "standard": "点进来看的人多但不点“我想要”，重点补强案例实证与清晰边界",
-      "pitfall": "流量已到位却甩锅平台没流量，不优化详情说服力。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-05",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "病灶4（有咨询不成交）：每周抽检10条未成交聊天记录",
-      "standard": "定位是首响慢、不会探需、报价生硬还是客户不精准",
-      "pitfall": "把不成交全甩锅给“买家爱比价”，从不抽检聊天记录。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-06",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "每周锁定唯一最大卡点并制定单变量优化动作",
-      "standard": "下一轮严格只改1个关键变量（标题/首图/卖点/话术四选一），观察7天对比",
-      "pitfall": "一次性把标题首图价格全改了，变好变坏根本无法归因。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-07",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "保护稳定出单爆款（禁手痒大改）+ 清理14天僵尸死链",
-      "standard": "在售爆款只做常规擦亮不乱动标题；连续14天0曝光0咨询死链果断下架",
-      "pitfall": "手痒改崩爆款排名，同时囤积几十个死链拖垮全店动销率。",
-      "rule_tier": "OPS_REFERENCE"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-08",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "高咨询爆品按细分长尾词差异化裂变（1变3）",
-      "standard": "围绕已验证爆品制作全新首图+长尾标题+细分详情上架1~2个差异化新链",
-      "pitfall": "爆品不吃透长尾词，或直接照抄原链触发重复铺货。",
-      "rule_tier": "REDLINE_HARD"
-    },
-    {
-      "platform": "闲鱼",
-      "id": "XY-08-09",
-      "module": "08 全店漏斗诊断、单变量优化与裂变",
-      "checkpoint": "提炼本周TOP3高频疑虑同步更新详情页FAQ与客服话术库",
-      "standard": "把一线成交经验沉淀为全团队可复用的标准话术资产",
-      "pitfall": "同样问题每天问20遍，新人接手转化率立刻腰斩。",
       "rule_tier": "OPS_REFERENCE"
     }
   ],
@@ -2194,5 +1681,6 @@
     "REDLINE_HARD": 56,
     "FORMAT_HARD": 53,
     "OPS_REFERENCE": 134
-  }
+  },
+  "source_scope": "小红书、抖音、微信视频号"
 }

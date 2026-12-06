@@ -10,9 +10,12 @@ const currentRoute = () => Object.fromEntries(Object.entries(fields).map(([key, 
 const fills = (key, rows) => $(fields[key]).replaceChildren(...rows.map(row => new Option(row.label || row.id + " · " + row.name, row.id)));
 const stamp = () => new Date().toISOString().replace(/\D/g, "");
 const templateId = "_template_new_track";
-const labels = { illustration: "插画", "ai-video": "AI 视频", "hot-spring": "温泉", "jiyu-ai-dev": "技域 AI 开发", "ai-products": "AI 产品", [templateId]: "新赛道模板" };
+const labels = KB.intakeContract.track_labels;
+const taskFields = {...fields, topic:"inpTopic", audience:"inpAudience", viewer_task:"inpViewerTask", duration:"inpDuration",
+  claim:"inpClaim", source:"inpSource", materials:"inpMaterials", claim_level:"selClaimLevel", authorization:"selAuthorization",
+  cta_status:"selCtaStatus", cta_source:"inpCtaSource", cta_action:"inpCtaAction", cta_value:"inpCtaValue", fact_card:"txtFact"};
+let currentTask;
 const shapes = KB.blocks;
-const marketing = KB.marketingMenu;
 const ruleSnapshot = KB.platformRules2026;
 const drafts = [...KB.corpus.golden, ...KB.corpus.negative];
 let draftId = "DRAFT-" + stamp();
@@ -73,38 +76,11 @@ async function copyContent(pre, status) {
     $(status).textContent = "当前浏览器未允许复制，可下载 Markdown。";
   }
 }
-function chosen(route) {
-  return [shapes.platforms.find(x => x.id === route.platform), shapes.funnels.find(x => x.id === route.funnel),
-    shapes.formats.find(x => x.id === route.format)];
-}
-function conflicts(route) {
-  return KB.conflicts.rules.filter(({ when }) =>
-    (!when.platform || when.platform === route.platform) &&
-    (!when.funnel || when.funnel === route.funnel) &&
-    (!when.format || when.format === route.format) &&
-    (!when.evidence_level_in || when.evidence_level_in.includes(route.evidence)));
-}
-function matchMarketing(route) {
-  return {
-    hooks: marketing.spoken_hooks.filter(item => item.formats.includes(route.format)).slice(0,3),
-    bodies: marketing.body_formulas.filter(item => item.formats.includes(route.format)).slice(0,2),
-    ctas: marketing.cta_comment_seeds.filter(item => item.funnels.includes(route.funnel)).slice(0,2),
-    covers: marketing.cover_title_v4_principles.slice(0,3),
-  };
-}
-function marketingGroups(route) {
-  const match = matchMarketing(route);
-  return [
-    ["开场钩子", match.hooks.map(x => x.id + " · " + x.name + "｜" + x.spoken_structure)],
-    ["正文公式", match.bodies.map(x => x.id + " · " + x.name + "｜" + x.structure + "｜需要 " + x.evidence_required)],
-    ["Calling 种子", match.ctas.map(x => x.id + " · " + x.name + "｜" + x.pattern + "｜" + x.avoid)],
-    ["封面原则", match.covers],
-  ];
-}
+const chosen = route => routeBlocks(KB, route);
 function renderMarketing(route) {
-  const groups = marketingGroups(route);
+  const groups = marketGroups(routeMarketing(KB, route), $("selCtaStatus").value !== "none");
   $("marketingSelection").replaceChildren(...groups.map(([title, rows]) => {
-    const section = node("section");
+    const section = node("div");
     section.append(node("h3", title + " · " + rows.length + " 项"));
     const list = node("ul");
     list.append(...rows.map(string => node("li", string)));
@@ -112,10 +88,38 @@ function renderMarketing(route) {
     return section;
   }));
 }
-function invalidateWriter() {
-  $("outWriterPrompt").textContent = "当前路由或事实卡已更新，请重新生成。";
-  $("downloadWriter").disabled = $("copyWriter").disabled = true;
-  $("writerStatus").textContent = "";
+function updateLaunch() {
+  const raw = Object.fromEntries(Object.entries(taskFields).map(([key,id])=>[key,$(id).value]));
+  if(raw.cta_status !== "confirmed") for(const key of ["cta","cta_source","cta_action","cta_value"]) raw[key] = "";
+  currentTask = prepareIntake(KB, raw);
+  const ready = currentTask.status === "READY";
+  $("copyWriter").disabled = $("downloadWriter").disabled = $("downloadTask").disabled = !ready;
+  $("ctaFields").hidden = raw.cta_status !== "confirmed";
+  $("writerStatus").textContent = ready ? "已就绪，可复制并连同素材交给执行模型。" :
+    currentTask.status === "BLOCKED_BY_CONFLICT" ? "当前策略组合被拦截。请先修正路由。" : "补齐下列项目后自动生成完整启动词。";
+  $("intakeGaps").replaceChildren(...currentTask.gaps.map(gap=>node("li",gap.message)));
+  $("outWriterPrompt").hidden = !ready;
+  $("outWriterPrompt").textContent = currentTask.prompt || "";
+  $("evidenceHelp").textContent = KB.intakeContract.evidence[raw.evidence] || "";
+  renderMarketing(raw);
+}
+async function importTask(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const packet = JSON.parse(await file.text());
+    if (packet.schema !== KB.intakeContract.schema || !packet.input || typeof packet.input !== "object") throw new Error("请选择工作台导出的任务 JSON。");
+    for (const [key,id] of Object.entries(taskFields)) {
+      const val = packet.input[key] ?? "";
+      const control=$(id);
+      if(typeof val!=="string" || val && control.tagName==="SELECT" && !Array.from(control.options).some(option=>option.value===val)) throw new Error("无法识别字段 "+key);
+    }
+    for (const [key,id] of Object.entries(taskFields)) $(id).value = packet.input[key] ?? "";
+    showTrackContext();
+    refreshRoute();
+    $("taskImportStatus").textContent = "已按现行规则恢复并重新生成任务。";
+  } catch(error) { $("taskImportStatus").textContent = error.message; }
+  finally { event.target.value=""; }
 }
 function invalidateAudit() {
   $("outJudgePrompt").textContent = "按当前内容运行硬门禁。";
@@ -125,63 +129,53 @@ function invalidateAudit() {
   markResult("hardGateResult", "");
 }
 function refreshRoute() {
-  const route = currentRoute(), hits = conflicts(route);
-  renderMarketing(route);
+  const route = currentRoute(), hits = routeConflicts(KB, route);
   markResult("conflictBox", hits.length ? hits.map(hit => hit.id + " · " + hit.message).join("\n") : "当前三维组合未命中冲突表。",
     hits.some(hit => hit.level === "BLOCK") ? "block" : hits.length ? "warn" : "pass");
-  const account = KB.tracks[route.track].accounts;
-  $("accountStatus").textContent = account.status === "NEED_USER_FILL" ?
-    "账号资料待回填，已确认的实际承接入口请手动输入。" : "核对账号原件并填写本轮实际开通的承接入口。";
-  $("diffContext").textContent = [labels[route.track], ...chosen(route).map(row => row.name)].join(" / ");
-  $("draftOrigin").textContent = [draftId, ...chosen(route).map(row => row.name), route.evidence].join(" · ");
-  invalidateWriter();
+  const account = KB.tracks[route.track]?.accounts.accounts.find(row => row.platform === route.platform);
+  $("accountStatus").textContent = account?.status === "VERIFIED" ?
+    "账号档案已核验入口：" + account.enabled_cta.join("、") : "当前赛道和平台暂无已核验入口。可补后台依据，或明确选择不承接。";
+  $("diffContext").textContent = [labels[route.track], ...chosen(route).map(row => row?.name)].filter(Boolean).join(" / ");
+  $("draftOrigin").textContent = [draftId, ...chosen(route).map(row => row?.name), route.evidence || "待选证据等级"].filter(Boolean).join(" · ");
+  updateLaunch();
   invalidateAudit();
   invalidateDiff();
 }
+function showTrackContext() {
+  const track = KB.tracks[$("selTrack").value];
+  $("externalContext").textContent = routeExternal(track) || "暂无可引用的外部线索。";
+  $("trackSource").href = "content.html?asset=" + track.id;
+}
+function clearCta() {
+  for (const id of ["inpCta","inpCtaSource","inpCtaAction","inpCtaValue"]) $(id).value = "";
+  $("selCtaStatus").value = "unknown";
+}
 function loadFacts() {
   const track = KB.tracks[$("selTrack").value];
-  const data = track.external_data;
-  $("txtFact").value = track.fact_sheet.trim() + "\n\n【外部资料原档】\n" +
-    "热词：" + (data.hot_keywords || []).join("、") + "\n客户原问：" + (data.real_buyer_questions || []).join(" / ");
-  $("inpCta").value = "";
-  $("trackSource").href = "content.html?asset=" + (track.id === templateId ? "template-new-track" : track.id);
+  $("txtFact").value = track.fact_sheet.trim();
+  $("selEvidence").value = "";
+  $("selClaimLevel").value = "";
+  $("selAuthorization").value = "";
+  clearCta();
+  showTrackContext();
   refreshRoute();
 }
 function interpolate(text, values) {
   return text.replace(/\{\{([a-z0-9_]+)\}\}/gi, (match, key) => values[key] ?? match);
 }
-function buildWriter() {
-  const route = currentRoute();
-  if (conflicts(route).some(hit => hit.level === "BLOCK")) {
-    $("writerStatus").textContent = "当前组合命中 BLOCK 规则，调整后再生成。";
-    return;
-  }
-  const [p, g, f] = chosen(route);
-  const score = row => 3 * (row.track === route.track) + 2 * (row.format === route.format) + (row.platform === route.platform) + (row.funnel === route.funnel);
-  const pairs = [...KB.corpus.editPairs].sort((a,b) => score(b) - score(a)).slice(0, 2);
-  const guides = [p.opening_guide, g.calling_slot, f.skeleton].map((value, i) => "- " + [p.name,g.name,f.name][i] + "：" + value).join("\n");
-  const base = interpolate(KB.prompts.writer, {
-    track: route.track, platform: p.name, funnel: g.name, format: f.name, evidence_level: route.evidence,
-    account_cta_entry: route.cta.trim() || "[NEED: 核实本账号可用承接入口]", fact_card: $("txtFact").value,
-    template_guide: guides, edit_pairs: pairs.map(row =>
-      `[${row.id}]\n原句：${row.ai_bad_draft}\n改稿：${row.human_good_final}\n改因：${row.delta_reason}`).join("\n\n") || "本库暂无差分。"
-  });
-  const candidateText = marketingGroups(route).map(([title, rows]) =>
-    "### " + title + "\n" + (rows.length ? rows.map(row => "- " + row).join("\n") : "本轮无匹配项。")
-  ).join("\n\n");
-  $("outWriterPrompt").textContent = base.trimEnd() + "\n\n## 本轮路由匹配的营销候选\n" +
-    "用匹配钩子与正文骨架的不同组合形成三版。候选不足时依据事实卡调整切入角度。调用种子前核对现有账号权限与证据。\n\n" + candidateText + "\n";
-  $("downloadWriter").disabled = $("copyWriter").disabled = false;
-  $("writerStatus").textContent = "已按当前事实卡和路由生成。";
-}
 const readDraft = () => ({
   schema: "content-decision-draft-v1", id: draftId, ...currentRoute(),
-  cover_main: $("chkCover").value, cover_sub: $("chkSubtitle").value, text: $("chkDraft").value
+  cover_main: $("chkCover").value, cover_sub: $("chkSubtitle").value,
+  hook_0_3: $("chkHook").value, calling: $("chkCalling").value, text: $("chkDraft").value
 });
 function runAudit() {
   const draft = readDraft();
   if (!draft.text.trim()) {
     markResult("hardGateResult", "请先填入候选稿正文。", "warn");
+    return null;
+  }
+  if (!KB.intakeContract.evidence[draft.evidence]) {
+    markResult("hardGateResult", "请先在事实卡选择实际证据等级。", "warn");
     return null;
   }
   const audit = evaluateDraft(draft, KB.hardGate);
@@ -192,7 +186,8 @@ function runAudit() {
     const questions = [...p.q_ids, ...g.q_ids, ...f.q_ids].map((id, i) => `${i + 1}. [${id}] ${KB.jev24.questions[id].text}`).join("\n");
     $("outJudgePrompt").textContent = interpolate(KB.prompts.judge, {
       platform: p.name, funnel: g.name, format: f.name, evidence_level: draft.evidence, dynamic_6_questions: questions
-    }) + "\n\n## 待盲审的候选实稿\n" + draft.text;
+    }) + "\n\n## 当前稿件\n这次载入的是单稿。进行三稿竞选时，请另附已通过硬查的三份候选，分两个新会话提交。\n\n" +
+      [draft.cover_main,draft.cover_sub,draft.hook_0_3,draft.text,draft.calling].filter(Boolean).join("\n");
   } else {
     $("outJudgePrompt").textContent = "请按硬门禁退回项修正后重新验稿。";
   }
@@ -216,6 +211,8 @@ function loadDraft(data) {
   $("chkCover").value = data.cover_main;
   $("chkSubtitle").value = data.cover_sub;
   $("chkDraft").value = data.text;
+  $("chkHook").value = data.hook_0_3 || "";
+  $("chkCalling").value = data.calling || "";
   for (const [key, control] of Object.entries(fields)) $(control).value = data[key] || "";
   refreshRoute();
 }
@@ -233,7 +230,13 @@ async function importDraft(event) {
       const signature = audit => JSON.stringify([audit.verdict, audit.violations.map(item => [item.code,item.layer])]);
       const match = current && signature(current) === signature(data.audit);
       $("handoffStatus").textContent = match ? "已导入回执，浏览器复算与回执一致。" : "已导入草稿，但回执与当前规则复算不一致。";
-    } else throw new Error("请选择工作台草稿或 Skill 生成的回执");
+    } else if (typeof data.body === "string" && /^[ABC]$/.test(data.id || "")) {
+      const route=currentRoute();
+      if (!KB.intakeContract.evidence[route.evidence]) throw new Error("请先选择与候选稿对应的证据等级。");
+      loadDraft({...route, id:data.id, text:[data.bridge_3_8,data.body,data.comment].filter(Boolean).join("\n"),
+        cover_main:data.cover_main || "",cover_sub:data.cover_sub || "",hook_0_3:data.hook_0_3 || "",calling:data.calling || ""});
+      $("handoffStatus").textContent = "已载入本轮结构化候选，可开始硬查。";
+    } else throw new Error("请选择工作台草稿、单个 A/B/C 候选或 Skill 生成的回执");
   } catch (error) {
     $("handoffStatus").textContent = "导入失败：" + error.message;
   } finally { event.target.value = ""; }
@@ -243,9 +246,11 @@ async function loadSop() {
   if (sopData) return;
   $("q1Total").textContent = "正在加载原表索引…";
   try {
-    const reply = await fetch("../platform-sop/full-checklist.json");
+    const reply = await fetch("../platform-sop/full-checklist.json?v=scope3");
     if (!reply.ok) throw new Error("HTTP " + reply.status);
     sopData = await reply.json();
+    const inScope = new Set(sopData.items.map(item=>item.id));
+    selectedChecks = new Set([...selectedChecks].filter(id=>inScope.has(id)));
     const platforms = [...new Set(sopData.items.map(item => item.platform))];
     $("q1Platform").append(...platforms.map(platform => new Option(platform, platform)));
     $("q1Search").value = new URL(location.href).searchParams.get("sop") || "";
@@ -295,14 +300,22 @@ function renderPlatformRules() {
   const platform = ruleSnapshot.platforms[$("rulePlatform").value];
   const scope = node("div");
   for (const [title, rows] of [
-    ["原档归类 · 公开机制", platform.official_mechanism],
-    ["原档归类 · 红线", platform.official_redlines],
+    ["有公开出处的机制", platform.official_mechanism],
+    ["发布前核验", platform.official_redlines],
     ["运营验证假设", platform.ops_hypotheses],
   ]) {
     const list = node("ul");
     list.append(...rows.map(row => node("li", row)));
     scope.append(node("h3", title), list);
   }
+  const sources = node("ul");
+  for (const source of platform.sources || []) {
+    const item=node("li"), link=node("a",source.title);
+    link.href=source.url;
+    item.append(link);
+    sources.append(item);
+  }
+  scope.append(sources);
   const baseline = node("details",null,"record");
   baseline.append(node("summary","原档中的通用标识条目与来源"));
   for (const source of Object.values(ruleSnapshot.national_baseline)) {
@@ -397,9 +410,11 @@ function makeDiff() {
   return record;
 }
 
-fills("track", Object.values(KB.tracks).map(row => ({id:row.id,label:labels[row.id] || row.id})).sort((a,b) =>
-  Number(a.id === templateId) - Number(b.id === templateId)));
+fills("track", Object.values(KB.tracks).filter(row=>row.id!==templateId).map(row => ({id:row.id,label:labels[row.id] || row.id})));
 fills("platform", shapes.platforms); fills("funnel", shapes.funnels); fills("format", shapes.formats);
+for (const id of ["selEvidence","selClaimLevel"]) $(id).replaceChildren(new Option("请选择",""),
+  ...Object.entries(KB.intakeContract.evidence).map(([key,value])=>new Option(key+" · "+value,key)));
+$("inpCta").replaceChildren(new Option("请选择",""),...KB.intakeContract.cta_options.map(name=>new Option(name,name)));
 $("selTrack").value = KB.tracks.illustration ? "illustration" : $("selTrack").value;
 $("metaStats").textContent = `${Object.keys(KB.tracks).filter(id=>id!==templateId).length} 个赛道 · ${KB.corpus.golden.length} 篇金稿 · ${KB.q1Checklist.total} 项 Q1`;
 loadFacts();
@@ -416,18 +431,22 @@ for (const tab of document.querySelectorAll("[data-tab]")) {
   });
 }
 $("selTrack").addEventListener("change", loadFacts);
-for (const key of ["platform","funnel","format","evidence","cta"]) $(fields[key]).addEventListener("input", refreshRoute);
-$("txtFact").addEventListener("input", invalidateWriter);
-for (const id of ["chkCover","chkSubtitle","chkDraft"]) $(id).addEventListener("input", invalidateAudit);
+$("selPlatform").addEventListener("input", () => { clearCta(); refreshRoute(); });
+for (const key of ["funnel","format","evidence"]) $(fields[key]).addEventListener("input", refreshRoute);
+for (const [key,id] of Object.entries(taskFields)) {
+  if (!["track","platform","funnel","format","evidence"].includes(key)) $(id).addEventListener("input",updateLaunch);
+}
+for (const id of ["chkCover","chkSubtitle","chkDraft","chkHook","chkCalling"]) $(id).addEventListener("input", invalidateAudit);
 for (const id of ["diffBad","diffGood","diffReason"]) $(id).addEventListener("input", invalidateDiff);
-$("buildWriter").onclick = buildWriter;
+$("importTask").onchange = importTask;
+$("downloadTask").onclick = () => downloadJson("V4.2-口播启动任务",currentTask);
 $("checkDraft").onclick = runAudit;
 $("downloadDraft").onclick = () => downloadJson(draftId, readDraft());
 $("downloadAudit").onclick = () => { const result = runAudit(); if (result) downloadJson(draftId + "-audit", result); };
 $("importDraft").onchange = importDraft;
 $("copyWriter").onclick = () => copyContent("outWriterPrompt","writerStatus");
 $("copyJudge").onclick = () => copyContent("outJudgePrompt","judgeStatus");
-$("downloadWriter").onclick = () => download("writer-prompt.md", $("outWriterPrompt").textContent, "text/markdown");
+$("downloadWriter").onclick = () => download("V4.2-口播启动-Prompt.md", currentTask.prompt, "text/markdown");
 $("downloadJudge").onclick = () => download("judge-prompt.md", $("outJudgePrompt").textContent, "text/markdown");
 for (const id of ["q1Search","q1Scope","q1Platform"]) $(id).addEventListener("input", () => { sopPage = 0; renderSop(); });
 const ruleOptions = Object.entries(ruleSnapshot.platforms);
@@ -436,7 +455,7 @@ if (ruleOptions.some(([id])=>id === keys.get("rules"))) {
   $("rulePlatform").value = keys.get("rules");
   $("platformRules").open = true;
 }
-$("platformRulesNote").textContent = "资料包原档 " + ruleSnapshot.version + "。" + ruleSnapshot.note + " 发布前请以适用的现行平台原文为准。";
+$("platformRulesNote").textContent = "核对日期 " + ruleSnapshot.version + "。" + ruleSnapshot.note;
 $("rulePlatform").onchange = renderPlatformRules;
 renderPlatformRules();
 $("q1Prev").onclick = () => { sopPage--; renderSop(); };

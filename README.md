@@ -1,35 +1,26 @@
 # 口播营销内容决策与质检工作台 V4.2
 
-[独立操作工作台](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/) · [流程与五大资产库](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/content.html) · [V4.2 档案](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/content.html?asset=guide-v42)
+[任务启动工作台](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/?tab=tab1) · [五大资产库](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/content.html) · [全链路核验](docs/scope-audit-v42.md)
 
-工作台以 V4.2 架构图为索引，按主链、五大资产库和飞轮呈现资料。四个操作页支持三维路由、写稿 Prompt 组装、代码硬门禁、SOP 核对及人工改稿差分。
+选择赛道、平台、漏斗和体裁，填写本轮选题、受众、可表达事实、一手证据、授权和账号承接。就绪后复制完整启动 Prompt，在 ChatGPT、WorkBuddy 或 Agent 会话附上相关资料。结构化导出为任务 JSON，可由 Skill 重验或重新导入网页。
 
-最新资料源为 `content-decision-workbench-v4.2.zip`。V4.2 新增的营销候选已接入写稿路由，三平台规则快照可在 SOP 页逐平台查阅。
+## 资料与范围
 
-## 原件与标准数据
-
-| 资料 | GitHub |
-| --- | --- |
-| V4.2 工程指导书 | [原始 DOCX](docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx) · [完整 Markdown](docs/guide-v42.md) |
-| 链路架构 | [本轮 WebP](assets/architecture-v42.webp) · [书内原 PNG](docs/口播系统V4.2_一体化自进化完整链路架构图.png) |
-| 四平台 SOP | [XLSX 原表](platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx) · [334 项分层 JSON](platform-sop/full-checklist.json) · [243 项 Q1 原始 JSON](platform-sop/q1_checklist.json) |
-| V4.2 新增资料 | [营销公式原始 JSON](kernel/blocks/marketing_formulas_menu.json) · [三平台规则原始 JSON](platform-sop/three_platform_rules_2026.json) |
-| 金稿、反例和差分 | [语料目录](corpus/) · [回归集](evals/golden_regression_set_v1.json) · [实际回归报告](evals/regression-report.json) · [GOLD-05 试跑资料](evals/acceptance/GOLD-05/) |
-| Skill 交接 | [Skill](skill/SKILL.md) · [交接与维护](DEPLOY_GUIDE.md) · [GPT 部署说明](GPT_DEPLOY_PROMPT.md) |
-
-SOP 引用保留工作簿中的原始依据类别和日期。账号能力按各赛道源文件中的待回填状态显示。网页组装 Prompt 并执行代码硬查，独立写稿、模型质检、人终审和发布后数据回流适用各自运行条件。
+- [工程指导书原件](docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx)与[链路架构终版](assets/architecture-v42.webp)为本轮上传原件。原件中的旧口径以[现行范围核验](docs/scope-audit-v42.md)对照。
+- SOP 只覆盖小红书、抖音与微信视频号。共有 [253 项分层检查](platform-sop/full-checklist.json)、[186 项 Q1](platform-sop/q1_checklist.json)、[工作簿](platform-sop/三平台内容SOP与Q1_20261203.xlsx)及[规则与公开依据](platform-sop/three_platform_rules_2026.json)。
+- [GOLD-05](evals/acceptance/GOLD-05/)包含既有样稿、实际启动参数、完整 Prompt 与机器回归记录。它可用于演练启动链路，无需把旧样稿里的案例主张带入新任务。
 
 ## 维护
 
-- 在原来的 `kernel/`、`tracks/`、`corpus/`、`platform-sop/` 或 `docs/` 更新资料，保留既有 ID 与来源路径。
-- 运行以下步骤重建网页所需的资料并复验。新增或调整资料入口时维护 [档案生成脚本](scripts/build-registry.mjs) 与 [源文件配置](workbench.config.json)。
+更新源文件时沿用现有编号和定位。私有账号及客户事实留在授权环境。先修改 `kernel/`、`tracks/`、`corpus/` 或 `platform-sop/` 内对应源文件，再重建和复测。维护环境需要 Python 3 与 Node 20+。
 
 ```bash
 python3 scripts/build-docs.py
-python3 skill/scripts/eval_regression.py > evals/regression-report.json
+python3 -B skill/scripts/eval_regression.py > evals/regression-report.json
 node scripts/build-bundle.mjs
 node scripts/build-registry.mjs
+node scripts/validate-kb.mjs
 python3 -m http.server 8788
 ```
 
-本地打开 `http://127.0.0.1:8788/workbench/`。提交 `main` 后由 [Pages 工作流](.github/workflows/deploy-pages.yml) 校验生成文件并部署。
+本地地址为 `http://127.0.0.1:8788/workbench/`。仓库的合并和发布由 [Pages 工作流](.github/workflows/deploy-pages.yml) 校验。

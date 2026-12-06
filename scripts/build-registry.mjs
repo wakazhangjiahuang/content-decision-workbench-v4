@@ -11,6 +11,7 @@ const kernel = 'kernel/';
 const checked = parse('platform-sop/full-checklist.json');
 const q1 = parse('platform-sop/q1_checklist.json');
 const report = parse('evals/regression-report.json');
+const intake = parse('kernel/intake-contract.json');
 
 function attachment(title, file) {
   const bytes = read(file);
@@ -20,28 +21,30 @@ function attachment(title, file) {
 const modules = [
   ['guide-v42', '项目原件', 'V4.2 工程落地指导书', '六章、九张原表与书内原图。保留 Word 原件，另提供网页全文及 Markdown。',
     [['网页全文', 'workbench/guide.html'], ['原始 DOCX', config.inputs.guide], ['全文 Markdown', 'docs/guide-v42.md']]],
-  ['architecture-v42', '项目原件', '三列一体化架构图', '主链 8 步、五大资产库、飞轮 6 节点与分层回退。',
+  ['architecture-v42', '项目原件', '三列一体化架构图（核验终版）', '主链 8 步、五大资产库、飞轮 6 节点与分层回退。原图中旧统计以本轮现行范围核验为准。',
     [['本轮上传 WebP', config.inputs.diagram], ['指导书内嵌原图 PNG', config.inputs.originalDiagram]]],
+  ['scope-audit-v42', '项目原件', '三平台范围与全链路核验', '现行 SOP 范围、事实卡补齐、启动词与八步模块复测。',
+    [['核验报告 Markdown', 'docs/scope-audit-v42.md'], ['自动核验脚本', 'scripts/validate-kb.mjs']]],
   ['routing-blocks', '库 1 · 决策方法', '三维 12 块积木与写稿方法', '3 平台 × 4 漏斗 × 5 体裁，按事实与选题选择。',
-    [['12 块积木 JSON', kernel+'blocks/12_blocks.json'], ['进攻写稿 Prompt', kernel+'prompts/01_offensive_writer_prompt.md']]],
+    [['12 块积木 JSON', kernel+'blocks/12_blocks.json'], ['完整任务启动模板', kernel+'prompts/01_offensive_writer_prompt.md'], ['输入与证据合同', kernel+'intake-contract.json']]],
   ['marketing-formulas', '库 1 · 决策方法', '营销公式、开场钩子与 Calling 候选', '保留公式与钩子的原有编号、证据要求和适用条件。路由仅抽取本轮匹配项。',
     [['营销公式菜单原始 JSON', kernel+'blocks/marketing_formulas_menu.json']]],
   ['quality-rules', '库 2 · 判据规则', '冲突、硬门禁与动态六题', '供路由、代码硬查和独立质检使用。',
     [['6 条冲突', kernel+'judges/conflict_rules.json'], ['硬门禁规则', kernel+'judges/hard_gate_rules.json'], ['24 题库', kernel+'judges/24_jev_questions.json'], ['独立质检 Prompt', kernel+'prompts/02_independent_judge_prompt.md']]],
-  ['platform-sop', '库 2 · 判据规则', '四平台 SOP 与 Q1 速查', '原 XLSX 含 '+checked.total+' 条流程检查项，其中 '+q1.total+' 条 Q1。网页保留 L1–L3 和来源依据。',
-    [['来源总表 XLSX', config.inputs.sop], [q1.total+' 项 Q1 原始 JSON', 'platform-sop/q1_checklist.json'], [checked.total+' 项分层 JSON', 'platform-sop/full-checklist.json']]],
-  ['platform-rules-2026', '库 2 · 判据规则', '三平台规则资料快照', '按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。',
-    [['三平台规则原始 JSON', 'platform-sop/three_platform_rules_2026.json']]],
+  ['platform-sop', '库 2 · 判据规则', '三平台 SOP 与 Q1 速查', '现行 XLSX 含 '+checked.total+' 条流程检查项，其中 '+q1.total+' 条 Q1。网页保留 L1–L3 和来源依据。',
+    [['三平台 XLSX', config.inputs.sop], [q1.total+' 项 Q1 JSON', 'platform-sop/q1_checklist.json'], [checked.total+' 项分层 JSON', 'platform-sop/full-checklist.json']]],
+  ['platform-rules-2026', '库 2 · 判据规则', '三平台规则资料快照', '保留经核验的公开法律与平台资料入口，运营假设有独立标注。',
+    [['三平台规则与原文链接 JSON', 'platform-sop/three_platform_rules_2026.json']]],
   ['corpus', '库 4 · 金稿与差分', '金稿、失败反例与人工改稿差分', '完整保留脚本、反例标签、原因和改稿差分。按原 ID 查阅。',
     [['金稿 JSONL', 'corpus/golden_scripts.jsonl'], ['失败反例 JSONL', 'corpus/negative_scripts.jsonl'], ['改稿差分 JSONL', 'corpus/edit_pairs.jsonl']]],
   ['GOLD-05', '库 4 · 金稿与差分', 'GOLD-05 直播回放改稿交接验收', '同一资产 ID 下关联完整金稿、实际修改稿、PASS 和 BLOCK 回执。',
-    [['来源金稿集合', 'corpus/golden_scripts.jsonl'], ['原始 Markdown', 'evals/acceptance/GOLD-05/original.md'], ['V4.2 路由与候选结果', 'evals/acceptance/GOLD-05/intake-v42.json'], ['实际修改稿 JSON', 'evals/acceptance/GOLD-05/GOLD-05.json'], ['通过回执', 'evals/acceptance/GOLD-05/GOLD-05-audit.json'], ['缺证拦截回执', 'evals/acceptance/GOLD-05/failed-audit.json'], ['验收说明', 'evals/acceptance/GOLD-05/README.md']]],
-  ['evaluation', '库 5 · 脚本与评测', '十字段交付与真实回归报告', '基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。',
+    [['来源金稿集合', 'corpus/golden_scripts.jsonl'], ['原始 Markdown', 'evals/acceptance/GOLD-05/original.md'], ['V4.2 启动任务 JSON', 'evals/acceptance/GOLD-05/intake-v42.json'], ['完整启动词实测样例', 'evals/acceptance/GOLD-05/launch.md'], ['实际修改稿 JSON', 'evals/acceptance/GOLD-05/GOLD-05.json'], ['通过回执', 'evals/acceptance/GOLD-05/GOLD-05-audit.json'], ['缺证拦截回执', 'evals/acceptance/GOLD-05/failed-audit.json'], ['验收说明', 'evals/acceptance/GOLD-05/README.md']]],
+  ['evaluation', '库 5 · 脚本与评测', '十字段交付与真实回归报告', '基线回归覆盖 8 篇金稿与 6 篇反例；文本和体裁进入硬门禁，预置标签和人评没有参与判断。',
     [['回归集 JSON', 'evals/golden_regression_set_v1.json'], ['本轮回归报告 JSON', 'evals/regression-report.json'], ['十字段 XLSX 导出脚本', 'skill/scripts/export_xlsx.py'], ['回归执行脚本', 'skill/scripts/eval_regression.py']]],
   ['skill-handoff', '库 5 · 脚本与评测', 'Skill、部署与网页数据交接', '网页导出草稿 JSON，Python 硬门禁可生成回执并导回。模型写审需另行启动。',
     [['Skill 入口', 'skill/SKILL.md'], ['硬门禁脚本', 'skill/scripts/hard_gate.py'], ['路由脚本', 'skill/scripts/intake.py'], ['部署指南', 'DEPLOY_GUIDE.md'], ['GPT 部署 Prompt', 'GPT_DEPLOY_PROMPT.md']]],
 ];
-const trackTitles = { illustration: '插画', 'ai-video': 'AI 视频', 'hot-spring': '温泉', 'jiyu-ai-dev': '技域 AI 开发', 'ai-products': 'AI 产品', '_template_new_track': '新赛道模板' };
+const trackTitles = intake.track_labels;
 for (const [id, title] of Object.entries(trackTitles)) {
   const base = 'tracks/' + id;
   const files = [['事实卡 Markdown', base+'/01_fact_sheet.md'], ['账号权限 JSON', base+'/02_accounts.json'], ['外部数据 JSON', base+'/03_external_data.json']];
@@ -66,8 +69,8 @@ const sections = [
   ]},
   { id: 'libraries', title: '资产底座 · 五大专库', points: [
     ['决策与体裁方法', '三维积木、各体裁骨架与平台指南。', 'workbench/content.html?asset=routing-blocks'],
-    ['判据、评分与规则', '冲突规则、题库、硬门禁和四平台 SOP。', 'workbench/content.html?asset=quality-rules'],
-    ['行业与账号数据', '五个现有赛道包和一个新赛道模板。', 'workbench/content.html?asset=illustration'],
+    ['判据、评分与规则', '冲突规则、题库、硬门禁和三平台 SOP。', 'workbench/content.html?asset=quality-rules'],
+    ['行业与账号数据', '六个行业及一个独立建档模板。', 'workbench/content.html?asset=illustration'],
     ['金稿与改稿差分', '原稿、结构反例与人工改稿经验。', 'workbench/content.html?asset=corpus'],
     ['流程脚本与评测', '取用、扫描、回归、十字段 XLSX 导出。', 'workbench/content.html?asset=evaluation'],
   ]},

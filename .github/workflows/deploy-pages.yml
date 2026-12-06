@@ -27,6 +27,7 @@ jobs:
           python3 -B skill/scripts/eval_regression.py > evals/regression-report.json
           node scripts/build-bundle.mjs
           node scripts/build-registry.mjs
+          node scripts/validate-kb.mjs
           node --check workbench/app.js
           node --check workbench/gate.js
           node --check workbench/catalog.js

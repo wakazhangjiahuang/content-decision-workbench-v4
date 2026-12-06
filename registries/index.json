@@ -7,16 +7,26 @@
     "guide": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
     "originalDiagram": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
     "diagram": "assets/architecture-v42.webp",
-    "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
+    "sop": "platform-sop/三平台内容SOP与Q1_20261203.xlsx"
   },
   "sourceArchive": {
     "name": "content-decision-workbench-v4.2.zip",
     "sha256": "ffb306a0a1123d870d32eca2458004427722edd4cc36eb6f561049a6302a0622"
   },
+  "sourceRevision": {
+    "guide": {
+      "name": "口播营销内容决策与质检系统_V4.2工程落地指导书 (1).docx",
+      "sha256": "26e160b76590e0a5ce5c2146d68d46a79f8a9dbcef0e68f3970e7d57ba90b021"
+    },
+    "diagram": {
+      "name": "Code_Generated_Image (3).webp",
+      "sha256": "9023526561b98b888e48f14eb29507589e0d72d0c7ee124585ba7ef3294d8ca3"
+    }
+  },
   "counts": {
-    "sop": 334,
-    "q1": 243,
-    "tracks": 5,
+    "sop": 253,
+    "q1": 186,
+    "tracks": 6,
     "regression": 14
   },
   "entries": [
@@ -30,41 +40,62 @@
         {
           "title": "网页全文",
           "path": "workbench/guide.html",
-          "sha256": "7115f5fb57222a1151e2747b5a5c239b24f7bb5f84ba07a1d1b17b04375f6b19",
-          "size": 33742
+          "sha256": "63da77f07a73185030b2836eca65d2aef77368350371f3bd392f8262074a1b63",
+          "size": 35038
         },
         {
           "title": "原始 DOCX",
           "path": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
-          "sha256": "bcbf1250ab133ce7d31330085cce3f9d9bc3448117c870b84770aeb91e590262",
-          "size": 1197683
+          "sha256": "26e160b76590e0a5ce5c2146d68d46a79f8a9dbcef0e68f3970e7d57ba90b021",
+          "size": 1262686
         },
         {
           "title": "全文 Markdown",
           "path": "docs/guide-v42.md",
-          "sha256": "61f9042b38951427d3d7420060d75faea777ed0ec4814d491f9e6c5552aa6100",
-          "size": 28830
+          "sha256": "f404b30e0cae7b596f22f4ca29f4452a0034d13a4d5cc62f5e4cf800b8e50347",
+          "size": 30109
         }
       ]
     },
     {
       "id": "architecture-v42",
       "category": "项目原件",
-      "title": "三列一体化架构图",
-      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "title": "三列一体化架构图（核验终版）",
+      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。原图中旧统计以本轮现行范围核验为准。",
       "url": "workbench/content.html?asset=architecture-v42",
       "files": [
         {
           "title": "本轮上传 WebP",
           "path": "assets/architecture-v42.webp",
-          "sha256": "ea429d478da8d1654462d7fe3b325a05ed86809bb86e2f29fda2acb4003553b0",
-          "size": 378542
+          "sha256": "9023526561b98b888e48f14eb29507589e0d72d0c7ee124585ba7ef3294d8ca3",
+          "size": 446446
         },
         {
           "title": "指导书内嵌原图 PNG",
           "path": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
-          "sha256": "92d839622eed90f737ab275284961ac869e7d3372f05216e68c545667bc1e7d1",
-          "size": 1165847
+          "sha256": "e613349731c50f8684cdeb1982ada064e3fbc2d082678dddef5e1e850516beab",
+          "size": 1231545
+        }
+      ]
+    },
+    {
+      "id": "scope-audit-v42",
+      "category": "项目原件",
+      "title": "三平台范围与全链路核验",
+      "summary": "现行 SOP 范围、事实卡补齐、启动词与八步模块复测。",
+      "url": "workbench/content.html?asset=scope-audit-v42",
+      "files": [
+        {
+          "title": "核验报告 Markdown",
+          "path": "docs/scope-audit-v42.md",
+          "sha256": "eb6531b830f0493a1b30b0a0c1dafce6d4a847bb0c080f19d12e3af9e097d97c",
+          "size": 3585
+        },
+        {
+          "title": "自动核验脚本",
+          "path": "scripts/validate-kb.mjs",
+          "sha256": "eb32b37881c0cabae6800cc8bbffcc52499645b8235fba2ce9cdaaf612c5734a",
+          "size": 5850
         }
       ]
     },
@@ -82,10 +113,16 @@
           "size": 4466
         },
         {
-          "title": "进攻写稿 Prompt",
+          "title": "完整任务启动模板",
           "path": "kernel/prompts/01_offensive_writer_prompt.md",
-          "sha256": "6a4d14c32941cbf2cbdde425e0e8b998c05265deff39e1d50bce7ac43ff0e39a",
-          "size": 1597
+          "sha256": "8ce245252c4b121f767d1e851cfba1f6da14419aa7dcd03ed7e704777828faf1",
+          "size": 3050
+        },
+        {
+          "title": "输入与证据合同",
+          "path": "kernel/intake-contract.json",
+          "sha256": "c3528bc6806cff30b5beedbed9ad2ff84b65c1b93db3db18fc157c25e92a0c74",
+          "size": 1561
         }
       ]
     },
@@ -120,8 +157,8 @@
         {
           "title": "硬门禁规则",
           "path": "kernel/judges/hard_gate_rules.json",
-          "sha256": "a4e5234cf23cc376186a2a95321f835d8305d92bacea376dc647a6e00feaf940",
-          "size": 935
+          "sha256": "2232f929aaec66203c593afa82b6685279481f1e01db28abb0efe2f3aedc50f8",
+          "size": 1016
         },
         {
           "title": "24 题库",
@@ -132,35 +169,35 @@
         {
           "title": "独立质检 Prompt",
           "path": "kernel/prompts/02_independent_judge_prompt.md",
-          "sha256": "c1207d7ffd5750f7d2d082aa7536faaa9f89188d4ed5931751798b8a2a737835",
-          "size": 1737
+          "sha256": "88afed4fc783904a479376f659f3956b186126deb2e2582648d783bc604c3207",
+          "size": 1802
         }
       ]
     },
     {
       "id": "platform-sop",
       "category": "库 2 · 判据规则",
-      "title": "四平台 SOP 与 Q1 速查",
-      "summary": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "title": "三平台 SOP 与 Q1 速查",
+      "summary": "现行 XLSX 含 253 条流程检查项，其中 186 条 Q1。网页保留 L1–L3 和来源依据。",
       "url": "workbench/content.html?asset=platform-sop",
       "files": [
         {
-          "title": "来源总表 XLSX",
-          "path": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx",
-          "sha256": "7ba0e706674751990978386cdffe9dab701eb31516be4c4832b95317ec8f7614",
-          "size": 139794
+          "title": "三平台 XLSX",
+          "path": "platform-sop/三平台内容SOP与Q1_20261203.xlsx",
+          "sha256": "5f46f3a1be9392509ac786e67f7ffe262bac6b4275499cb99c16c997fdd381ba",
+          "size": 127412
         },
         {
-          "title": "243 项 Q1 原始 JSON",
+          "title": "186 项 Q1 JSON",
           "path": "platform-sop/q1_checklist.json",
-          "sha256": "352670f7eccdac042de0d94830b843b1099ac098434fb9cb6382809e6b471267",
-          "size": 108140
+          "sha256": "27238ebfa0c0841b291f0aa61d456c48e59206710688a3443ac6d895ad0a604a",
+          "size": 81999
         },
         {
-          "title": "334 项分层 JSON",
+          "title": "253 项分层 JSON",
           "path": "platform-sop/full-checklist.json",
-          "sha256": "ed10eb1e2701f29e61e2b5b604cba6030f20ec16431f3a0f1fff51322a78e835",
-          "size": 266625
+          "sha256": "0f298649d25381469fb1fc4705e794fed74e7638c9df63d22a17666565582e87",
+          "size": 200952
         }
       ]
     },
@@ -168,14 +205,14 @@
       "id": "platform-rules-2026",
       "category": "库 2 · 判据规则",
       "title": "三平台规则资料快照",
-      "summary": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "summary": "保留经核验的公开法律与平台资料入口，运营假设有独立标注。",
       "url": "workbench/content.html?asset=platform-rules-2026",
       "files": [
         {
-          "title": "三平台规则原始 JSON",
+          "title": "三平台规则与原文链接 JSON",
           "path": "platform-sop/three_platform_rules_2026.json",
-          "sha256": "36bdfa627b0c8c28ec990927ce338cfbde1b2890b8c712e85a7a9a1e8907823a",
-          "size": 4157
+          "sha256": "1eb7e288022821539ffa20cae9011bfdaebda98f56b465cc27a6b7d9923642aa",
+          "size": 3626
         }
       ]
     },
@@ -226,10 +263,16 @@
           "size": 2320
         },
         {
-          "title": "V4.2 路由与候选结果",
+          "title": "V4.2 启动任务 JSON",
           "path": "evals/acceptance/GOLD-05/intake-v42.json",
-          "sha256": "e582252c99d829c422999b3698c50c373a581aade3e482f2691dd09707b72b0d",
-          "size": 7270
+          "sha256": "e5bf74abcf2b81abc9e3bd98f7522fac73ad522e184127cb6d6ff564e7deca10",
+          "size": 11528
+        },
+        {
+          "title": "完整启动词实测样例",
+          "path": "evals/acceptance/GOLD-05/launch.md",
+          "sha256": "bb7d8c63fc244c44b8a4c3daa3010ac96fe7804e8ee36786598c228f72d1c6e8",
+          "size": 5828
         },
         {
           "title": "实际修改稿 JSON",
@@ -252,8 +295,8 @@
         {
           "title": "验收说明",
           "path": "evals/acceptance/GOLD-05/README.md",
-          "sha256": "5e06a5cb78de1fa0db33d705e5d3836edb52a436002a0f74ba92b3cd9d15c6b6",
-          "size": 948
+          "sha256": "3fbf52dd1ebb59a61aa2e270ec1060de6cc336461a9ee92b3bb5e75bf942d5db",
+          "size": 709
         }
       ]
     },
@@ -261,7 +304,7 @@
       "id": "evaluation",
       "category": "库 5 · 脚本与评测",
       "title": "十字段交付与真实回归报告",
-      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；文本和体裁进入硬门禁，预置标签和人评没有参与判断。",
       "url": "workbench/content.html?asset=evaluation",
       "files": [
         {
@@ -273,8 +316,8 @@
         {
           "title": "本轮回归报告 JSON",
           "path": "evals/regression-report.json",
-          "sha256": "7db05a29bd61cab4ab5205a950f53639565c70e82efd5f02b7506d3fffdd5f9e",
-          "size": 3122
+          "sha256": "69c7e223e06da9b1daaef3f80806b558de6e344e5288414d25c62d4e0a11819c",
+          "size": 3421
         },
         {
           "title": "十字段 XLSX 导出脚本",
@@ -285,8 +328,8 @@
         {
           "title": "回归执行脚本",
           "path": "skill/scripts/eval_regression.py",
-          "sha256": "6129160117ca641f732b44df13ea6cb1f92f22382f1dcf14a70e0bb937b6f2e8",
-          "size": 2894
+          "sha256": "d1f77c702beedc60ca57c95f17fed993b83ae2f2209e632c99cfc230a42f5d43",
+          "size": 1906
         }
       ]
     },
@@ -300,39 +343,39 @@
         {
           "title": "Skill 入口",
           "path": "skill/SKILL.md",
-          "sha256": "cd4cdf2247b863f3d5ef6da689dfb25baf5668e1cc6eff5a2cc7856d74fa0d11",
-          "size": 2749
+          "sha256": "1f53286c7a3b6a947c8e4ab07b04335c382fa02cff07152efe143121438659d5",
+          "size": 2411
         },
         {
           "title": "硬门禁脚本",
           "path": "skill/scripts/hard_gate.py",
-          "sha256": "d90660500835f9527635a767a781ecb5c475b7b0105f30614204b329e59515b6",
-          "size": 4827
+          "sha256": "4715de33fa0662397acb7869470dd8001acfeedd76044e455d6402e785c7184c",
+          "size": 6349
         },
         {
           "title": "路由脚本",
           "path": "skill/scripts/intake.py",
-          "sha256": "a3c808669e5e34c40cd714d21c6891bb5131198004595213393be89ad889c4c1",
-          "size": 4622
+          "sha256": "0ef51bda059a469c12d862ae3bccb08b66355386a049e8bcf36195f00337273a",
+          "size": 7485
         },
         {
           "title": "部署指南",
           "path": "DEPLOY_GUIDE.md",
-          "sha256": "965ae2f70e6899f7a735f176c72e6c031464c67404edc3b2e8acd3a89ae89883",
-          "size": 3556
+          "sha256": "8fe0097c2a40f51d18f4254994ca29451493f7d72051b469c42bd77cd5c87354",
+          "size": 1405
         },
         {
           "title": "GPT 部署 Prompt",
           "path": "GPT_DEPLOY_PROMPT.md",
-          "sha256": "1b26b12e86ba79b7ac9adafd958f0c18459ff3e28f5612214854d2e05ba01fb9",
-          "size": 816
+          "sha256": "6fb35fe082f9c0a22d8f4b9ae0e61b75723b4117e4ddfe0ba6acd58c08104607",
+          "size": 716
         }
       ]
     },
     {
       "id": "illustration",
       "category": "库 3 · 行业资料",
-      "title": "插画",
+      "title": "商业插画",
       "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
       "url": "workbench/content.html?asset=illustration",
       "files": [
@@ -345,8 +388,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/illustration/02_accounts.json",
-          "sha256": "160d3ac14a8a47b6a4bcfe1cea2f28fc00f472b2066bbf8be9feb3e8a3d7726d",
-          "size": 917
+          "sha256": "19e1fbfb30a74e05de816907a8d6aede8fc81dfdd45dacbf3ac750f1070f88b3",
+          "size": 1094
         },
         {
           "title": "外部数据 JSON",
@@ -378,8 +421,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/ai-video/02_accounts.json",
-          "sha256": "5ec23b2a61d2d3f2bf2ce12374f4e4146e29af2095f87eb6cca56efa55d0977b",
-          "size": 913
+          "sha256": "290a06bf3fe105f4f70bdd4cc7f71a927e09d7a235b6894b247e3f3961c70a13",
+          "size": 1090
         },
         {
           "title": "外部数据 JSON",
@@ -411,8 +454,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/hot-spring/02_accounts.json",
-          "sha256": "8a514ffbf4b5e0b96427ecd49a6df5af405b70e956e6a99ae71f15945e595d15",
-          "size": 915
+          "sha256": "439d1323d07bf14c32ba59335116668bb8a54283e6fef5cf37617481c0d76d8c",
+          "size": 1092
         },
         {
           "title": "外部数据 JSON",
@@ -444,8 +487,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/jiyu-ai-dev/02_accounts.json",
-          "sha256": "c2a6d662cce75a04fd5857086551d3672df7f632dc8a6c53ef003fd52805a19d",
-          "size": 916
+          "sha256": "62747be934b6d42175b6c8f84f499923ea4815ec304e6af23484b32780bb0c5a",
+          "size": 1093
         },
         {
           "title": "外部数据 JSON",
@@ -458,7 +501,7 @@
     {
       "id": "ai-products",
       "category": "库 3 · 行业资料",
-      "title": "AI 产品",
+      "title": "AI 产品分享",
       "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
       "url": "workbench/content.html?asset=ai-products",
       "files": [
@@ -471,8 +514,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/ai-products/02_accounts.json",
-          "sha256": "2b397ea2c5f0f040def8081c25c2ff6f5c92d8d6c1e65c3805e66ffb789c1409",
-          "size": 916
+          "sha256": "75da33d27a0d488c4bfadfdee034ab771c1d783178a295a849b151be030cfd08",
+          "size": 1093
         },
         {
           "title": "外部数据 JSON",
@@ -483,9 +526,36 @@
       ]
     },
     {
+      "id": "construction",
+      "category": "库 3 · 行业资料",
+      "title": "传统建筑工程",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=construction",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/construction/01_fact_sheet.md",
+          "sha256": "ab7943e782b7aa6429059b0854fcfc67e48e8a2ce1a7c093eff5e56484112cf6",
+          "size": 574
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/construction/02_accounts.json",
+          "sha256": "74951acc83ac2c208d5891b64f1aaa68f7594c12c0280a6c0d3fca4790a25cff",
+          "size": 1094
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/construction/03_external_data.json",
+          "sha256": "028ecc377aa8ab5d67632b3ab794bf30599da53914ceae4a259cba016fdc8862",
+          "size": 294
+        }
+      ]
+    },
+    {
       "id": "template-new-track",
       "category": "库 3 · 行业资料",
-      "title": "新赛道模板",
+      "title": "新建赛道模板",
       "summary": "用于补建新赛道，保留原有模板目录。",
       "url": "workbench/content.html?asset=template-new-track",
       "files": [
@@ -498,8 +568,8 @@
         {
           "title": "账号权限 JSON",
           "path": "tracks/_template_new_track/02_accounts.json",
-          "sha256": "7c5a4b89d1fc3d83fd4aa68a546545facf3546ebd783e15f8b3262716d7b6598",
-          "size": 924
+          "sha256": "575e438c736a8abcba0592e0ce3ece0cac774247595d6f944a602ec1e77e6dfd",
+          "size": 1101
         },
         {
           "title": "外部数据 JSON",
@@ -568,12 +638,12 @@
         ],
         [
           "判据、评分与规则",
-          "冲突规则、题库、硬门禁和四平台 SOP。",
+          "冲突规则、题库、硬门禁和三平台 SOP。",
           "workbench/content.html?asset=quality-rules"
         ],
         [
           "行业与账号数据",
-          "五个现有赛道包和一个新赛道模板。",
+          "六个行业及一个独立建档模板。",
           "workbench/content.html?asset=illustration"
         ],
         [
@@ -625,5 +695,5 @@
       ]
     }
   ],
-  "revision": "e10a3ddab2d76dfc3634ffdcf874d7a7ae924f88f32d75993016732aeb58ffb8"
+  "revision": "7f9a0bb77e55363c07c758347c6266229fa5ae0676a2ac6c5869ad3f601c0771"
 }

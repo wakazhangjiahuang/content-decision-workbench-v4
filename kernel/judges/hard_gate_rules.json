@@ -1,6 +1,7 @@
 {
   "version": "4.2.0",
   "max_cover_main_chars": 22,
+  "latin_letter_weight": 0.5,
   "max_f5_total_chars": 180,
   "max_subtitle_overlap_ratio": 0.45,
   "banned_ai_tells": [
@@ -29,6 +30,7 @@
     "记录准备.{0,25}验收时间"
   ],
   "need_marker": "[NEED:",
+  "need_pattern": "\\[NEED(?:\\s*[:：]|\\s*\\])",
   "evidence_overclaim_rules": {
     "L1": [
       "量产实测",

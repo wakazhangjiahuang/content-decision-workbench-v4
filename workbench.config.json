@@ -7,10 +7,20 @@
     "guide": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
     "originalDiagram": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
     "diagram": "assets/architecture-v42.webp",
-    "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
+    "sop": "platform-sop/三平台内容SOP与Q1_20261203.xlsx"
   },
   "sourceArchive": {
     "name": "content-decision-workbench-v4.2.zip",
     "sha256": "ffb306a0a1123d870d32eca2458004427722edd4cc36eb6f561049a6302a0622"
+  },
+  "sourceRevision": {
+    "guide": {
+      "name": "口播营销内容决策与质检系统_V4.2工程落地指导书 (1).docx",
+      "sha256": "26e160b76590e0a5ce5c2146d68d46a79f8a9dbcef0e68f3970e7d57ba90b021"
+    },
+    "diagram": {
+      "name": "Code_Generated_Image (3).webp",
+      "sha256": "9023526561b98b888e48f14eb29507589e0d72d0c7ee124585ba7ef3294d8ca3"
+    }
   }
 }
