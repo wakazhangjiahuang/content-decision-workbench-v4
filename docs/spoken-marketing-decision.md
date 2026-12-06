@@ -32,7 +32,7 @@
 
 ### 独立回执
 
-审稿会话只拿到一份请求、必要证据和任务要求，考察买方、转化和平台风险三个视角。每场记录真实会话或运行标识。填写 `request_digest, order, mode, session, origin, winner, perspectives, eliminated, angles_distinct, angle_reason, checks`。其中 `perspectives` 含 `buyer, conversion, risk`，`eliminated` 用其余入围稿 ID 作为键。每个 `checks` 项为 `{id, pass, field, quote, reason, return_to, evidence_ids}`。 `pass` 是布尔值。逐字引用对应字段，正文兑现通过时还要引用该稿正文实际指向的原件 ID。失败项的 `return_to` 选 `route`、`evidence` 或 `writer`。同一候选需获得两份独立回执并通过动态六题与 CLICK、DELIVERY、ACTION。
+审稿会话只拿到一份请求、必要证据和任务要求，考察买方、转化和平台风险三个视角。每场记录真实会话或运行标识。填写 `request_digest, order, mode, session, origin, winner, perspectives, eliminated, angles_distinct, angle_reason, checks`。其中 `perspectives` 含 `buyer, conversion, risk`，`eliminated` 用其余入围稿 ID 作为键。每个 `checks` 项为 `{id, pass, field, quote, reason, return_to, evidence_ids}`。 `pass` 是布尔值。逐字引用题目指定的稿件字段。审稿请求包含稿件与原件的对应引文，正文兑现通过时还要填写本稿正文实际指向的原件 ID。失败项的 `return_to` 选 `route`、`evidence` 或 `writer`。同一候选需获得两份独立回执并通过动态六题与 CLICK、DELIVERY、ACTION。
 
 正反序胜者冲突时暂停。人工记录选择依据。提交两份重新独立核验的报告时附 `--arbitration <JSON>`，其中含 `previous_digest, human, reason`，`previous_digest` 为原 `assessment-*.json` 的规范 JSON SHA-256。定位为表达问题时同一路由定向改稿，未指定字段保留原文。定位为路由或证据问题时，修正后一并用 `prepare --previous-job <原任务目录>` 衔接同一任务 ID。全任务最多两轮返工，未达标保留人工处理状态。
 

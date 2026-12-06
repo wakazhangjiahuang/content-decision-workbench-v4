@@ -343,14 +343,14 @@
         {
           "title": "新版 Skill 执行与签核",
           "path": "docs/spoken-marketing-decision.md",
-          "sha256": "1420cc22511c63047401e18d847460417be281ddacd1351217c2ff5c76e2b08c",
-          "size": 6390
+          "sha256": "ab07363d39bc1a588e7be45fdd249e40e64a37394c7b3f96083136083aa87b89",
+          "size": 6456
         },
         {
           "title": "新版流水线脚本",
           "path": "skill/scripts/marketing_decision.py",
-          "sha256": "96fcb614fa24252c3db34ec12c2cd488f16fc44686e6d4f2e7969bce1a35108a",
-          "size": 27017
+          "sha256": "b3ff81e413c88e6cf89fa6d3510ec35374aa20dd60ffea4a9fe45e084f6c1da1",
+          "size": 27495
         },
         {
           "title": "V4.2 便携入口",
@@ -707,5 +707,5 @@
       ]
     }
   ],
-  "revision": "0a4047d0b01c518f2e1d5048358ee2b95b979b90203961736f265309c1b38229"
+  "revision": "8884375688924ab9629d031c80f8142e0dbc5bcda40384aa40fa865a1d0c14ec"
 }

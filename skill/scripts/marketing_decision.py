@@ -93,6 +93,17 @@ def repo_commit():
     return git("rev-parse", "HEAD")
 
 
+def verify_local_evidence(item, directory):
+    local = (directory / item["local_file"]).resolve()
+    require(local.is_relative_to(directory), "原件须位于本轮证据目录内。")
+    require(local.is_file() and local.stat().st_size > 0, f"原件不存在或为空 {item['id']}")
+    observed = hashlib.sha256(local.read_bytes()).hexdigest()
+    require(observed == item.get("file_sha256"), f"原件内容与记录不符 {item['id']}")
+    if item["kind"] == "text":
+        require(item["excerpt"] in local.read_text(encoding="utf-8"),
+                f"摘录无法在文本原件定位 {item['id']}")
+
+
 def read_evidence(path, selected, mode):
     facts = load(path)
     items = facts.get("items", [])
@@ -108,15 +119,7 @@ def read_evidence(path, selected, mode):
                 "正式任务要求记录实际查阅的证据。")
         require(item.get("kind") in {"text", "media", "account"}, "证据类型需为 text、media 或 account。")
         if item.get("local_file"):
-            directory = Path(path).resolve().parent
-            local = (directory / item["local_file"]).resolve()
-            require(local.is_relative_to(directory), "原件须位于本轮证据目录内。")
-            require(local.is_file() and local.stat().st_size > 0, f"原件不存在或为空 {item['id']}")
-            observed = hashlib.sha256(local.read_bytes()).hexdigest()
-            require(observed == item.get("file_sha256"), f"原件内容与记录不符 {item['id']}")
-            if item["kind"] == "text":
-                require(item["excerpt"] in local.read_text(encoding="utf-8"),
-                        f"摘录无法在文本原件定位 {item['id']}")
+            verify_local_evidence(item, Path(path).resolve().parent)
         else:
             url = urlsplit(item["reference"])
             require(url.scheme == "https" and bool(url.hostname) and not url.username,
@@ -135,6 +138,7 @@ def prepare(args):
     intake = prepare_packet(ROOT, args.task)
     if intake["status"] != "READY":
         raise Hold(intake["status"], json.dumps(intake["conflicts"] + intake["gaps"], ensure_ascii=False))
+    require(nonblank(args.task_id), "任务 ID 不能为空。")
     try:
         items = read_evidence(args.evidence, intake["input"], args.mode)
     except ValueError as error:
@@ -147,6 +151,7 @@ def prepare(args):
     data = {"schema": "smd-job-v1", "task_id": args.task_id, "mode": args.mode,
             "commit": repo_commit(), "route": selected, "questions": intake["dynamic_6_questions"],
             "prompt": intake["prompt"], "evidence": items, "q1": sop,
+            "evidence_directory": str(Path(args.evidence).resolve().parent),
             "platform_rules": load(ROOT / "platform-sop/three_platform_rules_2026.json")}
     if args.previous_job:
         prior = load(args.previous_job / "job.json")
@@ -268,7 +273,8 @@ def review_packet(job, current, order):
               "evidence": [{k: item[k] for k in (
                   "id", "reference", "locator", "excerpt", "supports", "kind", "authorization")}
                   for item in job["evidence"]],
-              "candidates": [{k: row[k] for k in ("id", *FIELDS)} for row in (current["candidates"][i] for i in ids)],
+              "candidates": [{**{k: row[k] for k in ("id", *FIELDS)}, "proof": row["trace"]["proof"]}
+                             for row in (current["candidates"][i] for i in ids)],
               "questions": job["questions"], "marketing": {k: v[0] for k, v in MARKETING.items()}}
     packet["digest"] = fingerprint(packet)
     return packet
@@ -316,12 +322,13 @@ def validate_review(report, packet, current, job):
     targets = {q["id"]: tuple(FIELDS[int(n) - 1] for n in re.findall(r"\b(0[1-9]|10)\b", q["fix_target"]))
                for q in job["questions"]}
     targets.update({key: spec[1] for key, spec in MARKETING.items()})
+    require(all(targets.values()), "动态题库存在无法对应稿件字段的题目。")
     checks = report.get("checks", [])
     require(isinstance(checks, list) and len(checks) == len(targets)
             and {v.get("id") for v in checks} == set(targets), "动态六题和三项兑现核对必须各有唯一回执。")
     for check in checks:
         field, quote = check.get("field"), check.get("quote")
-        require(field in FIELDS and nonblank(quote) and quote in quote_pool[field],
+        require(field in targets[check["id"]] and nonblank(quote) and quote in quote_pool[field],
                 f"审稿引文无法在对应字段逐字定位 {check['id']}")
         require(type(check.get("pass")) is bool and nonblank(check.get("reason")),
                 "缺少明确的是非与判据。")
@@ -495,6 +502,9 @@ def main():
             job = load(args.job / "job.json")
             require(job.get("schema") == "smd-job-v1" and job["commit"] == repo_commit(),
                     "当前 GitHub 规则版本与建卡版本不符。")
+            for item in job["evidence"]:
+                if item.get("local_file"):
+                    verify_local_evidence(item, Path(job["evidence_directory"]))
             commands = {"draft": draft, "review-requests": review_requests, "assess": assess, "export": export}
             print(json.dumps(commands[args.action](args, job), ensure_ascii=False, indent=2))
     except Hold as error:
