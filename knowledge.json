@@ -1,0 +1,1015 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "口播营销内容决策与质检工作台",
+    "description": "三列流程和五大资产库的 V4.2 原始资料索引。",
+    "repo": "wakazhangjiahuang/content-decision-workbench-v4",
+    "pagesUrl": "https://wakazhangjiahuang.github.io/content-decision-workbench-v4/",
+    "template": "jiyu",
+    "layout": "cards",
+    "visual": {
+      "font": "sans",
+      "density": "comfortable",
+      "accent": "#1E3A8A"
+    }
+  },
+  "sources": [
+    {
+      "id": "guide-v42-source-1",
+      "title": "网页全文",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/workbench/guide.html"
+    },
+    {
+      "id": "guide-v42-source-2",
+      "title": "原始 DOCX",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/%E5%8F%A3%E6%92%AD%E8%90%A5%E9%94%80%E5%86%85%E5%AE%B9%E5%86%B3%E7%AD%96%E4%B8%8E%E8%B4%A8%E6%A3%80%E7%B3%BB%E7%BB%9F_V4.2%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E6%8C%87%E5%AF%BC%E4%B9%A6.docx"
+    },
+    {
+      "id": "guide-v42-source-3",
+      "title": "全文 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/guide-v42.md"
+    },
+    {
+      "id": "architecture-v42-source-1",
+      "title": "本轮上传 WebP",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/assets/architecture-v42.webp"
+    },
+    {
+      "id": "architecture-v42-source-2",
+      "title": "指导书内嵌原图 PNG",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/%E5%8F%A3%E6%92%AD%E7%B3%BB%E7%BB%9FV4.2_%E4%B8%80%E4%BD%93%E5%8C%96%E8%87%AA%E8%BF%9B%E5%8C%96%E5%AE%8C%E6%95%B4%E9%93%BE%E8%B7%AF%E6%9E%B6%E6%9E%84%E5%9B%BE.png"
+    },
+    {
+      "id": "routing-blocks-source-1",
+      "title": "12 块积木 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/blocks/12_blocks.json"
+    },
+    {
+      "id": "routing-blocks-source-2",
+      "title": "进攻写稿 Prompt",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/prompts/01_offensive_writer_prompt.md"
+    },
+    {
+      "id": "quality-rules-source-1",
+      "title": "6 条冲突",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/judges/conflict_rules.json"
+    },
+    {
+      "id": "quality-rules-source-2",
+      "title": "硬门禁规则",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/judges/hard_gate_rules.json"
+    },
+    {
+      "id": "quality-rules-source-3",
+      "title": "24 题库",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/judges/24_jev_questions.json"
+    },
+    {
+      "id": "quality-rules-source-4",
+      "title": "独立质检 Prompt",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/prompts/02_independent_judge_prompt.md"
+    },
+    {
+      "id": "platform-sop-source-1",
+      "title": "来源总表 XLSX",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/%E5%9B%9B%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8SOP%E6%A0%87%E5%87%86%E6%89%A7%E8%A1%8C%E6%A3%80%E6%9F%A5%E8%A1%A8_20261203.xlsx"
+    },
+    {
+      "id": "platform-sop-source-2",
+      "title": "243 项 Q1 原始 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/q1_checklist.json"
+    },
+    {
+      "id": "platform-sop-source-3",
+      "title": "334 项分层 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/full-checklist.json"
+    },
+    {
+      "id": "corpus-source-1",
+      "title": "金稿 JSONL",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/corpus/golden_scripts.jsonl"
+    },
+    {
+      "id": "corpus-source-2",
+      "title": "失败反例 JSONL",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/corpus/negative_scripts.jsonl"
+    },
+    {
+      "id": "corpus-source-3",
+      "title": "改稿差分 JSONL",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/corpus/edit_pairs.jsonl"
+    },
+    {
+      "id": "GOLD-05-source-1",
+      "title": "来源金稿集合",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/corpus/golden_scripts.jsonl"
+    },
+    {
+      "id": "GOLD-05-source-2",
+      "title": "原始 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/original.md"
+    },
+    {
+      "id": "GOLD-05-source-3",
+      "title": "实际修改稿 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05.json"
+    },
+    {
+      "id": "GOLD-05-source-4",
+      "title": "通过回执",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05-audit.json"
+    },
+    {
+      "id": "GOLD-05-source-5",
+      "title": "缺证拦截回执",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/failed-audit.json"
+    },
+    {
+      "id": "GOLD-05-source-6",
+      "title": "验收说明",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/README.md"
+    },
+    {
+      "id": "evaluation-source-1",
+      "title": "回归集 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/golden_regression_set_v1.json"
+    },
+    {
+      "id": "evaluation-source-2",
+      "title": "本轮回归报告 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/regression-report.json"
+    },
+    {
+      "id": "evaluation-source-3",
+      "title": "十字段 XLSX 导出脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/export_xlsx.py"
+    },
+    {
+      "id": "evaluation-source-4",
+      "title": "回归执行脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/eval_regression.py"
+    },
+    {
+      "id": "skill-handoff-source-1",
+      "title": "Skill 入口",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/SKILL.md"
+    },
+    {
+      "id": "skill-handoff-source-2",
+      "title": "硬门禁脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/hard_gate.py"
+    },
+    {
+      "id": "skill-handoff-source-3",
+      "title": "路由脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/intake.py"
+    },
+    {
+      "id": "skill-handoff-source-4",
+      "title": "部署指南",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/DEPLOY_GUIDE.md"
+    },
+    {
+      "id": "skill-handoff-source-5",
+      "title": "GPT 部署 Prompt",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/GPT_DEPLOY_PROMPT.md"
+    },
+    {
+      "id": "illustration-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/illustration/01_fact_sheet.md"
+    },
+    {
+      "id": "illustration-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/illustration/02_accounts.json"
+    },
+    {
+      "id": "illustration-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/illustration/03_external_data.json"
+    },
+    {
+      "id": "illustration-source-4",
+      "title": "源信息卡",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/illustration/assets/%E6%8F%92%E7%94%BB%E4%BF%A1%E6%81%AF%E5%8D%A1.png"
+    },
+    {
+      "id": "ai-video-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-video/01_fact_sheet.md"
+    },
+    {
+      "id": "ai-video-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-video/02_accounts.json"
+    },
+    {
+      "id": "ai-video-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-video/03_external_data.json"
+    },
+    {
+      "id": "ai-video-source-4",
+      "title": "源信息卡",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-video/assets/%E4%BF%A1%E6%81%AF%E5%8D%A1.png"
+    },
+    {
+      "id": "hot-spring-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/hot-spring/01_fact_sheet.md"
+    },
+    {
+      "id": "hot-spring-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/hot-spring/02_accounts.json"
+    },
+    {
+      "id": "hot-spring-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/hot-spring/03_external_data.json"
+    },
+    {
+      "id": "hot-spring-source-4",
+      "title": "源信息卡",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/hot-spring/assets/%E6%B8%A9%E6%B3%89%E4%BF%A1%E6%81%AF%E5%8D%A1.png"
+    },
+    {
+      "id": "jiyu-ai-dev-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/jiyu-ai-dev/01_fact_sheet.md"
+    },
+    {
+      "id": "jiyu-ai-dev-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/jiyu-ai-dev/02_accounts.json"
+    },
+    {
+      "id": "jiyu-ai-dev-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/jiyu-ai-dev/03_external_data.json"
+    },
+    {
+      "id": "ai-products-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-products/01_fact_sheet.md"
+    },
+    {
+      "id": "ai-products-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-products/02_accounts.json"
+    },
+    {
+      "id": "ai-products-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/ai-products/03_external_data.json"
+    },
+    {
+      "id": "template-new-track-source-1",
+      "title": "事实卡 Markdown",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/_template_new_track/01_fact_sheet.md"
+    },
+    {
+      "id": "template-new-track-source-2",
+      "title": "账号权限 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/_template_new_track/02_accounts.json"
+    },
+    {
+      "id": "template-new-track-source-3",
+      "title": "外部数据 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/tracks/_template_new_track/03_external_data.json"
+    }
+  ],
+  "modules": [
+    {
+      "id": "guide-v42",
+      "title": "V4.2 工程落地指导书",
+      "summary": "六章、九张原表与书内原图。保留 Word 原件，另提供网页全文及 Markdown。",
+      "category": "项目原件",
+      "tags": [
+        "项目原件"
+      ],
+      "body": "六章、九张原表与书内原图。保留 Word 原件，另提供网页全文及 Markdown。",
+      "sourceRefs": [
+        "guide-v42-source-1",
+        "guide-v42-source-2",
+        "guide-v42-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "architecture-v42",
+      "title": "三列一体化架构图",
+      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "category": "项目原件",
+      "tags": [
+        "项目原件"
+      ],
+      "body": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "sourceRefs": [
+        "architecture-v42-source-1",
+        "architecture-v42-source-2"
+      ],
+      "records": []
+    },
+    {
+      "id": "routing-blocks",
+      "title": "三维 12 块积木与写稿方法",
+      "summary": "3 平台 × 4 漏斗 × 5 体裁，按事实与选题选择。",
+      "category": "库 1 · 决策方法",
+      "tags": [
+        "库 1 · 决策方法"
+      ],
+      "body": "3 平台 × 4 漏斗 × 5 体裁，按事实与选题选择。",
+      "sourceRefs": [
+        "routing-blocks-source-1",
+        "routing-blocks-source-2"
+      ],
+      "records": []
+    },
+    {
+      "id": "quality-rules",
+      "title": "冲突、硬门禁与动态六题",
+      "summary": "供路由、代码硬查和独立质检使用。",
+      "category": "库 2 · 判据规则",
+      "tags": [
+        "库 2 · 判据规则"
+      ],
+      "body": "供路由、代码硬查和独立质检使用。",
+      "sourceRefs": [
+        "quality-rules-source-1",
+        "quality-rules-source-2",
+        "quality-rules-source-3",
+        "quality-rules-source-4"
+      ],
+      "records": []
+    },
+    {
+      "id": "platform-sop",
+      "title": "四平台 SOP 与 Q1 速查",
+      "summary": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "category": "库 2 · 判据规则",
+      "tags": [
+        "库 2 · 判据规则"
+      ],
+      "body": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "sourceRefs": [
+        "platform-sop-source-1",
+        "platform-sop-source-2",
+        "platform-sop-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "corpus",
+      "title": "金稿、失败反例与人工改稿差分",
+      "summary": "完整保留脚本、反例标签、原因和改稿差分。按原 ID 查阅。",
+      "category": "库 4 · 金稿与差分",
+      "tags": [
+        "库 4 · 金稿与差分"
+      ],
+      "body": "完整保留脚本、反例标签、原因和改稿差分。按原 ID 查阅。",
+      "sourceRefs": [
+        "corpus-source-1",
+        "corpus-source-2",
+        "corpus-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "GOLD-05",
+      "title": "GOLD-05 直播回放改稿交接验收",
+      "summary": "同一资产 ID 下关联完整金稿、实际修改稿、PASS 和 BLOCK 回执。",
+      "category": "库 4 · 金稿与差分",
+      "tags": [
+        "库 4 · 金稿与差分"
+      ],
+      "body": "同一资产 ID 下关联完整金稿、实际修改稿、PASS 和 BLOCK 回执。",
+      "sourceRefs": [
+        "GOLD-05-source-1",
+        "GOLD-05-source-2",
+        "GOLD-05-source-3",
+        "GOLD-05-source-4",
+        "GOLD-05-source-5",
+        "GOLD-05-source-6"
+      ],
+      "records": []
+    },
+    {
+      "id": "evaluation",
+      "title": "十字段交付与真实回归报告",
+      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "category": "库 5 · 脚本与评测",
+      "tags": [
+        "库 5 · 脚本与评测"
+      ],
+      "body": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "sourceRefs": [
+        "evaluation-source-1",
+        "evaluation-source-2",
+        "evaluation-source-3",
+        "evaluation-source-4"
+      ],
+      "records": []
+    },
+    {
+      "id": "skill-handoff",
+      "title": "Skill、部署与网页数据交接",
+      "summary": "网页导出草稿 JSON，Python 硬门禁可生成回执并导回。模型写审需另行启动。",
+      "category": "库 5 · 脚本与评测",
+      "tags": [
+        "库 5 · 脚本与评测"
+      ],
+      "body": "网页导出草稿 JSON，Python 硬门禁可生成回执并导回。模型写审需另行启动。",
+      "sourceRefs": [
+        "skill-handoff-source-1",
+        "skill-handoff-source-2",
+        "skill-handoff-source-3",
+        "skill-handoff-source-4",
+        "skill-handoff-source-5"
+      ],
+      "records": []
+    },
+    {
+      "id": "illustration",
+      "title": "插画",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "illustration-source-1",
+        "illustration-source-2",
+        "illustration-source-3",
+        "illustration-source-4"
+      ],
+      "records": []
+    },
+    {
+      "id": "ai-video",
+      "title": "AI 视频",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "ai-video-source-1",
+        "ai-video-source-2",
+        "ai-video-source-3",
+        "ai-video-source-4"
+      ],
+      "records": []
+    },
+    {
+      "id": "hot-spring",
+      "title": "温泉",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "hot-spring-source-1",
+        "hot-spring-source-2",
+        "hot-spring-source-3",
+        "hot-spring-source-4"
+      ],
+      "records": []
+    },
+    {
+      "id": "jiyu-ai-dev",
+      "title": "技域 AI 开发",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "jiyu-ai-dev-source-1",
+        "jiyu-ai-dev-source-2",
+        "jiyu-ai-dev-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "ai-products",
+      "title": "AI 产品",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "sourceRefs": [
+        "ai-products-source-1",
+        "ai-products-source-2",
+        "ai-products-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "template-new-track",
+      "title": "新赛道模板",
+      "summary": "用于补建新赛道，保留原有模板目录。",
+      "category": "库 3 · 行业资料",
+      "tags": [
+        "库 3 · 行业资料"
+      ],
+      "body": "用于补建新赛道，保留原有模板目录。",
+      "sourceRefs": [
+        "template-new-track-source-1",
+        "template-new-track-source-2",
+        "template-new-track-source-3"
+      ],
+      "records": []
+    }
+  ],
+  "sourceUnits": [
+    {
+      "id": "guide-v42-source-1-unit",
+      "sourceId": "guide-v42-source-1",
+      "disposition": "included",
+      "targets": [
+        "guide-v42"
+      ]
+    },
+    {
+      "id": "guide-v42-source-2-unit",
+      "sourceId": "guide-v42-source-2",
+      "disposition": "included",
+      "targets": [
+        "guide-v42"
+      ]
+    },
+    {
+      "id": "guide-v42-source-3-unit",
+      "sourceId": "guide-v42-source-3",
+      "disposition": "included",
+      "targets": [
+        "guide-v42"
+      ]
+    },
+    {
+      "id": "architecture-v42-source-1-unit",
+      "sourceId": "architecture-v42-source-1",
+      "disposition": "included",
+      "targets": [
+        "architecture-v42"
+      ]
+    },
+    {
+      "id": "architecture-v42-source-2-unit",
+      "sourceId": "architecture-v42-source-2",
+      "disposition": "included",
+      "targets": [
+        "architecture-v42"
+      ]
+    },
+    {
+      "id": "routing-blocks-source-1-unit",
+      "sourceId": "routing-blocks-source-1",
+      "disposition": "included",
+      "targets": [
+        "routing-blocks"
+      ]
+    },
+    {
+      "id": "routing-blocks-source-2-unit",
+      "sourceId": "routing-blocks-source-2",
+      "disposition": "included",
+      "targets": [
+        "routing-blocks"
+      ]
+    },
+    {
+      "id": "quality-rules-source-1-unit",
+      "sourceId": "quality-rules-source-1",
+      "disposition": "included",
+      "targets": [
+        "quality-rules"
+      ]
+    },
+    {
+      "id": "quality-rules-source-2-unit",
+      "sourceId": "quality-rules-source-2",
+      "disposition": "included",
+      "targets": [
+        "quality-rules"
+      ]
+    },
+    {
+      "id": "quality-rules-source-3-unit",
+      "sourceId": "quality-rules-source-3",
+      "disposition": "included",
+      "targets": [
+        "quality-rules"
+      ]
+    },
+    {
+      "id": "quality-rules-source-4-unit",
+      "sourceId": "quality-rules-source-4",
+      "disposition": "included",
+      "targets": [
+        "quality-rules"
+      ]
+    },
+    {
+      "id": "platform-sop-source-1-unit",
+      "sourceId": "platform-sop-source-1",
+      "disposition": "included",
+      "targets": [
+        "platform-sop"
+      ]
+    },
+    {
+      "id": "platform-sop-source-2-unit",
+      "sourceId": "platform-sop-source-2",
+      "disposition": "included",
+      "targets": [
+        "platform-sop"
+      ]
+    },
+    {
+      "id": "platform-sop-source-3-unit",
+      "sourceId": "platform-sop-source-3",
+      "disposition": "included",
+      "targets": [
+        "platform-sop"
+      ]
+    },
+    {
+      "id": "corpus-source-1-unit",
+      "sourceId": "corpus-source-1",
+      "disposition": "included",
+      "targets": [
+        "corpus"
+      ]
+    },
+    {
+      "id": "corpus-source-2-unit",
+      "sourceId": "corpus-source-2",
+      "disposition": "included",
+      "targets": [
+        "corpus"
+      ]
+    },
+    {
+      "id": "corpus-source-3-unit",
+      "sourceId": "corpus-source-3",
+      "disposition": "included",
+      "targets": [
+        "corpus"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-1-unit",
+      "sourceId": "GOLD-05-source-1",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-2-unit",
+      "sourceId": "GOLD-05-source-2",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-3-unit",
+      "sourceId": "GOLD-05-source-3",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-4-unit",
+      "sourceId": "GOLD-05-source-4",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-5-unit",
+      "sourceId": "GOLD-05-source-5",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-6-unit",
+      "sourceId": "GOLD-05-source-6",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "evaluation-source-1-unit",
+      "sourceId": "evaluation-source-1",
+      "disposition": "included",
+      "targets": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "evaluation-source-2-unit",
+      "sourceId": "evaluation-source-2",
+      "disposition": "included",
+      "targets": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "evaluation-source-3-unit",
+      "sourceId": "evaluation-source-3",
+      "disposition": "included",
+      "targets": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "evaluation-source-4-unit",
+      "sourceId": "evaluation-source-4",
+      "disposition": "included",
+      "targets": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-1-unit",
+      "sourceId": "skill-handoff-source-1",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-2-unit",
+      "sourceId": "skill-handoff-source-2",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-3-unit",
+      "sourceId": "skill-handoff-source-3",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-4-unit",
+      "sourceId": "skill-handoff-source-4",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-5-unit",
+      "sourceId": "skill-handoff-source-5",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "illustration-source-1-unit",
+      "sourceId": "illustration-source-1",
+      "disposition": "included",
+      "targets": [
+        "illustration"
+      ]
+    },
+    {
+      "id": "illustration-source-2-unit",
+      "sourceId": "illustration-source-2",
+      "disposition": "included",
+      "targets": [
+        "illustration"
+      ]
+    },
+    {
+      "id": "illustration-source-3-unit",
+      "sourceId": "illustration-source-3",
+      "disposition": "included",
+      "targets": [
+        "illustration"
+      ]
+    },
+    {
+      "id": "illustration-source-4-unit",
+      "sourceId": "illustration-source-4",
+      "disposition": "included",
+      "targets": [
+        "illustration"
+      ]
+    },
+    {
+      "id": "ai-video-source-1-unit",
+      "sourceId": "ai-video-source-1",
+      "disposition": "included",
+      "targets": [
+        "ai-video"
+      ]
+    },
+    {
+      "id": "ai-video-source-2-unit",
+      "sourceId": "ai-video-source-2",
+      "disposition": "included",
+      "targets": [
+        "ai-video"
+      ]
+    },
+    {
+      "id": "ai-video-source-3-unit",
+      "sourceId": "ai-video-source-3",
+      "disposition": "included",
+      "targets": [
+        "ai-video"
+      ]
+    },
+    {
+      "id": "ai-video-source-4-unit",
+      "sourceId": "ai-video-source-4",
+      "disposition": "included",
+      "targets": [
+        "ai-video"
+      ]
+    },
+    {
+      "id": "hot-spring-source-1-unit",
+      "sourceId": "hot-spring-source-1",
+      "disposition": "included",
+      "targets": [
+        "hot-spring"
+      ]
+    },
+    {
+      "id": "hot-spring-source-2-unit",
+      "sourceId": "hot-spring-source-2",
+      "disposition": "included",
+      "targets": [
+        "hot-spring"
+      ]
+    },
+    {
+      "id": "hot-spring-source-3-unit",
+      "sourceId": "hot-spring-source-3",
+      "disposition": "included",
+      "targets": [
+        "hot-spring"
+      ]
+    },
+    {
+      "id": "hot-spring-source-4-unit",
+      "sourceId": "hot-spring-source-4",
+      "disposition": "included",
+      "targets": [
+        "hot-spring"
+      ]
+    },
+    {
+      "id": "jiyu-ai-dev-source-1-unit",
+      "sourceId": "jiyu-ai-dev-source-1",
+      "disposition": "included",
+      "targets": [
+        "jiyu-ai-dev"
+      ]
+    },
+    {
+      "id": "jiyu-ai-dev-source-2-unit",
+      "sourceId": "jiyu-ai-dev-source-2",
+      "disposition": "included",
+      "targets": [
+        "jiyu-ai-dev"
+      ]
+    },
+    {
+      "id": "jiyu-ai-dev-source-3-unit",
+      "sourceId": "jiyu-ai-dev-source-3",
+      "disposition": "included",
+      "targets": [
+        "jiyu-ai-dev"
+      ]
+    },
+    {
+      "id": "ai-products-source-1-unit",
+      "sourceId": "ai-products-source-1",
+      "disposition": "included",
+      "targets": [
+        "ai-products"
+      ]
+    },
+    {
+      "id": "ai-products-source-2-unit",
+      "sourceId": "ai-products-source-2",
+      "disposition": "included",
+      "targets": [
+        "ai-products"
+      ]
+    },
+    {
+      "id": "ai-products-source-3-unit",
+      "sourceId": "ai-products-source-3",
+      "disposition": "included",
+      "targets": [
+        "ai-products"
+      ]
+    },
+    {
+      "id": "template-new-track-source-1-unit",
+      "sourceId": "template-new-track-source-1",
+      "disposition": "included",
+      "targets": [
+        "template-new-track"
+      ]
+    },
+    {
+      "id": "template-new-track-source-2-unit",
+      "sourceId": "template-new-track-source-2",
+      "disposition": "included",
+      "targets": [
+        "template-new-track"
+      ]
+    },
+    {
+      "id": "template-new-track-source-3-unit",
+      "sourceId": "template-new-track-source-3",
+      "disposition": "included",
+      "targets": [
+        "template-new-track"
+      ]
+    }
+  ],
+  "expected": {
+    "moduleCount": 15
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "status": "PASSED",
+  "golden_pass_rate": "8/8 (100.0%)",
+  "negative_block_rate": "6/6 (100.0%)",
+  "details": [
+    {
+      "id": "GOLD-01",
+      "title": "300刀商单",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-02",
+      "title": "拍水垫",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-03",
+      "title": "趋势A",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-04",
+      "title": "codex/Claude几分钟编辑视频？",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-05",
+      "title": "直播录制视频→AI剪辑",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-06",
+      "title": "周末情侣|种草",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-07",
+      "title": "自媒体封面设计系统（HTML）",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "GOLD-08",
+      "title": "AI电商设计 APP",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "violations": []
+    },
+    {
+      "id": "FAIL-01",
+      "title": "AI-DY-A01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 2,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    },
+    {
+      "id": "FAIL-02",
+      "title": "AI-WX-B01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 0,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    },
+    {
+      "id": "FAIL-03",
+      "title": "AI-XHS-C01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 0,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    },
+    {
+      "id": "FAIL-04",
+      "title": "IL-DY-B01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 0,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    },
+    {
+      "id": "FAIL-05",
+      "title": "IL-WX-B02",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 0,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    },
+    {
+      "id": "FAIL-06",
+      "title": "IL-XHS-A01",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "ok": true,
+      "hard_violations": 0,
+      "structural_flags": [
+        "HOOK_DUPLICATED_IN_BODY",
+        "MISSING_PROOF_OR_CALLING_EXCHANGE"
+      ]
+    }
+  ]
+}

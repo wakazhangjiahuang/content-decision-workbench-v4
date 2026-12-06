@@ -20,3 +20,17 @@ python3 skill/scripts/eval_regression.py
 1. 在 `tracks/<行业>/02_accounts.json` 填入各平台真实账号与已开通的承接入口。
 2. 每周从千瓜/灰豚/巨量算数复制 10–15 个热词与客户原问贴入 `03_external_data.json`。
 3. 每次人工改稿后，在工作台 Tab 4 花 30 秒生成 JSONL 追加至 `corpus/edit_pairs.jsonl` 并 `git push`。
+
+## 当前仓库与数据交接
+
+本仓库已固定使用 [操作工作台](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/) 与 [档案页](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/content.html)。实际部署维护命令见 [README](README.md#维护)。
+
+1. 在「金稿与改稿差分」打开实际资产，例如 [GOLD-05](https://wakazhangjiahuang.github.io/content-decision-workbench-v4/workbench/?tab=tab4&case=GOLD-05)，点击载入硬门禁。样例选用的 L1–L5 为试跑配置，正式稿请按自己的证据设定。
+2. 编辑草稿并导出 JSON。浏览器和下方脚本共同读取 `kernel/judges/hard_gate_rules.json`。主副标题以去标点的相邻字对衡量重合，取交集占较短标题字对集的比例。
+3. 用 Skill 的确定性脚本运行硬门禁，再把生成的回执导入网页。脚本返回码 `0` 表示通过，`1` 表示拦截。两种结果都可导回。
+
+```bash
+python3 skill/scripts/hard_gate.py --input GOLD-05.json --receipt > GOLD-05-audit.json
+```
+
+静态网页浏览器内可完成代码硬查和 Prompt 组装。独立模型评审、授权核对、人终审和真实七天运营数据需由实际流程提供。回归报告中的反例还会检查结构信号和既有标签。需要从十字段 JSON 导出 XLSX 时，使用 `export_xlsx.py`，安装依赖 `openpyxl`。

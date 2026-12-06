@@ -1,0 +1,42 @@
+name: Publish V4.2 content decision workbench
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate regression and build static files
+        run: |
+          python3 scripts/build-docs.py
+          python3 -B skill/scripts/eval_regression.py > evals/regression-report.json
+          node scripts/build-bundle.mjs
+          node scripts/build-registry.mjs
+          node --check workbench/app.js
+          node --check workbench/gate.js
+          node --check workbench/catalog.js
+          git diff --exit-code
+          mkdir _site
+          cp index.html .nojekyll README.md DEPLOY_GUIDE.md GPT_DEPLOY_PROMPT.md workbench.config.json knowledge.json _site/
+          cp -r assets corpus docs evals kernel platform-sop registries skill tracks workbench _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

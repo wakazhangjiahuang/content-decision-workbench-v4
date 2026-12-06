@@ -1,0 +1,589 @@
+{
+  "name": "口播营销内容决策与质检工作台",
+  "version": "4.2",
+  "repo": "wakazhangjiahuang/content-decision-workbench-v4",
+  "pagesUrl": "https://wakazhangjiahuang.github.io/content-decision-workbench-v4/",
+  "inputs": {
+    "guide": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
+    "originalDiagram": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
+    "diagram": "assets/architecture-v42.webp",
+    "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
+  },
+  "counts": {
+    "sop": 334,
+    "q1": 243,
+    "tracks": 5,
+    "regression": 14
+  },
+  "entries": [
+    {
+      "id": "guide-v42",
+      "category": "项目原件",
+      "title": "V4.2 工程落地指导书",
+      "summary": "六章、九张原表与书内原图。保留 Word 原件，另提供网页全文及 Markdown。",
+      "url": "workbench/content.html?asset=guide-v42",
+      "files": [
+        {
+          "title": "网页全文",
+          "path": "workbench/guide.html",
+          "sha256": "7115f5fb57222a1151e2747b5a5c239b24f7bb5f84ba07a1d1b17b04375f6b19",
+          "size": 33742
+        },
+        {
+          "title": "原始 DOCX",
+          "path": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
+          "sha256": "bcbf1250ab133ce7d31330085cce3f9d9bc3448117c870b84770aeb91e590262",
+          "size": 1197683
+        },
+        {
+          "title": "全文 Markdown",
+          "path": "docs/guide-v42.md",
+          "sha256": "61f9042b38951427d3d7420060d75faea777ed0ec4814d491f9e6c5552aa6100",
+          "size": 28830
+        }
+      ]
+    },
+    {
+      "id": "architecture-v42",
+      "category": "项目原件",
+      "title": "三列一体化架构图",
+      "summary": "主链 8 步、五大资产库、飞轮 6 节点与分层回退。",
+      "url": "workbench/content.html?asset=architecture-v42",
+      "files": [
+        {
+          "title": "本轮上传 WebP",
+          "path": "assets/architecture-v42.webp",
+          "sha256": "ea429d478da8d1654462d7fe3b325a05ed86809bb86e2f29fda2acb4003553b0",
+          "size": 378542
+        },
+        {
+          "title": "指导书内嵌原图 PNG",
+          "path": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
+          "sha256": "92d839622eed90f737ab275284961ac869e7d3372f05216e68c545667bc1e7d1",
+          "size": 1165847
+        }
+      ]
+    },
+    {
+      "id": "routing-blocks",
+      "category": "库 1 · 决策方法",
+      "title": "三维 12 块积木与写稿方法",
+      "summary": "3 平台 × 4 漏斗 × 5 体裁，按事实与选题选择。",
+      "url": "workbench/content.html?asset=routing-blocks",
+      "files": [
+        {
+          "title": "12 块积木 JSON",
+          "path": "kernel/blocks/12_blocks.json",
+          "sha256": "303ed8051a91ac464d4d360236b77b0009af8b27f99402922cd8150cb37cb939",
+          "size": 4466
+        },
+        {
+          "title": "进攻写稿 Prompt",
+          "path": "kernel/prompts/01_offensive_writer_prompt.md",
+          "sha256": "6a4d14c32941cbf2cbdde425e0e8b998c05265deff39e1d50bce7ac43ff0e39a",
+          "size": 1597
+        }
+      ]
+    },
+    {
+      "id": "quality-rules",
+      "category": "库 2 · 判据规则",
+      "title": "冲突、硬门禁与动态六题",
+      "summary": "供路由、代码硬查和独立质检使用。",
+      "url": "workbench/content.html?asset=quality-rules",
+      "files": [
+        {
+          "title": "6 条冲突",
+          "path": "kernel/judges/conflict_rules.json",
+          "sha256": "6ec85e88f31675129a2e0a1dede1d7f756c98701458c94863012ef0ca73f79b0",
+          "size": 1722
+        },
+        {
+          "title": "硬门禁规则",
+          "path": "kernel/judges/hard_gate_rules.json",
+          "sha256": "a4e5234cf23cc376186a2a95321f835d8305d92bacea376dc647a6e00feaf940",
+          "size": 935
+        },
+        {
+          "title": "24 题库",
+          "path": "kernel/judges/24_jev_questions.json",
+          "sha256": "94973c7832fcd71e00480d6e26043937bcfaafb499b1074b9906781424aceb69",
+          "size": 5334
+        },
+        {
+          "title": "独立质检 Prompt",
+          "path": "kernel/prompts/02_independent_judge_prompt.md",
+          "sha256": "c1207d7ffd5750f7d2d082aa7536faaa9f89188d4ed5931751798b8a2a737835",
+          "size": 1737
+        }
+      ]
+    },
+    {
+      "id": "platform-sop",
+      "category": "库 2 · 判据规则",
+      "title": "四平台 SOP 与 Q1 速查",
+      "summary": "原 XLSX 含 334 条流程检查项，其中 243 条 Q1。网页保留 L1–L3 和来源依据。",
+      "url": "workbench/content.html?asset=platform-sop",
+      "files": [
+        {
+          "title": "来源总表 XLSX",
+          "path": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx",
+          "sha256": "7ba0e706674751990978386cdffe9dab701eb31516be4c4832b95317ec8f7614",
+          "size": 139794
+        },
+        {
+          "title": "243 项 Q1 原始 JSON",
+          "path": "platform-sop/q1_checklist.json",
+          "sha256": "352670f7eccdac042de0d94830b843b1099ac098434fb9cb6382809e6b471267",
+          "size": 108140
+        },
+        {
+          "title": "334 项分层 JSON",
+          "path": "platform-sop/full-checklist.json",
+          "sha256": "ed10eb1e2701f29e61e2b5b604cba6030f20ec16431f3a0f1fff51322a78e835",
+          "size": 266625
+        }
+      ]
+    },
+    {
+      "id": "corpus",
+      "category": "库 4 · 金稿与差分",
+      "title": "金稿、失败反例与人工改稿差分",
+      "summary": "完整保留脚本、反例标签、原因和改稿差分。按原 ID 查阅。",
+      "url": "workbench/content.html?asset=corpus",
+      "files": [
+        {
+          "title": "金稿 JSONL",
+          "path": "corpus/golden_scripts.jsonl",
+          "sha256": "8d068d24461414dee774a3863fcac93956dcb9467f6d4e674322cbaf877e9677",
+          "size": 29641
+        },
+        {
+          "title": "失败反例 JSONL",
+          "path": "corpus/negative_scripts.jsonl",
+          "sha256": "0ec7c06b0d491a467800f4d238d5e1cd7052ac9ec84663f066fd13f990a1e60a",
+          "size": 6014
+        },
+        {
+          "title": "改稿差分 JSONL",
+          "path": "corpus/edit_pairs.jsonl",
+          "sha256": "c2c6136ff4950af6fba86afdef721acd52d236a075b1d55fee7792f6d1df98e3",
+          "size": 1508
+        }
+      ]
+    },
+    {
+      "id": "GOLD-05",
+      "category": "库 4 · 金稿与差分",
+      "title": "GOLD-05 直播回放改稿交接验收",
+      "summary": "同一资产 ID 下关联完整金稿、实际修改稿、PASS 和 BLOCK 回执。",
+      "url": "workbench/content.html?asset=GOLD-05",
+      "files": [
+        {
+          "title": "来源金稿集合",
+          "path": "corpus/golden_scripts.jsonl",
+          "sha256": "8d068d24461414dee774a3863fcac93956dcb9467f6d4e674322cbaf877e9677",
+          "size": 29641
+        },
+        {
+          "title": "原始 Markdown",
+          "path": "evals/acceptance/GOLD-05/original.md",
+          "sha256": "23d34ec7b032a7139ff6e97d1ad2d46f51d45ffd1981252c02311b654416cf93",
+          "size": 2320
+        },
+        {
+          "title": "实际修改稿 JSON",
+          "path": "evals/acceptance/GOLD-05/GOLD-05.json",
+          "sha256": "00b793ab8901443832102f38702ee8f5451ff206fcad1728c643700849ebe696",
+          "size": 2733
+        },
+        {
+          "title": "通过回执",
+          "path": "evals/acceptance/GOLD-05/GOLD-05-audit.json",
+          "sha256": "b0b78b9794216bbf0c7fb27751d20b0a358ec33ac32321836f54a2886eec18a8",
+          "size": 2901
+        },
+        {
+          "title": "缺证拦截回执",
+          "path": "evals/acceptance/GOLD-05/failed-audit.json",
+          "sha256": "021cecfa0a691cd9908f64ffcfcaf6cf10942f37a694702173f458d5113d8ffc",
+          "size": 3026
+        },
+        {
+          "title": "验收说明",
+          "path": "evals/acceptance/GOLD-05/README.md",
+          "sha256": "5cce54b35d9af780141824a20159993865ac17dca6a92c323c3f0405c919daa4",
+          "size": 793
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "category": "库 5 · 脚本与评测",
+      "title": "十字段交付与真实回归报告",
+      "summary": "基线回归覆盖 8 篇金稿与 6 篇反例；报告区分硬门禁与反例结构标签。",
+      "url": "workbench/content.html?asset=evaluation",
+      "files": [
+        {
+          "title": "回归集 JSON",
+          "path": "evals/golden_regression_set_v1.json",
+          "sha256": "02862a347da3df9b5a84e6a0228158b7fd10ba1de07ad80a1ac9424839d79f1a",
+          "size": 37172
+        },
+        {
+          "title": "本轮回归报告 JSON",
+          "path": "evals/regression-report.json",
+          "sha256": "7db05a29bd61cab4ab5205a950f53639565c70e82efd5f02b7506d3fffdd5f9e",
+          "size": 3122
+        },
+        {
+          "title": "十字段 XLSX 导出脚本",
+          "path": "skill/scripts/export_xlsx.py",
+          "sha256": "dfdaaae175460561fb0cb94737f1395e06986aacd3e06679302fd532b24d8076",
+          "size": 1944
+        },
+        {
+          "title": "回归执行脚本",
+          "path": "skill/scripts/eval_regression.py",
+          "sha256": "6129160117ca641f732b44df13ea6cb1f92f22382f1dcf14a70e0bb937b6f2e8",
+          "size": 2894
+        }
+      ]
+    },
+    {
+      "id": "skill-handoff",
+      "category": "库 5 · 脚本与评测",
+      "title": "Skill、部署与网页数据交接",
+      "summary": "网页导出草稿 JSON，Python 硬门禁可生成回执并导回。模型写审需另行启动。",
+      "url": "workbench/content.html?asset=skill-handoff",
+      "files": [
+        {
+          "title": "Skill 入口",
+          "path": "skill/SKILL.md",
+          "sha256": "cd4cdf2247b863f3d5ef6da689dfb25baf5668e1cc6eff5a2cc7856d74fa0d11",
+          "size": 2749
+        },
+        {
+          "title": "硬门禁脚本",
+          "path": "skill/scripts/hard_gate.py",
+          "sha256": "d90660500835f9527635a767a781ecb5c475b7b0105f30614204b329e59515b6",
+          "size": 4827
+        },
+        {
+          "title": "路由脚本",
+          "path": "skill/scripts/intake.py",
+          "sha256": "4d69d8cee36dae829531c2c7454afe569e05d660fb3fcee5c3d5ebed3ea20fa0",
+          "size": 4097
+        },
+        {
+          "title": "部署指南",
+          "path": "DEPLOY_GUIDE.md",
+          "sha256": "535d34dbd800a9ef5f8dfa86c809f4bc26edf6d2389220ee8f63348d5390ccb5",
+          "size": 3227
+        },
+        {
+          "title": "GPT 部署 Prompt",
+          "path": "GPT_DEPLOY_PROMPT.md",
+          "sha256": "1b26b12e86ba79b7ac9adafd958f0c18459ff3e28f5612214854d2e05ba01fb9",
+          "size": 816
+        }
+      ]
+    },
+    {
+      "id": "illustration",
+      "category": "库 3 · 行业资料",
+      "title": "插画",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=illustration",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/illustration/01_fact_sheet.md",
+          "sha256": "7601bef2356b35bd471422ac13f720bb56cb5286cf8f1833226f78279af39b15",
+          "size": 1402
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/illustration/02_accounts.json",
+          "sha256": "160d3ac14a8a47b6a4bcfe1cea2f28fc00f472b2066bbf8be9feb3e8a3d7726d",
+          "size": 917
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/illustration/03_external_data.json",
+          "sha256": "005fea4387517a20dd5028b0ac5baa0cefdd632e2aebf0efc9393bf749da3641",
+          "size": 846
+        },
+        {
+          "title": "源信息卡",
+          "path": "tracks/illustration/assets/插画信息卡.png",
+          "sha256": "4393a88da52cb7016de3081f7a77a95f7fd46e70b266a3f069b5fffd4401c733",
+          "size": 1079268
+        }
+      ]
+    },
+    {
+      "id": "ai-video",
+      "category": "库 3 · 行业资料",
+      "title": "AI 视频",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=ai-video",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/ai-video/01_fact_sheet.md",
+          "sha256": "06b5398836d342b9a92e78b0d14e6c40980cab8c1ac208e4b67afdad9c14c108",
+          "size": 1122
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/ai-video/02_accounts.json",
+          "sha256": "5ec23b2a61d2d3f2bf2ce12374f4e4146e29af2095f87eb6cca56efa55d0977b",
+          "size": 913
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/ai-video/03_external_data.json",
+          "sha256": "302ae44f6604743dc4fa686d1b5b4b12d6713105f5d81936837de7f946b59b69",
+          "size": 733
+        },
+        {
+          "title": "源信息卡",
+          "path": "tracks/ai-video/assets/信息卡.png",
+          "sha256": "eab1711690bda53e50ecb3b913015130380d41951ec223d3f6e54640dc6ddf57",
+          "size": 1076681
+        }
+      ]
+    },
+    {
+      "id": "hot-spring",
+      "category": "库 3 · 行业资料",
+      "title": "温泉",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=hot-spring",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/hot-spring/01_fact_sheet.md",
+          "sha256": "58297420030ab7535d6a2848bb1c362e348442141431e1e7ee8344fedf3b39fd",
+          "size": 1486
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/hot-spring/02_accounts.json",
+          "sha256": "8a514ffbf4b5e0b96427ecd49a6df5af405b70e956e6a99ae71f15945e595d15",
+          "size": 915
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/hot-spring/03_external_data.json",
+          "sha256": "e57a03461f6e4eae18ce1652fce78b2ff3d6aebc432eee66ffe3e839d9d9f03e",
+          "size": 705
+        },
+        {
+          "title": "源信息卡",
+          "path": "tracks/hot-spring/assets/温泉信息卡.png",
+          "sha256": "4a7069420ac610fc9bf821904bc3110f8451850287c1c37bf8b679c635e22dc8",
+          "size": 1048039
+        }
+      ]
+    },
+    {
+      "id": "jiyu-ai-dev",
+      "category": "库 3 · 行业资料",
+      "title": "技域 AI 开发",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=jiyu-ai-dev",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/jiyu-ai-dev/01_fact_sheet.md",
+          "sha256": "473265b9184d3e293278d4c5eb53bd98947b8ae3a810821216dda7f953bcedee",
+          "size": 1274
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/jiyu-ai-dev/02_accounts.json",
+          "sha256": "c2a6d662cce75a04fd5857086551d3672df7f632dc8a6c53ef003fd52805a19d",
+          "size": 916
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/jiyu-ai-dev/03_external_data.json",
+          "sha256": "9536e3dea75afff075a65e15bbb2cc7e090ac19d2ee5929aa9d8bd499efa3aea",
+          "size": 774
+        }
+      ]
+    },
+    {
+      "id": "ai-products",
+      "category": "库 3 · 行业资料",
+      "title": "AI 产品",
+      "summary": "事实卡、账号承接与外部数据并列查看，账号字段沿用待回填状态。",
+      "url": "workbench/content.html?asset=ai-products",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/ai-products/01_fact_sheet.md",
+          "sha256": "c430edf1f64b4f6ae6c340bb591440729a7fb70c18d9f5b93d706f4fe90b68ee",
+          "size": 467
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/ai-products/02_accounts.json",
+          "sha256": "2b397ea2c5f0f040def8081c25c2ff6f5c92d8d6c1e65c3805e66ffb789c1409",
+          "size": 916
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/ai-products/03_external_data.json",
+          "sha256": "a99f626e751f98ff9d96d88f19ddae87ee6ba2187509b098ce77c4ae92076aab",
+          "size": 713
+        }
+      ]
+    },
+    {
+      "id": "template-new-track",
+      "category": "库 3 · 行业资料",
+      "title": "新赛道模板",
+      "summary": "用于补建新赛道，保留原有模板目录。",
+      "url": "workbench/content.html?asset=template-new-track",
+      "files": [
+        {
+          "title": "事实卡 Markdown",
+          "path": "tracks/_template_new_track/01_fact_sheet.md",
+          "sha256": "1bf4dcf2b12cd3c418e1e65f9f85aa08a9af317e2356915748b92a10cf963a57",
+          "size": 512
+        },
+        {
+          "title": "账号权限 JSON",
+          "path": "tracks/_template_new_track/02_accounts.json",
+          "sha256": "7c5a4b89d1fc3d83fd4aa68a546545facf3546ebd783e15f8b3262716d7b6598",
+          "size": 924
+        },
+        {
+          "title": "外部数据 JSON",
+          "path": "tracks/_template_new_track/03_external_data.json",
+          "sha256": "0434e956af9cf5d5e4a76238cd221f168e3dacd8e851c7d5cb480d94f8b86c30",
+          "size": 418
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "main",
+      "title": "主链 · 从事实到交付",
+      "points": [
+        [
+          "事实建卡",
+          "选择赛道，核对事实、客户原问和账号权限。",
+          "workbench/?tab=tab1"
+        ],
+        [
+          "三维路由",
+          "平台、漏斗、体裁过冲突表，锁定策略。",
+          "workbench/content.html?asset=routing-blocks"
+        ],
+        [
+          "证据核验",
+          "按 L1–L5 判断主张边界及入口是否可用。",
+          "workbench/?tab=tab1"
+        ],
+        [
+          "进攻写稿",
+          "生成写稿 Prompt，交给独立写稿会话。",
+          "workbench/?tab=tab1"
+        ],
+        [
+          "代码硬门禁",
+          "筛查字数、重复、禁词、缺证和 Calling 作业陷阱。",
+          "workbench/?tab=tab2"
+        ],
+        [
+          "独立质检",
+          "组装动态六题 Prompt，交给无写稿历史的新会话。",
+          "workbench/?tab=tab2"
+        ],
+        [
+          "合规与人终审",
+          "Q1 对照、顺口度、授权和事实由发布者核对。",
+          "workbench/?tab=tab3"
+        ],
+        [
+          "交付与数据回收",
+          "十字段交付；发布后回收 CTR、收藏和有效咨询。",
+          "workbench/content.html?asset=evaluation"
+        ]
+      ]
+    },
+    {
+      "id": "libraries",
+      "title": "资产底座 · 五大专库",
+      "points": [
+        [
+          "决策与体裁方法",
+          "三维积木、各体裁骨架与平台指南。",
+          "workbench/content.html?asset=routing-blocks"
+        ],
+        [
+          "判据、评分与规则",
+          "冲突规则、题库、硬门禁和四平台 SOP。",
+          "workbench/content.html?asset=quality-rules"
+        ],
+        [
+          "行业与账号数据",
+          "五个现有赛道包和一个新赛道模板。",
+          "workbench/content.html?asset=illustration"
+        ],
+        [
+          "金稿与改稿差分",
+          "原稿、结构反例与人工改稿经验。",
+          "workbench/content.html?asset=corpus"
+        ],
+        [
+          "流程脚本与评测",
+          "取用、扫描、回归、十字段 XLSX 导出。",
+          "workbench/content.html?asset=evaluation"
+        ]
+      ]
+    },
+    {
+      "id": "flywheel",
+      "title": "飞轮 · 从改稿到回注",
+      "points": [
+        [
+          "收集证据",
+          "积累热门话题、人工改稿、打回原因及 7 天指标。",
+          "workbench/content.html?asset=guide-v42"
+        ],
+        [
+          "沉淀差分",
+          "用原句、修改稿和改因导出 JSONL。",
+          "workbench/?tab=tab4"
+        ],
+        [
+          "回归守门",
+          "先跑 14 条基线，再按指导书做独立盲评。",
+          "workbench/content.html?asset=evaluation"
+        ],
+        [
+          "分库回注",
+          "结构、规则、事实或改稿分别回到对应来源。",
+          "workbench/content.html?asset=corpus"
+        ],
+        [
+          "分层回退",
+          "方向、缺证或表达分别打回；两轮仍失败升级人审。",
+          "workbench/guide.html#section-2-2"
+        ],
+        [
+          "检索优先",
+          "先取事实和相近的改稿差分，再生成稿件。",
+          "workbench/?tab=tab1"
+        ]
+      ]
+    }
+  ],
+  "revision": "526186d404e9c64a8712f0dfbfde5f5761e2ed68b9c1882efe9f2afd5e303190"
+}

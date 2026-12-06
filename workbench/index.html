@@ -1,378 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>口播营销内容决策与质检工作台 V4.2</title>
-<style>
-  :root {
-    --bg: #F8FAFC; --card: #FFFFFF; --ink: #0F172A; --ink2: #334155; --mute: #64748B;
-    --border: #CBD5E1; --accent: #1E3A8A; --accent2: #2563EB; --ok: #059669; --warn: #D97706; --danger: #DC2626;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-  header { background: var(--ink); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  header h1 { margin: 0; font-size: 19px; font-weight: 700; }
-  header .sub { font-size: 13px; color: #CBD5E1; }
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 28px; display: flex; gap: 6px; overflow-x: auto; }
-  nav button { border: none; background: none; padding: 14px 18px; font-size: 14.5px; font-weight: 600; color: var(--mute); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav button.active { color: var(--accent); border-bottom-color: var(--accent2); }
-  main { max-width: 1320px; margin: 24px auto; padding: 0 24px 60px; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
-  .box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-  h2 { margin: 0 0 14px; font-size: 17px; color: var(--ink); }
-  label { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin: 10px 0 4px; }
-  select, input, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; }
-  textarea { min-height: 110px; resize: vertical; }
-  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .btn { background: var(--accent2); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-  .btn:hover { background: var(--accent); }
-  .btn-ok { background: var(--ok); }
-  .btn-sec { background: #475569; }
-  .alert { padding: 11px 14px; border-radius: 6px; font-size: 13.5px; margin-top: 12px; }
-  .alert-danger { background: #FEF2F2; border: 1px solid var(--danger); color: #991B1B; }
-  .alert-warn { background: #FFFBEB; border: 1px solid var(--warn); color: #92400E; }
-  .alert-ok { background: #F0FDF4; border: 1px solid var(--ok); color: #065F46; }
-  pre { background: #0F172A; color: #F8FAFC; padding: 14px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; line-height: 1.55; max-height: 520px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
-  th { background: #F1F5F9; font-weight: 700; }
-  .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; font-weight: 600; margin-right: 4px; }
-  .pill-b { background: #EFF6FF; color: #1E3A8A; }
-  .pill-g { background: #F0FDF4; color: #065F46; }
-  .pill-r { background: #FEF2F2; color: #991B1B; }
-</style>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口播营销内容决策与质检工作台 V4.2</title><link rel="stylesheet" href="styles.css">
+<script defer src="data-bundle.js"></script><script defer src="gate.js"></script><script defer src="app.js"></script></head>
 <body>
-<header>
-  <div>
-    <h1>口播营销内容决策与质检工作台 V4.2</h1>
-    <div class="sub">3 维 12 块积木路由 · 写审双脑解耦 · 零 AI 硬门禁 · 243 项四平台 Q1 合规速查 · 人工改稿差分库</div>
-  </div>
-  <div id="metaStats" class="sub"></div>
-</header>
-
-<nav>
-  <button class="active" onclick="switchTab('tab1', this)">Tab 1 · 3 维变量与进攻写稿台</button>
-  <button onclick="switchTab('tab2', this)">Tab 2 · 硬查与动态 6 题质检台</button>
-  <button onclick="switchTab('tab3', this)">Tab 3 · 四平台 Q1 合规速查表</button>
-  <button onclick="switchTab('tab4', this)">Tab 4 · 金稿反例与改稿差分库</button>
-</nav>
-
+<header class="masthead"><a href="./">口播内容决策工作台</a><div class="links"><a href="content.html">流程与资料档案</a><a href="content.html?asset=guide-v42">工程指导书</a><a href="https://github.com/wakazhangjiahuang/content-decision-workbench-v4">GitHub</a></div></header>
 <main>
-  <!-- TAB 1 -->
-  <section id="tab1" class="panel active">
-    <div class="grid2">
-      <div class="box">
-        <h2>Step 1–2 · 行业选择 + 3 维 12 块积木路由</h2>
-        <div class="row3">
-          <div>
-            <label>行业/赛道数据包</label>
-            <select id="selTrack" onchange="loadTrackDefaults()"></select>
-          </div>
-          <div>
-            <label>证据等级（主张边界）</label>
-            <select id="selEvidence" onchange="checkConflictsUI()">
-              <option value="L1">L1 趋势研究</option>
-              <option value="L2">L2 数字样机/原型</option>
-              <option value="L3" selected>L3 实测/打样/实景</option>
-              <option value="L4">L4 评审/小批量试单</option>
-              <option value="L5">L5 正式成交/复购订单</option>
-            </select>
-          </div>
-          <div>
-            <label>账号可用承接入口</label>
-            <input id="inpCta" value="评论区互动 / 私信咨询">
-          </div>
-        </div>
-        <div class="row3">
-          <div>
-            <label>① 发布平台（3 选 1）</label>
-            <select id="selPlatform" onchange="checkConflictsUI()"></select>
-          </div>
-          <div>
-            <label>② 销售漏斗（4 选 1）</label>
-            <select id="selFunnel" onchange="checkConflictsUI()"></select>
-          </div>
-          <div>
-            <label>③ 内容体裁（5 选 1）</label>
-            <select id="selFormat" onchange="checkConflictsUI()"></select>
-          </div>
-        </div>
-        <div id="conflictBox"></div>
-        <label>《1 页事实卡》（已自动加载赛道真相，可粘贴千瓜/灰豚/巨量热词与客户原问）</label>
-        <textarea id="txtFact" style="min-height:190px;"></textarea>
-        <button class="btn" onclick="buildWriterPrompt()">一键拼装「纯净进攻写稿 Prompt」</button>
-      </div>
-      <div class="box">
-        <h2>Step 3 · 进攻写稿脑 Prompt（已卸载合规表 · 自动带入 2 条改稿差分）</h2>
-        <pre id="outWriterPrompt">点击左侧按钮生成可直接粘贴给写稿模型的纯净 Prompt...</pre>
-        <button class="btn btn-ok" onclick="copyPre('outWriterPrompt')">复制进攻写稿 Prompt</button>
-      </div>
-    </div>
-  </section>
+ <section class="hero"><div><p class="kicker">V4.2 · 口播内容工程</p><h1>口播营销内容决策与质检</h1><p>事实建卡 → 三维决策 → 代码硬查 → 独立质检与人终审</p></div><p id="metaStats"></p></section>
+ <nav class="tabs" aria-label="操作工作台" role="tablist">
+  <button role="tab" id="nav-tab1" aria-controls="tab1" data-tab="tab1">路由与写稿</button>
+  <button role="tab" id="nav-tab2" aria-controls="tab2" data-tab="tab2">硬查与独立质检</button>
+  <button role="tab" id="nav-tab3" aria-controls="tab3" data-tab="tab3">平台 SOP</button>
+  <button role="tab" id="nav-tab4" aria-controls="tab4" data-tab="tab4">金稿与改稿差分</button>
+ </nav>
 
-  <!-- TAB 2 -->
-  <section id="tab2" class="panel">
-    <div class="grid2">
-      <div class="box">
-        <h2>Step 5 · 零 AI 代码硬门禁秒检（与 hard_gate.py 100% 同源）</h2>
-        <label>封面主标题（可选，用于单独校验 <=22 字）</label>
-        <input id="chkCover" placeholder="粘贴封面主标题...">
-        <label>粘贴 AI 生成的 3 版候选口播（自动扫描禁词、AI 味、[NEED:]、作业陷阱）</label>
-        <textarea id="chkDraft" style="min-height:210px;" placeholder="把写稿脑产出的候选 A / B / C 粘贴到这里..."></textarea>
-        <button class="btn" onclick="runHardGateUI()">立即运行代码硬查 + 生成独立裁判 Prompt</button>
-        <div id="hardGateResult"></div>
-      </div>
-      <div class="box">
-        <h2>Step 6 · 独立防守质检脑 Prompt（三视角挑刺 + 正反序 3 选 1 + 动态 6 题）</h2>
-        <pre id="outJudgePrompt">点击左侧按钮生成独立裁判盲审 Prompt（请务必新开对话或换推理模型运行）...</pre>
-        <button class="btn btn-ok" onclick="copyPre('outJudgePrompt')">复制独立裁判 Prompt</button>
-      </div>
-    </div>
-  </section>
+ <section id="tab1" role="tabpanel" aria-labelledby="nav-tab1" class="grid2">
+  <div class="box">
+   <h2>事实卡与三维路由</h2>
+   <div class="fields">
+    <label><span>行业赛道</span><select id="selTrack"></select></label>
+    <label><span>证据等级</span><select id="selEvidence"><option value="L1">L1 趋势研究</option><option value="L2">L2 数字样机／原型</option><option value="L3">L3 实测／打样／实景</option><option value="L4">L4 评审／小批量</option><option value="L5">L5 正式成交／复购</option></select></label>
+    <label><span>已确认承接入口</span><input id="inpCta" placeholder="如已核实的评论区入口"></label>
+    <label><span>发布平台</span><select id="selPlatform"></select></label>
+    <label><span>销售漏斗</span><select id="selFunnel"></select></label>
+    <label><span>内容体裁</span><select id="selFormat"></select></label>
+   </div>
+   <p id="accountStatus" class="muted compact"></p><div id="conflictBox" class="result" aria-live="polite"></div>
+   <label class="field"><span>事实卡与客户原问</span><textarea id="txtFact" class="tall"></textarea></label>
+   <div class="actions"><button id="buildWriter">生成写稿 Prompt</button><a id="trackSource" href="content.html?asset=illustration">查看赛道原件</a></div>
+  </div>
+  <div class="box">
+   <h2>进攻写稿 Prompt</h2><p class="muted">发送给写稿会话，收回三版候选后进入硬查。</p>
+   <pre id="outWriterPrompt">完成左侧配置后生成。</pre>
+   <div class="actions"><button class="secondary" id="copyWriter" disabled>复制当前 Prompt</button><button class="secondary" id="downloadWriter" disabled>下载 Markdown</button></div>
+   <p class="muted" id="writerStatus" role="status"></p>
+  </div>
+ </section>
 
-  <!-- TAB 3 -->
-  <section id="tab3" class="panel">
-    <div class="box">
-      <h2>第一本账 · 四平台 Q1 必做合规速查表（共 <span id="q1Total">0</span> 项 · 保底不扣分）</h2>
-      <div class="row3">
-        <div>
-          <label>按平台筛选</label>
-          <select id="q1Platform" onchange="renderQ1()">
-            <option value="ALL">全部平台</option>
-            <option value="小红书">小红书</option>
-            <option value="抖音">抖音</option>
-            <option value="短视频">短视频（视频号/矩阵）</option>
-            <option value="闲鱼">闲鱼</option>
-          </select>
-        </div>
-        <div style="grid-column: span 2;">
-          <label>关键词搜索（如：红线、封面、AI、导流、前3秒）</label>
-          <input id="q1Search" oninput="renderQ1()" placeholder="输入关键词实时筛选...">
-        </div>
-      </div>
-      <table>
-        <thead><tr><th style="width:7%;">勾选</th><th style="width:11%;">编号</th><th style="width:15%;">平台与模块</th><th style="width:24%;">★Q1必做检查点</th><th style="width:25%;">量化达标标准</th><th style="width:18%;">高频雷区</th></tr></thead>
-        <tbody id="q1Body"></tbody>
-      </table>
-    </div>
-  </section>
+ <section id="tab2" role="tabpanel" aria-labelledby="nav-tab2" class="grid2" hidden>
+  <div class="box">
+   <h2>代码硬门禁</h2><p class="muted" id="draftOrigin"></p>
+   <div class="fields">
+    <label><span>封面主标题</span><input id="chkCover"></label>
+    <label><span>封面副标题</span><input id="chkSubtitle"></label>
+   </div>
+   <label class="field"><span>候选稿正文</span><textarea class="tall" id="chkDraft"></textarea></label>
+   <div class="actions"><button id="checkDraft">运行硬门禁</button><button id="downloadDraft" class="secondary">导出草稿 JSON</button></div>
+   <label class="field"><span>导入草稿或 Skill 回执 JSON</span><input id="importDraft" type="file" accept=".json,application/json"></label>
+   <p id="handoffStatus" class="muted" role="status"></p>
+   <div id="hardGateResult" class="result" role="status"></div>
+   <div class="actions"><button class="secondary" id="downloadAudit" disabled>导出验稿回执</button><a href="content.html?asset=skill-handoff">交接说明</a></div>
+  </div>
+  <div class="box">
+   <h2>独立质检 Prompt</h2><p class="muted">硬门禁通过后，将 Prompt 和三版候选交给无写稿历史的新会话。验单篇样稿时，需按实际题目核对。</p>
+   <pre id="outJudgePrompt">先运行左侧硬门禁。</pre>
+   <div class="actions"><button class="secondary" id="copyJudge" disabled>复制独立质检 Prompt</button><button class="secondary" id="downloadJudge" disabled>下载 Markdown</button></div>
+   <p class="muted" id="judgeStatus" role="status"></p>
+  </div>
+ </section>
 
-  <!-- TAB 4 -->
-  <section id="tab4" class="panel">
-    <div class="grid2">
-      <div class="box">
-        <h2>30 秒沉淀「人工改稿差分（Edit-Pair）」→ 追加进 corpus/edit_pairs.jsonl</h2>
-        <label>AI 烂初稿原句</label>
-        <textarea id="diffBad" style="min-height:70px;" placeholder="粘贴 AI 写的生硬/说教初稿..."></textarea>
-        <label>人工改好的终稿原句</label>
-        <textarea id="diffGood" style="min-height:70px;" placeholder="粘贴你亲手改顺口、有转化力的终稿..."></textarea>
-        <label>一句话改因（告诉系统这刀改了什么）</label>
-        <input id="diffReason" placeholder="例如：砍掉抽象道理，换成具体数字和画面，Calling 改为等价交换">
-        <button class="btn" onclick="makeDiffJsonl()">生成标准 JSONL 记录</button>
-        <pre id="outDiffJsonl" style="margin-top:12px; min-height:90px;"></pre>
-        <button class="btn btn-sec" onclick="copyPre('outDiffJsonl')">复制 JSONL 追加到仓库</button>
-      </div>
-      <div class="box">
-        <h2>黄金样本与失败反例库（8 金稿 + 6 失败稿 + 改稿差分）</h2>
-        <div id="corpusList"></div>
-      </div>
-    </div>
-  </section>
+ <section id="tab3" role="tabpanel" aria-labelledby="nav-tab3" hidden>
+  <div class="box">
+   <h2>四平台 SOP 检索</h2><p class="muted">来自随附的四平台 SOP 工作簿。依据字段保留原表的「官方规则」或「运营假设」标注。</p>
+   <div class="fields">
+    <label><span>范围</span><select id="q1Scope"><option value="q1">Q1 必做</option><option value="all">全部流程检查点</option></select></label>
+    <label><span>平台</span><select id="q1Platform"><option value="">全部平台</option></select></label>
+    <label><span>关键词或 ID</span><input id="q1Search" type="search" placeholder="如 XHS-01-01 或 封面"></label>
+   </div>
+   <div class="actions"><a href="content.html?asset=platform-sop">下载原始 XLSX 与 JSON</a><button class="secondary" id="exportChecks">导出已勾选记录</button><span class="muted" id="q1Total" role="status"></span></div>
+   <div class="table-scroll" tabindex="0"><table><thead><tr><th>核对</th><th>编号与原层级</th><th>执行检查点</th><th>达标标准</th><th>雷区及依据</th></tr></thead><tbody id="q1Body"></tbody></table></div>
+   <div class="actions"><button class="secondary" id="q1Prev">上一页</button><button class="secondary" id="q1Next">下一页</button><p class="muted compact" id="q1Page"></p></div>
+  </div>
+ </section>
+
+ <section id="tab4" role="tabpanel" aria-labelledby="nav-tab4" class="grid2" hidden>
+  <div class="box">
+   <h2>人工改稿差分</h2><p class="muted" id="diffContext"></p>
+   <label class="field"><span>修改前原句</span><textarea id="diffBad"></textarea></label>
+   <label class="field"><span>人工修改后</span><textarea id="diffGood"></textarea></label>
+   <label class="field"><span>改因</span><input id="diffReason"></label>
+   <div class="actions"><button id="makeDiff">生成当前差分</button><button class="secondary" id="downloadDiff" disabled>下载 JSONL</button></div>
+   <p id="diffStatus" class="muted" role="status"></p><pre id="outDiffJsonl">填写三项后导出。</pre>
+  </div>
+  <div class="box">
+   <h2>金稿、反例和差分原档</h2><label class="field"><span>搜索原稿</span><input type="search" id="corpusSearch" placeholder="标题、资产 ID 或正文"></label>
+   <p class="muted"><a href="content.html?asset=corpus">金稿、反例、差分 JSONL 原文件</a></p>
+   <div id="corpusList"></div>
+  </div>
+ </section>
 </main>
-
-<script src="./data-bundle.js"></script>
-<script>
-const KB = window.KB_BUNDLE;
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-}
-
-function init() {
-  document.getElementById('metaStats').textContent =
-    `内核 V${KB.version} | ${Object.keys(KB.tracks).length} 赛道包 | ${KB.corpus.golden.length} 金稿 / ${KB.corpus.negative.length} 反例 | ${KB.q1Checklist.total} Q1 合规项`;
-
-  const fillSel = (id, arr, labelFn) => {
-    const el = document.getElementById(id);
-    el.innerHTML = arr.map(x => `<option value="${x.id}">${labelFn(x)}</option>`).join('');
-  };
-  fillSel('selTrack', Object.values(KB.tracks), x => x.id);
-  fillSel('selPlatform', KB.blocks.platforms, x => `${x.id} · ${x.name}`);
-  fillSel('selFunnel', KB.blocks.funnels, x => `${x.id} · ${x.name}`);
-  fillSel('selFormat', KB.blocks.formats, x => `${x.id} · ${x.name}`);
-
-  loadTrackDefaults();
-  renderQ1();
-  renderCorpus();
-}
-
-function loadTrackDefaults() {
-  const tid = document.getElementById('selTrack').value;
-  const tr = KB.tracks[tid];
-  const kws = (tr.external_data.hot_keywords || []).join('、');
-  document.getElementById('txtFact').value = `${tr.fact_sheet.trim()}
-
-【外部热词/客户原问（千瓜/灰豚/巨量/评论）】
-热词：${kws}
-真实原问：${(tr.external_data.real_buyer_questions || []).join(' / ')}`;
-  checkConflictsUI();
-}
-
-function getTriple() {
-  return {
-    track: document.getElementById('selTrack').value,
-    platform: document.getElementById('selPlatform').value,
-    funnel: document.getElementById('selFunnel').value,
-    format: document.getElementById('selFormat').value,
-    evidence: document.getElementById('selEvidence').value,
-    cta: document.getElementById('inpCta').value
-  };
-}
-
-function checkConflictsUI() {
-  const t = getTriple();
-  const hits = KB.conflicts.rules.filter(r => {
-    const w = r.when;
-    if (w.platform && w.platform !== t.platform) return false;
-    if (w.funnel && w.funnel !== t.funnel) return false;
-    if (w.format && w.format !== t.format) return false;
-    if (w.evidence_level_in && !w.evidence_level_in.includes(t.evidence)) return false;
-    return true;
-  });
-  const box = document.getElementById('conflictBox');
-  if (!hits.length) {
-    box.innerHTML = `<div class="alert alert-ok">✓ 3 维变量组合无冲突，可直接生成纯净写稿 Prompt。</div>`;
-    return false;
-  }
-  let blocked = false;
-  box.innerHTML = hits.map(h => {
-    if (h.level === 'BLOCK') blocked = true;
-    const cls = h.level === 'BLOCK' ? 'alert-danger' : 'alert-warn';
-    return `<div class="alert ${cls}"><strong>[${h.id} · ${h.level}]</strong> ${h.message}</div>`;
-  }).join('');
-  return blocked;
-}
-
-function buildWriterPrompt() {
-  if (checkConflictsUI()) {
-    alert('存在 BLOCK 级策略冲突，请先调整漏斗层级或内容体裁！');
-    return;
-  }
-  const t = getTriple();
-  const p = KB.blocks.platforms.find(x => x.id === t.platform);
-  const g = KB.blocks.funnels.find(x => x.id === t.funnel);
-  const f = KB.blocks.formats.find(x => x.id === t.format);
-  const guide = `- 平台指南（${p.name}）：${p.opening_guide}
-- 漏斗收口（${g.name}）：${g.calling_slot}
-- 体裁骨架（${f.name}）：${f.skeleton}`;
-  const diffs = KB.corpus.editPairs.slice(0, 2).map(d =>
-    `[${d.id}] AI烂初稿：${d.ai_bad_draft}
-人工好终稿：${d.human_good_final}
-改因：${d.delta_reason}`
-  ).join('
-
-');
-
-  let out = KB.prompts.writer
-    .replace('{{track}}', t.track)
-    .replace('{{platform}}', p.name)
-    .replace('{{funnel}}', g.name)
-    .replace('{{format}}', f.name)
-    .replace('{{evidence_level}}', t.evidence)
-    .replace('{{account_cta_entry}}', t.cta)
-    .replace('{{fact_card}}', document.getElementById('txtFact').value)
-    .replace('{{template_guide}}', guide)
-    .replace('{{edit_pairs}}', diffs);
-  document.getElementById('outWriterPrompt').textContent = out;
-}
-
-function runHardGateUI() {
-  const t = getTriple();
-  const text = document.getElementById('chkDraft').value || '';
-  const cover = document.getElementById('chkCover').value || '';
-  const r = KB.hardGate;
-  const v = [];
-  if (text.includes(r.need_marker)) v.push('含未补齐的 [NEED:] 占位符（退回步骤③补料）');
-  r.banned_ai_tells.forEach(w => { if (text.includes(w)) v.push(`命中AI味/空话黑名单：「${w}」`); });
-  r.banned_direct_contact.forEach(w => { if (text.includes(w)) v.push(`命中站外硬导流红线：「${w}」`); });
-  r.calling_homework_patterns.forEach(pat => { if (new RegExp(pat).test(text)) v.push('Calling 命中给观众布置繁琐作业陷阱'); });
-  if (cover && cover.length > r.max_cover_main_chars) v.push(`主标题超长（${cover.length} > ${r.max_cover_main_chars}字）`);
-  if (t.format === 'F5' && text.length > r.max_f5_total_chars) v.push(`F5 氛围短稿超长（${text.length} > ${r.max_f5_total_chars}字）`);
-  (r.evidence_overclaim_rules[t.evidence] || []).forEach(w => { if (text.includes(w)) v.push(`证据等级 ${t.evidence} 禁止越级主张：「${w}」`); });
-
-  const box = document.getElementById('hardGateResult');
-  box.innerHTML = v.length
-    ? `<div class="alert alert-danger"><strong>× 代码硬门禁拦截（${v.length} 项）</strong><br>${v.map(x => '• ' + x).join('<br>')}</div>`
-    : `<div class="alert alert-ok">✓ 代码硬门禁 0 违规通过！请复制右侧独立裁判 Prompt 新开窗口盲审。</div>`;
-
-  const p = KB.blocks.platforms.find(x => x.id === t.platform);
-  const g = KB.blocks.funnels.find(x => x.id === t.funnel);
-  const f = KB.blocks.formats.find(x => x.id === t.format);
-  const qIds = [...p.q_ids, ...g.q_ids, ...f.q_ids];
-  const qLines = qIds.map((qid, i) => `${i+1}. [${qid}] ${KB.jev24.questions[qid].text}`).join('
-');
-
-  let jp = KB.prompts.judge
-    .replaceAll('{{platform}}', p.name)
-    .replaceAll('{{funnel}}', g.name)
-    .replaceAll('{{format}}', f.name)
-    .replaceAll('{{evidence_level}}', t.evidence)
-    .replace('{{dynamic_6_questions}}', qLines);
-  jp += `
-
-## 待盲审的候选实稿
-${text}`;
-  document.getElementById('outJudgePrompt').textContent = jp;
-}
-
-function renderQ1() {
-  const plat = document.getElementById('q1Platform').value;
-  const kw = (document.getElementById('q1Search').value || '').trim().toLowerCase();
-  const list = KB.q1Checklist.items.filter(it => {
-    if (plat !== 'ALL' && !it.platform.includes(plat)) return false;
-    if (kw && !(it.checkpoint + it.standard + it.pitfall + it.module + it.id).toLowerCase().includes(kw)) return false;
-    return true;
-  });
-  document.getElementById('q1Total').textContent = list.length;
-  document.getElementById('q1Body').innerHTML = list.slice(0, 120).map(it =>
-    `<tr><td><input type="checkbox" style="width:auto;"></td><td><strong>${it.id}</strong><br><span class="pill ${it.rule_tier==='REDLINE_HARD'?'pill-r':(it.rule_tier==='FORMAT_HARD'?'pill-b':'pill-g')}">${it.rule_tier==='REDLINE_HARD'?'硬红线':(it.rule_tier==='FORMAT_HARD'?'硬格式':'运营参考')}</span></td><td>${it.platform}<br><span style="color:#64748B">${it.module}</span></td><td>${it.checkpoint}</td><td>${it.standard}</td><td style="color:#991B1B">${it.pitfall}</td></tr>`
-  ).join('');
-}
-
-function renderCorpus() {
-  const html = [
-    ...KB.corpus.golden.map(g => `<div style="padding:10px 0; border-bottom:1px solid #E2E8F0;"><span class="pill pill-g">${g.id} PASS</span><span class="pill pill-b">${g.platform}/${g.funnel}/${g.format}</span><strong>${g.track_label} · ${g.title}</strong><div style="font-size:12.5px;color:#475569;margin-top:4px;">${g.text.slice(0,110).replace(/\n/g,' ')}...</div></div>`),
-    ...KB.corpus.negative.map(n => `<div style="padding:10px 0; border-bottom:1px solid #E2E8F0;"><span class="pill pill-r">${n.id} BLOCK (${n.user_score}分 vs 旧${n.prior_model_score}分)</span><strong>${n.orig_script_id} · ${n.cover_main}</strong></div>`)
-  ].join('');
-  document.getElementById('corpusList').innerHTML = html;
-}
-
-function makeDiffJsonl() {
-  const t = getTriple();
-  const obj = {
-    id: 'DIFF-' + String(Date.now()).slice(-4),
-    track: t.track, platform: t.platform, funnel: t.funnel, format: t.format,
-    ai_bad_draft: document.getElementById('diffBad').value.trim(),
-    human_good_final: document.getElementById('diffGood').value.trim(),
-    delta_reason: document.getElementById('diffReason').value.trim()
-  };
-  document.getElementById('outDiffJsonl').textContent = JSON.stringify(obj);
-}
-
-function copyPre(id) {
-  navigator.clipboard.writeText(document.getElementById(id).textContent);
-  alert('已复制到剪贴板！');
-}
-
-init();
-</script>
 </body>
 </html>

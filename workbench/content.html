@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流程与资料档案 · 口播营销内容决策与质检 V4.2</title>
+<link rel="stylesheet" href="styles.css"><script defer src="catalog.js"></script></head>
+<body>
+<header class="masthead"><a href="./">口播内容决策工作台</a><div class="links"><a href="./">进入操作工作台</a><a href="guide.html">阅读全文</a><a href="https://github.com/wakazhangjiahuang/content-decision-workbench-v4">GitHub</a></div></header>
+<main>
+ <section class="hero"><div><p class="kicker">V4.2 · 资料档案</p><h1>流程与资产库</h1><p>从事实建卡到交付验收，从三个工作区定位标准文件、真实样例与回归证据。</p></div>
+  <div class="actions"><a href="?asset=architecture-v42">查看架构图</a><a href="?asset=guide-v42">查看指导书档案</a></div>
+ </section>
+ <section aria-label="主链、资产库与飞轮" class="lanes" id="lanes"></section>
+ <h2>按资产检索</h2>
+ <div class="catalog-controls">
+  <label class="field"><span>名称、编号或文件</span><input id="assetSearch" type="search" placeholder="如 赛道、XLSX、guide-v42"></label>
+  <label class="field"><span>按资料库筛选</span><select id="assetGroup"><option value="">全部资料</option></select></label>
+ </div>
+ <p id="assetStatus" class="muted" role="status">正在加载档案…</p>
+ <article id="assetDetail" class="box asset-detail" hidden></article>
+ <section id="assetTiles" class="tiles" aria-label="档案列表"></section>
+</main>
+</body>
+</html>

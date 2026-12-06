@@ -1,0 +1,12 @@
+{
+  "name": "口播营销内容决策与质检工作台",
+  "version": "4.2",
+  "repo": "wakazhangjiahuang/content-decision-workbench-v4",
+  "pagesUrl": "https://wakazhangjiahuang.github.io/content-decision-workbench-v4/",
+  "inputs": {
+    "guide": "docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx",
+    "originalDiagram": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
+    "diagram": "assets/architecture-v42.webp",
+    "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
+  }
+}

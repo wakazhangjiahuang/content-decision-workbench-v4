@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Compiles kernel/, tracks/, corpus/, and platform-sop/q1_checklist.json into workbench/data-bundle.js
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,7 +31,6 @@ for (const name of fs.readdirSync(tracksDir).sort()) {
 
 const bundle = {
   version: '4.2.0',
-  builtAt: new Date().toISOString(),
   blocks: readJson('kernel/blocks/12_blocks.json'),
   jev24: readJson('kernel/judges/24_jev_questions.json'),
   conflicts: readJson('kernel/judges/conflict_rules.json'),
@@ -47,6 +47,8 @@ const bundle = {
   },
   q1Checklist: readJson('platform-sop/q1_checklist.json'),
 };
+
+bundle.revision = createHash('sha256').update(JSON.stringify(bundle)).digest('hex');
 
 const outPath = path.join(root, 'workbench/data-bundle.js');
 fs.writeFileSync(outPath, `window.KB_BUNDLE = ${JSON.stringify(bundle)};\n`, 'utf8');
