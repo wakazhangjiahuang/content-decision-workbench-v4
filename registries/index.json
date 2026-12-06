@@ -9,6 +9,10 @@
     "diagram": "assets/architecture-v42.webp",
     "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
   },
+  "sourceArchive": {
+    "name": "content-decision-workbench-v4.2.zip",
+    "sha256": "ffb306a0a1123d870d32eca2458004427722edd4cc36eb6f561049a6302a0622"
+  },
   "counts": {
     "sop": 334,
     "q1": 243,
@@ -86,6 +90,21 @@
       ]
     },
     {
+      "id": "marketing-formulas",
+      "category": "库 1 · 决策方法",
+      "title": "营销公式、开场钩子与 Calling 候选",
+      "summary": "保留公式与钩子的原有编号、证据要求和适用条件。路由仅抽取本轮匹配项。",
+      "url": "workbench/content.html?asset=marketing-formulas",
+      "files": [
+        {
+          "title": "营销公式菜单原始 JSON",
+          "path": "kernel/blocks/marketing_formulas_menu.json",
+          "sha256": "06ede060869b724959dd0e7413ed0bd0e01f3c945be554b95e5b4b1546d4505c",
+          "size": 21746
+        }
+      ]
+    },
+    {
       "id": "quality-rules",
       "category": "库 2 · 判据规则",
       "title": "冲突、硬门禁与动态六题",
@@ -146,6 +165,21 @@
       ]
     },
     {
+      "id": "platform-rules-2026",
+      "category": "库 2 · 判据规则",
+      "title": "三平台规则资料快照",
+      "summary": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "url": "workbench/content.html?asset=platform-rules-2026",
+      "files": [
+        {
+          "title": "三平台规则原始 JSON",
+          "path": "platform-sop/three_platform_rules_2026.json",
+          "sha256": "36bdfa627b0c8c28ec990927ce338cfbde1b2890b8c712e85a7a9a1e8907823a",
+          "size": 4157
+        }
+      ]
+    },
+    {
       "id": "corpus",
       "category": "库 4 · 金稿与差分",
       "title": "金稿、失败反例与人工改稿差分",
@@ -192,6 +226,12 @@
           "size": 2320
         },
         {
+          "title": "V4.2 路由与候选结果",
+          "path": "evals/acceptance/GOLD-05/intake-v42.json",
+          "sha256": "e582252c99d829c422999b3698c50c373a581aade3e482f2691dd09707b72b0d",
+          "size": 7270
+        },
+        {
           "title": "实际修改稿 JSON",
           "path": "evals/acceptance/GOLD-05/GOLD-05.json",
           "sha256": "00b793ab8901443832102f38702ee8f5451ff206fcad1728c643700849ebe696",
@@ -212,8 +252,8 @@
         {
           "title": "验收说明",
           "path": "evals/acceptance/GOLD-05/README.md",
-          "sha256": "5cce54b35d9af780141824a20159993865ac17dca6a92c323c3f0405c919daa4",
-          "size": 793
+          "sha256": "5e06a5cb78de1fa0db33d705e5d3836edb52a436002a0f74ba92b3cd9d15c6b6",
+          "size": 948
         }
       ]
     },
@@ -272,14 +312,14 @@
         {
           "title": "路由脚本",
           "path": "skill/scripts/intake.py",
-          "sha256": "4d69d8cee36dae829531c2c7454afe569e05d660fb3fcee5c3d5ebed3ea20fa0",
-          "size": 4097
+          "sha256": "a3c808669e5e34c40cd714d21c6891bb5131198004595213393be89ad889c4c1",
+          "size": 4622
         },
         {
           "title": "部署指南",
           "path": "DEPLOY_GUIDE.md",
-          "sha256": "535d34dbd800a9ef5f8dfa86c809f4bc26edf6d2389220ee8f63348d5390ccb5",
-          "size": 3227
+          "sha256": "965ae2f70e6899f7a735f176c72e6c031464c67404edc3b2e8acd3a89ae89883",
+          "size": 3556
         },
         {
           "title": "GPT 部署 Prompt",
@@ -585,5 +625,5 @@
       ]
     }
   ],
-  "revision": "526186d404e9c64a8712f0dfbfde5f5761e2ed68b9c1882efe9f2afd5e303190"
+  "revision": "e10a3ddab2d76dfc3634ffdcf874d7a7ae924f88f32d75993016732aeb58ffb8"
 }

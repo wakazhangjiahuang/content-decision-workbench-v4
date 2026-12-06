@@ -66,10 +66,12 @@ function renderDetail() {
   });
   actions.append(close);
   if (entry.id === "platform-sop") actions.append(link("进入 SOP 检索","./?tab=tab3"));
+  if (entry.id === "platform-rules-2026") actions.append(link("逐平台对照","./?tab=tab3&rules=P-XHS"));
   if (entry.id === "corpus") actions.append(link("进入真实样例","./?tab=tab4"));
   if (entry.id === "GOLD-05") actions.append(link("打开金稿并载入硬查","./?tab=tab4&case=GOLD-05"));
   if (entry.id === "skill-handoff") actions.append(link("进入硬门禁交接","./?tab=tab2"));
   if (entry.id === "routing-blocks") actions.append(link("进入路由与写稿","./?tab=tab1"));
+  if (entry.id === "marketing-formulas") actions.append(link("进入路由匹配","./?tab=tab1"));
   detail.append(node("span",entry.id + " · " + entry.category,"badge"),node("h2",entry.title),node("p",entry.summary),actions);
   const list = node("div",null,"rows"), preview = node("div",null,"document-content");
   const image = entry.files.find(file => /\.(webp|png)$/i.test(file.path));

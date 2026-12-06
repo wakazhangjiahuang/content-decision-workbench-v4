@@ -32,6 +32,8 @@ for (const name of fs.readdirSync(tracksDir).sort()) {
 const bundle = {
   version: '4.2.0',
   blocks: readJson('kernel/blocks/12_blocks.json'),
+  marketingMenu: readJson('kernel/blocks/marketing_formulas_menu.json'),
+  platformRules2026: readJson('platform-sop/three_platform_rules_2026.json'),
   jev24: readJson('kernel/judges/24_jev_questions.json'),
   conflicts: readJson('kernel/judges/conflict_rules.json'),
   hardGate: readJson('kernel/judges/hard_gate_rules.json'),

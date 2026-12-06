@@ -8,5 +8,9 @@
     "originalDiagram": "docs/口播系统V4.2_一体化自进化完整链路架构图.png",
     "diagram": "assets/architecture-v42.webp",
     "sop": "platform-sop/四平台通用SOP标准执行检查表_20261203.xlsx"
+  },
+  "sourceArchive": {
+    "name": "content-decision-workbench-v4.2.zip",
+    "sha256": "ffb306a0a1123d870d32eca2458004427722edd4cc36eb6f561049a6302a0622"
   }
 }

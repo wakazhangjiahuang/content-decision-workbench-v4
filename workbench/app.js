@@ -12,6 +12,8 @@ const stamp = () => new Date().toISOString().replace(/\D/g, "");
 const templateId = "_template_new_track";
 const labels = { illustration: "插画", "ai-video": "AI 视频", "hot-spring": "温泉", "jiyu-ai-dev": "技域 AI 开发", "ai-products": "AI 产品", [templateId]: "新赛道模板" };
 const shapes = KB.blocks;
+const marketing = KB.marketingMenu;
+const ruleSnapshot = KB.platformRules2026;
 const drafts = [...KB.corpus.golden, ...KB.corpus.negative];
 let draftId = "DRAFT-" + stamp();
 let currentDiffId = "DIFF-" + stamp();
@@ -82,6 +84,34 @@ function conflicts(route) {
     (!when.format || when.format === route.format) &&
     (!when.evidence_level_in || when.evidence_level_in.includes(route.evidence)));
 }
+function matchMarketing(route) {
+  return {
+    hooks: marketing.spoken_hooks.filter(item => item.formats.includes(route.format)).slice(0,3),
+    bodies: marketing.body_formulas.filter(item => item.formats.includes(route.format)).slice(0,2),
+    ctas: marketing.cta_comment_seeds.filter(item => item.funnels.includes(route.funnel)).slice(0,2),
+    covers: marketing.cover_title_v4_principles.slice(0,3),
+  };
+}
+function marketingGroups(route) {
+  const match = matchMarketing(route);
+  return [
+    ["开场钩子", match.hooks.map(x => x.id + " · " + x.name + "｜" + x.spoken_structure)],
+    ["正文公式", match.bodies.map(x => x.id + " · " + x.name + "｜" + x.structure + "｜需要 " + x.evidence_required)],
+    ["Calling 种子", match.ctas.map(x => x.id + " · " + x.name + "｜" + x.pattern + "｜" + x.avoid)],
+    ["封面原则", match.covers],
+  ];
+}
+function renderMarketing(route) {
+  const groups = marketingGroups(route);
+  $("marketingSelection").replaceChildren(...groups.map(([title, rows]) => {
+    const section = node("section");
+    section.append(node("h3", title + " · " + rows.length + " 项"));
+    const list = node("ul");
+    list.append(...rows.map(string => node("li", string)));
+    section.append(list);
+    return section;
+  }));
+}
 function invalidateWriter() {
   $("outWriterPrompt").textContent = "当前路由或事实卡已更新，请重新生成。";
   $("downloadWriter").disabled = $("copyWriter").disabled = true;
@@ -96,6 +126,7 @@ function invalidateAudit() {
 }
 function refreshRoute() {
   const route = currentRoute(), hits = conflicts(route);
+  renderMarketing(route);
   markResult("conflictBox", hits.length ? hits.map(hit => hit.id + " · " + hit.message).join("\n") : "当前三维组合未命中冲突表。",
     hits.some(hit => hit.level === "BLOCK") ? "block" : hits.length ? "warn" : "pass");
   const account = KB.tracks[route.track].accounts;
@@ -129,12 +160,17 @@ function buildWriter() {
   const score = row => 3 * (row.track === route.track) + 2 * (row.format === route.format) + (row.platform === route.platform) + (row.funnel === route.funnel);
   const pairs = [...KB.corpus.editPairs].sort((a,b) => score(b) - score(a)).slice(0, 2);
   const guides = [p.opening_guide, g.calling_slot, f.skeleton].map((value, i) => "- " + [p.name,g.name,f.name][i] + "：" + value).join("\n");
-  $("outWriterPrompt").textContent = interpolate(KB.prompts.writer, {
+  const base = interpolate(KB.prompts.writer, {
     track: route.track, platform: p.name, funnel: g.name, format: f.name, evidence_level: route.evidence,
     account_cta_entry: route.cta.trim() || "[NEED: 核实本账号可用承接入口]", fact_card: $("txtFact").value,
     template_guide: guides, edit_pairs: pairs.map(row =>
       `[${row.id}]\n原句：${row.ai_bad_draft}\n改稿：${row.human_good_final}\n改因：${row.delta_reason}`).join("\n\n") || "本库暂无差分。"
   });
+  const candidateText = marketingGroups(route).map(([title, rows]) =>
+    "### " + title + "\n" + (rows.length ? rows.map(row => "- " + row).join("\n") : "本轮无匹配项。")
+  ).join("\n\n");
+  $("outWriterPrompt").textContent = base.trimEnd() + "\n\n## 本轮路由匹配的营销候选\n" +
+    "用匹配钩子与正文骨架的不同组合形成三版。候选不足时依据事实卡调整切入角度。调用种子前核对现有账号权限与证据。\n\n" + candidateText + "\n";
   $("downloadWriter").disabled = $("copyWriter").disabled = false;
   $("writerStatus").textContent = "已按当前事实卡和路由生成。";
 }
@@ -255,6 +291,36 @@ function renderSop() {
   });
   $("q1Body").replaceChildren(...rows);
 }
+function renderPlatformRules() {
+  const platform = ruleSnapshot.platforms[$("rulePlatform").value];
+  const scope = node("div");
+  for (const [title, rows] of [
+    ["原档归类 · 公开机制", platform.official_mechanism],
+    ["原档归类 · 红线", platform.official_redlines],
+    ["运营验证假设", platform.ops_hypotheses],
+  ]) {
+    const list = node("ul");
+    list.append(...rows.map(row => node("li", row)));
+    scope.append(node("h3", title), list);
+  }
+  const baseline = node("details",null,"record");
+  baseline.append(node("summary","原档中的通用标识条目与来源"));
+  for (const source of Object.values(ruleSnapshot.national_baseline)) {
+    baseline.append(node("h3",source.title));
+    if (source.requirement) baseline.append(node("p",source.requirement));
+    if (source.tags) {
+      const list = node("ul");
+      list.append(...source.tags.map(tag=>node("li",tag)));
+      baseline.append(list);
+    }
+    if (source.source?.startsWith("https://")) {
+      const link = node("a","资料包引用来源");
+      link.href = source.source;
+      baseline.append(link);
+    }
+  }
+  $("platformRulesBody").replaceChildren(scope, baseline);
+}
 function archiveTitle(text, label) {
   const inline = new RegExp("^ *(?:\\*\\*)?" + label + "[：:](?:\\*\\*)? *([^\\n]+)", "m");
   const nextLine = new RegExp("^[#* ]*(?:0[45][｜|] *)?" + label + "\\** *\\n([^\\n]+)", "m");
@@ -364,6 +430,15 @@ $("copyJudge").onclick = () => copyContent("outJudgePrompt","judgeStatus");
 $("downloadWriter").onclick = () => download("writer-prompt.md", $("outWriterPrompt").textContent, "text/markdown");
 $("downloadJudge").onclick = () => download("judge-prompt.md", $("outJudgePrompt").textContent, "text/markdown");
 for (const id of ["q1Search","q1Scope","q1Platform"]) $(id).addEventListener("input", () => { sopPage = 0; renderSop(); });
+const ruleOptions = Object.entries(ruleSnapshot.platforms);
+$("rulePlatform").replaceChildren(...ruleOptions.map(([id, value])=>new Option(value.name, id)));
+if (ruleOptions.some(([id])=>id === keys.get("rules"))) {
+  $("rulePlatform").value = keys.get("rules");
+  $("platformRules").open = true;
+}
+$("platformRulesNote").textContent = "资料包原档 " + ruleSnapshot.version + "。" + ruleSnapshot.note + " 发布前请以适用的现行平台原文为准。";
+$("rulePlatform").onchange = renderPlatformRules;
+renderPlatformRules();
 $("q1Prev").onclick = () => { sopPage--; renderSop(); };
 $("q1Next").onclick = () => { sopPage++; renderSop(); };
 $("exportChecks").onclick = () => {

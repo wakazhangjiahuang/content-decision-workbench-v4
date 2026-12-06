@@ -56,6 +56,7 @@ def main():
     jev_24 = load_json(root / "kernel/judges/24_jev_questions.json")["questions"]
     conflicts = load_json(root / "kernel/judges/conflict_rules.json")["rules"]
     pairs = load_jsonl(root / "corpus/edit_pairs.jsonl")
+    m_menu = load_json(root / "kernel/blocks/marketing_formulas_menu.json")
 
     blk, wrn = check_conflicts(conflicts, args.platform, args.funnel, args.fmt, args.evidence)
     if blk:
@@ -82,6 +83,12 @@ def main():
             "platform_guide": p_obj["opening_guide"],
             "funnel_calling_slot": g_obj["calling_slot"],
             "format_skeleton": f_obj["skeleton"]
+        },
+        "matched_marketing_candidates": {
+            "hooks_3": [h for h in m_menu["spoken_hooks"] if args.fmt in h.get("formats", [])][:3],
+            "body_formulas_2": [b for b in m_menu["body_formulas"] if args.fmt in b.get("formats", [])][:2],
+            "cta_seeds_2": [c for c in m_menu["cta_comment_seeds"] if args.funnel in c.get("funnels", [])][:2],
+            "cover_v4_principles": m_menu["cover_title_v4_principles"][:3]
         },
         "dynamic_6_questions": dynamic_6q,
         "retrieved_edit_pairs": top_diffs,

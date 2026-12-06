@@ -26,6 +26,11 @@
     <label><span>内容体裁</span><select id="selFormat"></select></label>
    </div>
    <p id="accountStatus" class="muted compact"></p><div id="conflictBox" class="result" aria-live="polite"></div>
+   <details class="record">
+    <summary>本轮匹配的营销候选</summary>
+    <div id="marketingSelection"></div>
+    <a href="content.html?asset=marketing-formulas">查看完整营销公式菜单</a>
+   </details>
    <label class="field"><span>事实卡与客户原问</span><textarea id="txtFact" class="tall"></textarea></label>
    <div class="actions"><button id="buildWriter">生成写稿 Prompt</button><a id="trackSource" href="content.html?asset=illustration">查看赛道原件</a></div>
   </div>
@@ -49,7 +54,7 @@
    <label class="field"><span>导入草稿或 Skill 回执 JSON</span><input id="importDraft" type="file" accept=".json,application/json"></label>
    <p id="handoffStatus" class="muted" role="status"></p>
    <div id="hardGateResult" class="result" role="status"></div>
-   <div class="actions"><button class="secondary" id="downloadAudit" disabled>导出验稿回执</button><a href="content.html?asset=skill-handoff">交接说明</a></div>
+   <div class="actions"><button class="secondary" id="downloadAudit" disabled>导出验稿回执</button><a href="content.html?asset=skill-handoff">交接说明</a><a href="?tab=tab3&rules=P-XHS">对照三平台规则</a></div>
   </div>
   <div class="box">
    <h2>独立质检 Prompt</h2><p class="muted">硬门禁通过后，将 Prompt 和三版候选交给无写稿历史的新会话。验单篇样稿时，需按实际题目核对。</p>
@@ -62,6 +67,13 @@
  <section id="tab3" role="tabpanel" aria-labelledby="nav-tab3" hidden>
   <div class="box">
    <h2>四平台 SOP 检索</h2><p class="muted">来自随附的四平台 SOP 工作簿。依据字段保留原表的「官方规则」或「运营假设」标注。</p>
+   <details id="platformRules" class="record">
+    <summary>三平台规则资料快照</summary>
+    <p id="platformRulesNote" class="muted"></p>
+    <label class="field"><span>规则平台</span><select id="rulePlatform"></select></label>
+    <div id="platformRulesBody"></div>
+    <a href="content.html?asset=platform-rules-2026">查看规则 JSON 原件</a>
+   </details>
    <div class="fields">
     <label><span>范围</span><select id="q1Scope"><option value="q1">Q1 必做</option><option value="all">全部流程检查点</option></select></label>
     <label><span>平台</span><select id="q1Platform"><option value="">全部平台</option></select></label>

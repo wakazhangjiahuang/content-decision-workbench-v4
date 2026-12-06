@@ -57,6 +57,12 @@
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/prompts/01_offensive_writer_prompt.md"
     },
     {
+      "id": "marketing-formulas-source-1",
+      "title": "营销公式菜单原始 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/kernel/blocks/marketing_formulas_menu.json"
+    },
+    {
       "id": "quality-rules-source-1",
       "title": "6 条冲突",
       "publish": true,
@@ -99,6 +105,12 @@
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/full-checklist.json"
     },
     {
+      "id": "platform-rules-2026-source-1",
+      "title": "三平台规则原始 JSON",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/platform-sop/three_platform_rules_2026.json"
+    },
+    {
       "id": "corpus-source-1",
       "title": "金稿 JSONL",
       "publish": true,
@@ -130,24 +142,30 @@
     },
     {
       "id": "GOLD-05-source-3",
+      "title": "V4.2 路由与候选结果",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/intake-v42.json"
+    },
+    {
+      "id": "GOLD-05-source-4",
       "title": "实际修改稿 JSON",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05.json"
     },
     {
-      "id": "GOLD-05-source-4",
+      "id": "GOLD-05-source-5",
       "title": "通过回执",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/GOLD-05-audit.json"
     },
     {
-      "id": "GOLD-05-source-5",
+      "id": "GOLD-05-source-6",
       "title": "缺证拦截回执",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/failed-audit.json"
     },
     {
-      "id": "GOLD-05-source-6",
+      "id": "GOLD-05-source-7",
       "title": "验收说明",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/evals/acceptance/GOLD-05/README.md"
@@ -381,6 +399,20 @@
       "records": []
     },
     {
+      "id": "marketing-formulas",
+      "title": "营销公式、开场钩子与 Calling 候选",
+      "summary": "保留公式与钩子的原有编号、证据要求和适用条件。路由仅抽取本轮匹配项。",
+      "category": "库 1 · 决策方法",
+      "tags": [
+        "库 1 · 决策方法"
+      ],
+      "body": "保留公式与钩子的原有编号、证据要求和适用条件。路由仅抽取本轮匹配项。",
+      "sourceRefs": [
+        "marketing-formulas-source-1"
+      ],
+      "records": []
+    },
+    {
       "id": "quality-rules",
       "title": "冲突、硬门禁与动态六题",
       "summary": "供路由、代码硬查和独立质检使用。",
@@ -410,6 +442,20 @@
         "platform-sop-source-1",
         "platform-sop-source-2",
         "platform-sop-source-3"
+      ],
+      "records": []
+    },
+    {
+      "id": "platform-rules-2026",
+      "title": "三平台规则资料快照",
+      "summary": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "category": "库 2 · 判据规则",
+      "tags": [
+        "库 2 · 判据规则"
+      ],
+      "body": "按资料包原分类保留公开机制、红线及运营验证假设。发布前可到对应官方入口复核。",
+      "sourceRefs": [
+        "platform-rules-2026-source-1"
       ],
       "records": []
     },
@@ -444,7 +490,8 @@
         "GOLD-05-source-3",
         "GOLD-05-source-4",
         "GOLD-05-source-5",
-        "GOLD-05-source-6"
+        "GOLD-05-source-6",
+        "GOLD-05-source-7"
       ],
       "records": []
     },
@@ -641,6 +688,14 @@
       ]
     },
     {
+      "id": "marketing-formulas-source-1-unit",
+      "sourceId": "marketing-formulas-source-1",
+      "disposition": "included",
+      "targets": [
+        "marketing-formulas"
+      ]
+    },
+    {
       "id": "quality-rules-source-1-unit",
       "sourceId": "quality-rules-source-1",
       "disposition": "included",
@@ -694,6 +749,14 @@
       "disposition": "included",
       "targets": [
         "platform-sop"
+      ]
+    },
+    {
+      "id": "platform-rules-2026-source-1-unit",
+      "sourceId": "platform-rules-2026-source-1",
+      "disposition": "included",
+      "targets": [
+        "platform-rules-2026"
       ]
     },
     {
@@ -763,6 +826,14 @@
     {
       "id": "GOLD-05-source-6-unit",
       "sourceId": "GOLD-05-source-6",
+      "disposition": "included",
+      "targets": [
+        "GOLD-05"
+      ]
+    },
+    {
+      "id": "GOLD-05-source-7-unit",
+      "sourceId": "GOLD-05-source-7",
       "disposition": "included",
       "targets": [
         "GOLD-05"
@@ -1010,6 +1081,6 @@
     }
   ],
   "expected": {
-    "moduleCount": 15
+    "moduleCount": 17
   }
 }

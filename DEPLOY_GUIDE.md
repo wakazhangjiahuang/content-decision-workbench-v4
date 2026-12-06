@@ -34,3 +34,5 @@ python3 skill/scripts/hard_gate.py --input GOLD-05.json --receipt > GOLD-05-audi
 ```
 
 静态网页浏览器内可完成代码硬查和 Prompt 组装。独立模型评审、授权核对、人终审和真实七天运营数据需由实际流程提供。回归报告中的反例还会检查结构信号和既有标签。需要从十字段 JSON 导出 XLSX 时，使用 `export_xlsx.py`，安装依赖 `openpyxl`。
+
+V4.2 路由与网页共用 `kernel/blocks/marketing_formulas_menu.json`。候选按体裁和漏斗匹配，数目取实际可用项。本轮有独立的 [GOLD-05 路由样例](evals/acceptance/GOLD-05/intake-v42.json)。[三平台规则快照](platform-sop/three_platform_rules_2026.json)保留资料包来源标签与日期。
