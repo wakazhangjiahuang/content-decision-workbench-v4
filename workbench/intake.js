@@ -47,7 +47,7 @@ function prepareIntake(kb, rawInput) {
   const input = Object.fromEntries(Object.entries(rawInput).map(([key, value]) => [key, typeof value === "string" ? value.trim() : value]));
   const contract = kb.intakeContract;
   const [platform, funnel, format] = routeBlocks(kb, input);
-  const track = kb.tracks[input.track];
+  const track = typeof input.track === "string" && Object.hasOwn(kb.tracks,input.track) ? kb.tracks[input.track] : undefined;
   const routeIssues = routeConflicts(kb, input);
   const gaps = [];
   const add = (id, message) => gaps.push({id, message});
@@ -107,6 +107,7 @@ function prepareIntake(kb, rawInput) {
       "公开授权｜"+contract.authorizations[input.authorization],
       "目标时长｜"+(input.duration ? input.duration+" 秒" : input.format==="F5" ? "15–20 秒" : "依据表达所需时长，逐版报告预计秒数"),
       "账号入口｜"+(cta ? input.cta+"（"+(onFile ? "已核验账号档案" : input.cta_source)+"）" : "本轮仅做内容表达或轻互动，无外部承接动作"),
+      ...(account?.status === "VERIFIED" && present(account.persona) ? ["账号口吻｜"+account.persona] : []),
       ...(cta && input.cta_action ? ["唯一动作｜"+input.cta_action] : []),
       ...(cta && input.cta_value ? ["即时回报｜"+input.cta_value] : [])
     ].map(line=>"- "+line).join("\n"),
@@ -114,7 +115,8 @@ function prepareIntake(kb, rawInput) {
       "\n随附资料｜"+(input.materials || "使用以上证据定位列明的材料")+
       (input.fact_card ? "\n赛道背景与边界｜"+input.fact_card : ""),
     external_context: routeExternal(track),
-    template_guide:[platform.opening_guide,funnel.calling_slot,format.skeleton].map(row=>"- "+row).join("\n"),
+    template_guide:[platform.opening_guide,cta ? funnel.calling_slot : "Calling 只用自然的收束或轻互动，不设置领取、留资、预约或购买。",
+      cta ? format.skeleton : format.skeleton.split(" -> ").slice(0,-1).join(" -> ")].map(row=>"- "+row).join("\n"),
     marketing_candidates:"本轮匹配项不超过 Top 3 钩子、2 公式、2 收口。证据不足时不套用相应公式。\n\n"+selected,
     edit_pairs: refs.length ? "参照结构和改因：\n"+refs.map(row=>"- "+row.id+"｜"+row.delta_reason).join("\n") : "暂无相近改稿记录。",
     judge_ids: ids.join("、")

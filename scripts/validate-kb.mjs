@@ -62,6 +62,8 @@ const sample={
 const ready=prepareIntake(bundled,sample);
 assert.equal(ready.status,'READY');
 assert(!/\{\{[a-z0-9_]+\}\}/.test(ready.prompt));
+assert(ready.prompt.includes("不设置领取、留资、预约或购买"));
+assert(!ready.prompt.includes("关键词领对照清单"));
 for(const value of [sample.topic,sample.audience,sample.source,'10 独立评论','无写稿历史'])assert(ready.prompt.includes(value),value);
 for(const override of [
   {source:''},{claim_level:'L5'},{authorization:'unknown'},{cta_status:'unknown'}, {platform:'P-UNKNOWN'},

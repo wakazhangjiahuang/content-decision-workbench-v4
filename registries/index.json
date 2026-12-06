@@ -94,8 +94,8 @@
         {
           "title": "自动核验脚本",
           "path": "scripts/validate-kb.mjs",
-          "sha256": "eb32b37881c0cabae6800cc8bbffcc52499645b8235fba2ce9cdaaf612c5734a",
-          "size": 5850
+          "sha256": "af1ed3029c2a20fc2dfff025731098804c6b332848f1845c581cd5d37b7dc855",
+          "size": 5987
         }
       ]
     },
@@ -265,14 +265,14 @@
         {
           "title": "V4.2 启动任务 JSON",
           "path": "evals/acceptance/GOLD-05/intake-v42.json",
-          "sha256": "e5bf74abcf2b81abc9e3bd98f7522fac73ad522e184127cb6d6ff564e7deca10",
-          "size": 11528
+          "sha256": "41e46642e7737df6ce02778541f19ac316bb0e2a2af7fbec50e38f3da488d6ee",
+          "size": 11525
         },
         {
           "title": "完整启动词实测样例",
           "path": "evals/acceptance/GOLD-05/launch.md",
-          "sha256": "bb7d8c63fc244c44b8a4c3daa3010ac96fe7804e8ee36786598c228f72d1c6e8",
-          "size": 5828
+          "sha256": "93f200958f35b73474de510e9587e2cfb0feb8e71f622dc8758c20ec8c478743",
+          "size": 5825
         },
         {
           "title": "实际修改稿 JSON",
@@ -695,5 +695,5 @@
       ]
     }
   ],
-  "revision": "7f9a0bb77e55363c07c758347c6266229fa5ae0676a2ac6c5869ad3f601c0771"
+  "revision": "38a0040c8e4f610d1d9d1b70c4d99b978cf93afaa7cdb4233a64272fe3bb0e4b"
 }
