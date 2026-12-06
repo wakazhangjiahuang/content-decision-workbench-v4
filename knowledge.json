@@ -220,30 +220,42 @@
     },
     {
       "id": "skill-handoff-source-1",
-      "title": "Skill 入口",
+      "title": "新版 Skill 执行与签核",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/docs/spoken-marketing-decision.md"
+    },
+    {
+      "id": "skill-handoff-source-2",
+      "title": "新版流水线脚本",
+      "publish": true,
+      "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/marketing_decision.py"
+    },
+    {
+      "id": "skill-handoff-source-3",
+      "title": "V4.2 便携入口",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/SKILL.md"
     },
     {
-      "id": "skill-handoff-source-2",
+      "id": "skill-handoff-source-4",
       "title": "硬门禁脚本",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/hard_gate.py"
     },
     {
-      "id": "skill-handoff-source-3",
+      "id": "skill-handoff-source-5",
       "title": "路由脚本",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/skill/scripts/intake.py"
     },
     {
-      "id": "skill-handoff-source-4",
+      "id": "skill-handoff-source-6",
       "title": "部署指南",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/DEPLOY_GUIDE.md"
     },
     {
-      "id": "skill-handoff-source-5",
+      "id": "skill-handoff-source-7",
       "title": "GPT 部署 Prompt",
       "publish": true,
       "locator": "https://github.com/wakazhangjiahuang/content-decision-workbench-v4/blob/main/GPT_DEPLOY_PROMPT.md"
@@ -585,7 +597,9 @@
         "skill-handoff-source-2",
         "skill-handoff-source-3",
         "skill-handoff-source-4",
-        "skill-handoff-source-5"
+        "skill-handoff-source-5",
+        "skill-handoff-source-6",
+        "skill-handoff-source-7"
       ],
       "records": []
     },
@@ -1013,6 +1027,22 @@
     {
       "id": "skill-handoff-source-5-unit",
       "sourceId": "skill-handoff-source-5",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-6-unit",
+      "sourceId": "skill-handoff-source-6",
+      "disposition": "included",
+      "targets": [
+        "skill-handoff"
+      ]
+    },
+    {
+      "id": "skill-handoff-source-7-unit",
+      "sourceId": "skill-handoff-source-7",
       "disposition": "included",
       "targets": [
         "skill-handoff"

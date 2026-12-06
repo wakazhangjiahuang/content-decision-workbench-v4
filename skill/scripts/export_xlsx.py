@@ -37,6 +37,7 @@ def main():
     for r_idx, row in enumerate(rows, 2):
         for c_idx, k in enumerate(keys, 1):
             cell = ws.cell(r_idx, c_idx, str(row.get(k, "")))
+            cell.data_type = "s"
             cell.alignment = Alignment(vertical="top", wrap_text=True)
 
     for col in ws.columns:

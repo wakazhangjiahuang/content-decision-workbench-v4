@@ -115,8 +115,8 @@
         {
           "title": "完整任务启动模板",
           "path": "kernel/prompts/01_offensive_writer_prompt.md",
-          "sha256": "8ce245252c4b121f767d1e851cfba1f6da14419aa7dcd03ed7e704777828faf1",
-          "size": 3050
+          "sha256": "dfc443285f36ec678862677a8281031b39b7e4853406cf0012dc0d16fbe1c161",
+          "size": 3116
         },
         {
           "title": "输入与证据合同",
@@ -265,14 +265,14 @@
         {
           "title": "V4.2 启动任务 JSON",
           "path": "evals/acceptance/GOLD-05/intake-v42.json",
-          "sha256": "41e46642e7737df6ce02778541f19ac316bb0e2a2af7fbec50e38f3da488d6ee",
-          "size": 11525
+          "sha256": "bf2cbb89544797f1809a346236adadd9e9da4bfc25120604897839f56c624de2",
+          "size": 11591
         },
         {
           "title": "完整启动词实测样例",
           "path": "evals/acceptance/GOLD-05/launch.md",
-          "sha256": "93f200958f35b73474de510e9587e2cfb0feb8e71f622dc8758c20ec8c478743",
-          "size": 5825
+          "sha256": "48363607fef773690d6c1e1aee0abd6795277334b5e62fa2879e254a6f2061aa",
+          "size": 5891
         },
         {
           "title": "实际修改稿 JSON",
@@ -322,8 +322,8 @@
         {
           "title": "十字段 XLSX 导出脚本",
           "path": "skill/scripts/export_xlsx.py",
-          "sha256": "dfdaaae175460561fb0cb94737f1395e06986aacd3e06679302fd532b24d8076",
-          "size": 1944
+          "sha256": "d49aa945f6cbeaa7e22b137b2bc4b8b4ff5d66789ed4af6a8a197c3553d483e9",
+          "size": 1977
         },
         {
           "title": "回归执行脚本",
@@ -341,7 +341,19 @@
       "url": "workbench/content.html?asset=skill-handoff",
       "files": [
         {
-          "title": "Skill 入口",
+          "title": "新版 Skill 执行与签核",
+          "path": "docs/spoken-marketing-decision.md",
+          "sha256": "1420cc22511c63047401e18d847460417be281ddacd1351217c2ff5c76e2b08c",
+          "size": 6390
+        },
+        {
+          "title": "新版流水线脚本",
+          "path": "skill/scripts/marketing_decision.py",
+          "sha256": "96fcb614fa24252c3db34ec12c2cd488f16fc44686e6d4f2e7969bce1a35108a",
+          "size": 27017
+        },
+        {
+          "title": "V4.2 便携入口",
           "path": "skill/SKILL.md",
           "sha256": "1f53286c7a3b6a947c8e4ab07b04335c382fa02cff07152efe143121438659d5",
           "size": 2411
@@ -361,14 +373,14 @@
         {
           "title": "部署指南",
           "path": "DEPLOY_GUIDE.md",
-          "sha256": "8fe0097c2a40f51d18f4254994ca29451493f7d72051b469c42bd77cd5c87354",
-          "size": 1405
+          "sha256": "78d69f2d599cd3722ef183e600b5f471c8803be05ff8f6955c3c1bdbbe2b6740",
+          "size": 1447
         },
         {
           "title": "GPT 部署 Prompt",
           "path": "GPT_DEPLOY_PROMPT.md",
-          "sha256": "6fb35fe082f9c0a22d8f4b9ae0e61b75723b4117e4ddfe0ba6acd58c08104607",
-          "size": 716
+          "sha256": "d0fe56f06087f331c4b49e5eb386a138e7a1423758f81860a6acba4ec72ec42d",
+          "size": 872
         }
       ]
     },
@@ -695,5 +707,5 @@
       ]
     }
   ],
-  "revision": "38a0040c8e4f610d1d9d1b70c4d99b978cf93afaa7cdb4233a64272fe3bb0e4b"
+  "revision": "0a4047d0b01c518f2e1d5048358ee2b95b979b90203961736f265309c1b38229"
 }

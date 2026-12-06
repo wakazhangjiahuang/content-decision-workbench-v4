@@ -16,7 +16,7 @@ Prompt 要求输出独立 A/B/C 十字段对象。浏览器可导入单个候选
 python3 skill/scripts/hard_gate.py --input A.json --format F2 --evidence L3 --receipt > A-audit.json
 ```
 
-脚本返回码 `0` 代表硬查通过，`1` 代表拦截。硬查通过后发起无写稿历史的独立质检，安排人工终审。通过稿可用 `export_xlsx.py` 导出十字段表，XLSX 导出需要 `openpyxl`。
+脚本返回码 `0` 代表硬查通过，`1` 代表拦截。硬查通过后发起无写稿历史的独立质检，安排人工终审。使用 [新版 Skill 签核流程](docs/spoken-marketing-decision.md)生成正式十字段表，XLSX 导出需要 `openpyxl`。
 
 ## 部署维护
 

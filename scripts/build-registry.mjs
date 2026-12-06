@@ -42,7 +42,7 @@ const modules = [
   ['evaluation', '库 5 · 脚本与评测', '十字段交付与真实回归报告', '基线回归覆盖 8 篇金稿与 6 篇反例；文本和体裁进入硬门禁，预置标签和人评没有参与判断。',
     [['回归集 JSON', 'evals/golden_regression_set_v1.json'], ['本轮回归报告 JSON', 'evals/regression-report.json'], ['十字段 XLSX 导出脚本', 'skill/scripts/export_xlsx.py'], ['回归执行脚本', 'skill/scripts/eval_regression.py']]],
   ['skill-handoff', '库 5 · 脚本与评测', 'Skill、部署与网页数据交接', '网页导出草稿 JSON，Python 硬门禁可生成回执并导回。模型写审需另行启动。',
-    [['Skill 入口', 'skill/SKILL.md'], ['硬门禁脚本', 'skill/scripts/hard_gate.py'], ['路由脚本', 'skill/scripts/intake.py'], ['部署指南', 'DEPLOY_GUIDE.md'], ['GPT 部署 Prompt', 'GPT_DEPLOY_PROMPT.md']]],
+    [['新版 Skill 执行与签核', 'docs/spoken-marketing-decision.md'], ['新版流水线脚本', 'skill/scripts/marketing_decision.py'], ['V4.2 便携入口', 'skill/SKILL.md'], ['硬门禁脚本', 'skill/scripts/hard_gate.py'], ['路由脚本', 'skill/scripts/intake.py'], ['部署指南', 'DEPLOY_GUIDE.md'], ['GPT 部署 Prompt', 'GPT_DEPLOY_PROMPT.md']]],
 ];
 const trackTitles = intake.track_labels;
 for (const [id, title] of Object.entries(trackTitles)) {

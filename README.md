@@ -4,6 +4,10 @@
 
 选择赛道、平台、漏斗和体裁，填写本轮选题、受众、可表达事实、一手证据、授权和账号承接。就绪后复制完整启动 Prompt，在 ChatGPT、WorkBuddy 或 Agent 会话附上相关资料。结构化导出为任务 JSON，可由 Skill 重验或重新导入网页。
 
+## 口播营销决策与质检 Skill
+
+用 `$spoken-marketing-decision` 接手工作台导出的任务 JSON。查看[从事实卡到签核和正式导出的执行说明](docs/spoken-marketing-decision.md)。
+
 ## 资料与范围
 
 - [工程指导书原件](docs/口播营销内容决策与质检系统_V4.2工程落地指导书.docx)与[链路架构终版](assets/architecture-v42.webp)为本轮上传原件。原件中的旧口径以[现行范围核验](docs/scope-audit-v42.md)对照。
