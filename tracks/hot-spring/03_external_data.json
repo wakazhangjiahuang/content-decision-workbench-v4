@@ -1,0 +1,26 @@
+{
+  "track": "hot-spring",
+  "updated_at": "2026-12-05",
+  "verified_from_user_files": {
+    "hot_keywords": [
+      "英德温泉冬日攻略",
+      "广东周末情侣去哪玩",
+      "清远周边私汤推荐",
+      "冬日氛围感汤泉"
+    ],
+    "real_buyer_pains": [
+      "周末不知道去哪约会，想逃离城市喧嚣找有氛围感的冬日汤泉"
+    ]
+  },
+  "pending_weekly_scrape": {
+    "source_tools": [
+      "千瓜",
+      "灰豚",
+      "巨量算数",
+      "小红书点点"
+    ],
+    "instructions": "每周花10分钟从数据工具导出近30天高互动热词与评论区原话粘贴到下方数组",
+    "latest_hotwords": [],
+    "latest_comment_quotes": []
+  }
+}

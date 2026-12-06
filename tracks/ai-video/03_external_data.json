@@ -1,0 +1,27 @@
+{
+  "track": "ai-video",
+  "updated_at": "2026-12-05",
+  "verified_from_user_files": {
+    "hot_keywords": [
+      "直播回放二次剪辑",
+      "AI剪辑口播提效",
+      "Claude剪辑打假",
+      "短视频裂变营销"
+    ],
+    "real_buyer_pains": [
+      "直播结束后回放存硬盘不会二次变现",
+      "普通人用Claude/Codex剪辑额度消耗快且修改像抽盲盒"
+    ]
+  },
+  "pending_weekly_scrape": {
+    "source_tools": [
+      "千瓜",
+      "灰豚",
+      "巨量算数",
+      "小红书点点"
+    ],
+    "instructions": "每周花10分钟从数据工具导出近30天高互动热词与评论区原话粘贴到下方数组",
+    "latest_hotwords": [],
+    "latest_comment_quotes": []
+  }
+}

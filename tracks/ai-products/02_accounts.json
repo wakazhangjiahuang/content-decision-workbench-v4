@@ -1,0 +1,42 @@
+{
+  "track": "ai-products",
+  "status": "NEED_USER_FILL",
+  "accounts": [
+    {
+      "platform": "P-XHS",
+      "account_name": "[填写小红书账号名]",
+      "persona": "[如：懂行的实战同行/朋友安利]",
+      "enabled_cta": [
+        "评论互动",
+        "私信咨询"
+      ],
+      "taboos": [
+        "禁发微信号/二维码"
+      ]
+    },
+    {
+      "platform": "P-DY",
+      "account_name": "[填写抖音账号名]",
+      "persona": "[如：一线实战派]",
+      "enabled_cta": [
+        "评论关键词",
+        "主页/组件"
+      ],
+      "taboos": [
+        "必选六类与AI标识"
+      ]
+    },
+    {
+      "platform": "P-WX",
+      "account_name": "[填写视频号名]",
+      "persona": "[如：稳重专业顾问]",
+      "enabled_cta": [
+        "评论交流",
+        "转发分享"
+      ],
+      "taboos": [
+        "禁带外站水印"
+      ]
+    }
+  ]
+}

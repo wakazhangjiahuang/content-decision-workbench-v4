@@ -1,0 +1,28 @@
+{
+  "track": "illustration",
+  "updated_at": "2026-12-05",
+  "verified_from_user_files": {
+    "hot_keywords": [
+      "母婴秋冬浴巾印花",
+      "婴童拍水垫海洋图案",
+      "SS27童装趋势",
+      "海外插画商单接单",
+      "Procreate水彩笔刷定制"
+    ],
+    "real_buyer_pains": [
+      "海外客户更看重原创性与设计Idea，作品集只放单张图无法判断能否落地产品",
+      "春夏换季婴童产品不知道选安静耐看风还是强故事感角色风"
+    ]
+  },
+  "pending_weekly_scrape": {
+    "source_tools": [
+      "千瓜",
+      "灰豚",
+      "巨量算数",
+      "小红书点点"
+    ],
+    "instructions": "每周花10分钟从数据工具导出近30天高互动热词与评论区原话粘贴到下方数组",
+    "latest_hotwords": [],
+    "latest_comment_quotes": []
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": "4.2.0",
+  "questions": {
+    "PA1": {
+      "dim": "platform",
+      "block": "P-XHS",
+      "text": "封面与主副标题是否在20字内同时点明目标对象/场景、核心搜索词与具体收益（主副不重复）？",
+      "fix_target": "04/05 封面主副标题"
+    },
+    "PA2": {
+      "dim": "platform",
+      "block": "P-XHS",
+      "text": "正文是否提供了可直接收藏复看的结构化清单、对比判断或避坑标准？",
+      "fix_target": "08 正文"
+    },
+    "PA3": {
+      "dim": "platform",
+      "block": "P-DY",
+      "text": "0–3秒是否零寒暄废话，直接用具体画面、数字或反差钩子让目标观众1秒停住？",
+      "fix_target": "06 黄金开场"
+    },
+    "PA4": {
+      "dim": "platform",
+      "block": "P-DY",
+      "text": "3–8秒是否相对0–3秒给出可见新信息/结果对比（无原地重复），且结尾干脆收口？",
+      "fix_target": "07 3–8秒营销"
+    },
+    "PA5": {
+      "dim": "platform",
+      "block": "P-WX",
+      "text": "全文语境是否稳重可信、少用浮夸网络黑话，让观众觉得转发给同事/老板/伴侣有面子？",
+      "fix_target": "06/08 语气与正文"
+    },
+    "PA6": {
+      "dim": "platform",
+      "block": "P-WX",
+      "text": "正文或片尾是否给出清晰可转述的2–3条核心结论或选型边界？",
+      "fix_target": "08 正文"
+    },
+    "GB1": {
+      "dim": "funnel",
+      "block": "G-L1",
+      "text": "全文是否保持轻营销与强代入感，没有过早生硬推销报价、套餐或自我吹嘘？",
+      "fix_target": "08 正文"
+    },
+    "GB2": {
+      "dim": "funnel",
+      "block": "G-L1",
+      "text": "Calling是否为低门槛社交反问、收藏引导或下期预告（零逼单压迫感）？",
+      "fix_target": "09 Calling"
+    },
+    "GB3": {
+      "dim": "funnel",
+      "block": "G-L2",
+      "text": "正文是否交付了至少1套客户看完就能直接套用的步骤、分类标准或避坑判断？",
+      "fix_target": "08 正文"
+    },
+    "GB4": {
+      "dim": "funnel",
+      "block": "G-L2",
+      "text": "Calling是否给出痒点升维或具体低阻力资料/筛选回报（非给客户布置作业）？",
+      "fix_target": "09 Calling"
+    },
+    "GB5": {
+      "dim": "funnel",
+      "block": "G-L3",
+      "text": "正文是否展示真实案例/原稿/现场过程细节，且未超出当前证据等级（样机明示示意）？",
+      "fix_target": "08 正文"
+    },
+    "GB6": {
+      "dim": "funnel",
+      "block": "G-L3",
+      "text": "Calling是否自然承接同类需求的交流或案例查看，且与正文解决的是同一问题？",
+      "fix_target": "09 Calling"
+    },
+    "GB7": {
+      "dim": "funnel",
+      "block": "G-L4",
+      "text": "正文是否说清服务/产品的适用条件、不适用边界及可验证的交付结果？",
+      "fix_target": "08 正文"
+    },
+    "GB8": {
+      "dim": "funnel",
+      "block": "G-L4",
+      "text": "Calling是否只留1个明确动作，且逐字写清客户提供什么输入+立刻能拿到什么回报？",
+      "fix_target": "09 Calling"
+    },
+    "FC1": {
+      "dim": "format",
+      "block": "F1",
+      "text": "开场是否像真人报喜/聊近况（有亲切人味、无官腔），并交代真实客户或项目细节？",
+      "fix_target": "06/07 开场与3–8秒"
+    },
+    "FC2": {
+      "dim": "format",
+      "block": "F1",
+      "text": "过程展示（如笔刷调试/现场工艺）是否最终落回为什么客户愿意为它买单？",
+      "fix_target": "08 正文"
+    },
+    "FC3": {
+      "dim": "format",
+      "block": "F2",
+      "text": "是否具体讲清输入什么->怎么做->产出什么结果（无优化策略/精准匹配等虚词）？",
+      "fix_target": "08 正文"
+    },
+    "FC4": {
+      "dim": "format",
+      "block": "F2",
+      "text": "是否点明工具/方案的能力边界或普通人也能低门槛上手的实际收益？",
+      "fix_target": "08 正文"
+    },
+    "FC5": {
+      "dim": "format",
+      "block": "F3",
+      "text": "是否清晰拆出2种以上选项/方向的实质差异（有具体属性或出处，非泛泛评价）？",
+      "fix_target": "08 正文"
+    },
+    "FC6": {
+      "dim": "format",
+      "block": "F3",
+      "text": "观众看完是否能立刻判断自己的情况该选A还是选B？",
+      "fix_target": "08 正文"
+    },
+    "FC7": {
+      "dim": "format",
+      "block": "F4",
+      "text": "前8秒是否用反问或反常识冲突戳破目标客群正在踩的真实坑点？",
+      "fix_target": "06/07 开场与3–8秒"
+    },
+    "FC8": {
+      "dim": "format",
+      "block": "F4",
+      "text": "正文是否用真实成本、失败原因或实操反证兑现打假/避坑（非纯情绪吐槽）？",
+      "fix_target": "08 正文"
+    },
+    "FC9": {
+      "dim": "format",
+      "block": "F5",
+      "text": "全文是否控制在短句口语（20秒级）、零B2B术语与参数堆砌，像朋友安利？",
+      "fix_target": "08 正文"
+    },
+    "FC10": {
+      "dim": "format",
+      "block": "F5",
+      "text": "是否在3秒内建立具体时间/天气/同行人画面，并自然融入真实地域或可拍实景？",
+      "fix_target": "06 黄金开场"
+    }
+  }
+}

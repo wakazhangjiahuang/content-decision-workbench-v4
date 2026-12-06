@@ -1,0 +1,61 @@
+{
+  "version": "4.2.0",
+  "rules": [
+    {
+      "id": "CR-01",
+      "level": "BLOCK",
+      "when": {
+        "funnel": "G-L4",
+        "format": "F5"
+      },
+      "message": "策略冲突：F5 纯情绪氛围种草不适合 G-L4 直接逼单获客，请改选 G-L1 种草或改为 F3 对比选型。"
+    },
+    {
+      "id": "CR-02",
+      "level": "WARN",
+      "when": {
+        "platform": "P-WX",
+        "funnel": "G-L1"
+      },
+      "message": "强化提示：视频号 L1 种草依赖熟人转发，务必保持体面实用或高共鸣，严禁低俗标题党。"
+    },
+    {
+      "id": "CR-03",
+      "level": "WARN",
+      "when": {
+        "platform": "P-DY",
+        "format": "F2"
+      },
+      "message": "强化提示：抖音 F2 测评拆解必须前 3 秒直接亮对比结果/画面，禁止慢速录屏铺垫。"
+    },
+    {
+      "id": "CR-04",
+      "level": "WARN",
+      "when": {
+        "platform": "P-XHS",
+        "format": "F2"
+      },
+      "message": "强化提示：小红书 F2 测评拆解必须在封面或首图明确给出对比维度或结论清单，拉高收藏。"
+    },
+    {
+      "id": "CR-05",
+      "level": "INFO",
+      "when": {
+        "format": "F5"
+      },
+      "message": "语气锁定：选用 F5 情绪氛围型时，自动关闭 B2B 审批术语检查，强制执行 20 秒短句口语标准。"
+    },
+    {
+      "id": "CR-06",
+      "level": "WARN",
+      "when": {
+        "evidence_level_in": [
+          "L1",
+          "L2"
+        ],
+        "funnel": "G-L4"
+      },
+      "message": "主张收窄：证据等级仅为 L1 趋势/L2 样机时，G-L4 仅允许承接筛方向/领清单/预约体验，严禁承诺量产或销量。"
+    }
+  ]
+}

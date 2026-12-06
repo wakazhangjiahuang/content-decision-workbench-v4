@@ -1,0 +1,26 @@
+{
+  "track": "ai-products",
+  "updated_at": "2026-12-05",
+  "verified_from_user_files": {
+    "hot_keywords": [
+      "AI电商主图直出",
+      "不懂设计做商品套图",
+      "电商卖家省外包设计",
+      "AI营销视觉工具"
+    ],
+    "real_buyer_pains": [
+      "个人电商卖家不懂设计、找外包贵，想直接用产品照生成品牌感套图"
+    ]
+  },
+  "pending_weekly_scrape": {
+    "source_tools": [
+      "千瓜",
+      "灰豚",
+      "巨量算数",
+      "小红书点点"
+    ],
+    "instructions": "每周花10分钟从数据工具导出近30天高互动热词与评论区原话粘贴到下方数组",
+    "latest_hotwords": [],
+    "latest_comment_quotes": []
+  }
+}

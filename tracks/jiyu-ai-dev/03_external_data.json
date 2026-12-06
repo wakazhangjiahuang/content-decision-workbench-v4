@@ -1,0 +1,27 @@
+{
+  "track": "jiyu-ai-dev",
+  "updated_at": "2026-12-05",
+  "verified_from_user_files": {
+    "hot_keywords": [
+      "小红书薯条封面设计",
+      "企业AI知识库搭建",
+      "中小商家AI获客系统",
+      "轻量AI应用开发试点"
+    ],
+    "real_buyer_pains": [
+      "找了很多对标封面让AI生成，但投薯条依然没点击也不转化",
+      "企业想上AI但不知道从哪条业务线试点最稳"
+    ]
+  },
+  "pending_weekly_scrape": {
+    "source_tools": [
+      "千瓜",
+      "灰豚",
+      "巨量算数",
+      "小红书点点"
+    ],
+    "instructions": "每周花10分钟从数据工具导出近30天高互动热词与评论区原话粘贴到下方数组",
+    "latest_hotwords": [],
+    "latest_comment_quotes": []
+  }
+}
